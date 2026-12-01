@@ -19,7 +19,7 @@ const vm = require('vm');
 // ── 설정 ─────────────────────────────────────────────
 const ORIGIN = 'https://www.bracademy.co.kr';
 // 검색 등록 후 받은 인증 코드를 넣으면 모든 페이지 <head>에 자동으로 들어갑니다.
-const GOOGLE_VERIFY = ''; // Google Search Console › HTML 태그 › content 값
+const GOOGLE_VERIFY = 'hGNZe1Eg_GdIteYJ07pCfzky2xsxgA0Snwmwi-hS2x4'; // Google Search Console › HTML 태그 › content 값
 const NAVER_VERIFY = 'cb5a8cfe7a6786784ec9fd582ea918f841308e89';  // 네이버 서치어드바이저 › HTML 태그 › content 값
 const SITE_NAME = 'BR ACADEMY 비알아카데미';
 // ────────────────────────────────────────────────────
