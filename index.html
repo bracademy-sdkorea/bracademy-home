@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--SEO:HEAD-->
 <title>BR ACADEMY · Professional Aesthetic Education</title>
 <meta name="description" content="10년 넘게 잘되는 피부관리실, 무엇이 다를까요? 실제 현장 교육과 BR SKIN, PARC BODY, EXO MASTER 현재 모집 중인 교육과 일정을 확인하고 상담을 신청하세요.">
 <meta property="og:title" content="BR ACADEMY">
 <meta property="og:description" content="10년 넘게 잘되는 피부관리실, 무엇이 다를까요? · 오직 실전!">
-<meta property="og:image" content="https://bracademy.co.kr/images/hero.jpg">
-<meta property="og:url" content="https://bracademy.co.kr/">
+<meta property="og:image" content="https://www.bracademy.co.kr/images/hero.jpg">
+<meta property="og:url" content="https://www.bracademy.co.kr/">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://bracademy.co.kr/">
+<link rel="canonical" href="https://www.bracademy.co.kr/">
+<!--/SEO:HEAD-->
 <meta name="theme-color" content="#EFECE7">
 <link rel="icon" href="images/logo-vertical.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -560,7 +562,7 @@ body.jv-open{overflow:hidden}
   </header>
 
   <!-- 본문 (js/app.js 가 js/content.js 내용으로 채웁니다) -->
-  <main id="app"></main>
+  <main id="app"><!--SEO:BODY--></main>
 
   <!-- 하단 -->
   <footer class="site-footer" id="footer"></footer>
@@ -2293,12 +2295,12 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const person=state.person?getPerson(state.person):null;
     app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
     footer.innerHTML=footerHTML();
-    document.title=person?person.name+' · BR ACADEMY':t?t.name+' · BR ACADEMY':'BR ACADEMY · 지금 모집 중인 교육';
+    document.title=person?person.name+' · BR ACADEMY 비알아카데미':t?t.name+(t.displayKr?' '+t.displayKr:'')+' 교육과정 · BR ACADEMY 비알아카데미':(window.BR_HOME_TITLE||(window.BR_HOME_TITLE=document.title));
     document.querySelectorAll('img.photo').forEach(im=>{if(im.complete && !im.naturalWidth) { im.classList.add('missing'); im.parentElement.classList.add('empty-photo'); }});
   }
 
   function route() {
-    const hash=decodeURIComponent((location.hash||'#/').replace(/^#\/?/,''));
+    const hash=decodeURIComponent((location.hash&&location.hash!=='#'?location.hash:'#'+location.pathname.replace(/\.html$/,'')).replace(/^#\/?/,''));
     const bits=hash.split('/').filter(Boolean);
     menu.classList.remove('active');document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');
     if(bits[0]==='education' && bits[1] && getTrack(bits[1])) {
