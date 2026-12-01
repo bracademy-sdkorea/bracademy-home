@@ -747,9 +747,10 @@ window.SITE = {
     ]
   },
   "journal": [
+{"id": "m-2612-bracademy-taiwan", "type": "media", "cat": "academy", "date": "2026.12", "mag": "12월호", "author": "정진주 원장", "title": "BR Academy, 대만 전문가 참여로 교육 확대 — 20년 경력 정진주 원장의 실전 교육과 국제 교류", "lead": "BR SKIN 과정에 대만 에스테틱 전문가 참여, 11월 트러블 피부 전문과정 모집 당일 마감", "cover": "images/journal/m-2612-bracademy-taiwan-cover.jpg", "pages": ["images/journal/m-2612-bracademy-taiwan-1.jpg"]},
 {"id": "2612-prenatal-pelvis", "type": "column", "cat": "body", "date": "2026.12", "mag": "시그니처 매거진", "title": "임신 중 근골격계의 변화 — 임산부는 왜 허리와 골반이 아플까?", "lead": "무게중심·근육·인대의 변화로 이해하는 편안한 산전케어", "cover": "images/journal/2612-prenatal-pelvis-cover.jpg", "pages": ["images/journal/2612-prenatal-pelvis-1.jpg", "images/journal/2612-prenatal-pelvis-2.jpg", "images/journal/2612-prenatal-pelvis-3.jpg"]},
 {"id": "2610-prenatal-judgement", "type": "column", "cat": "body", "date": "2026.10", "mag": "시그니처 매거진", "title": "임산부가 사용해도 될까요? 산전케어의 전문성은 관리사의 판단에서 시작된다", "lead": "성분 확인을 넘어, 임신 중 생리적 변화를 이해하는 판단", "cover": "images/journal/2610-prenatal-judgement-cover.jpg", "pages": ["images/journal/2610-prenatal-judgement-1.jpg", "images/journal/2610-prenatal-judgement-2.jpg", "images/journal/2610-prenatal-judgement-3.jpg"]},
-{"id": "m-2611-bracademy-launch", "type": "media", "cat": "media", "date": "2026.11", "mag": "11월호", "title": "스파비알, BR Academy 정식 출범", "lead": "현장 노하우를 실무 교육으로 확장", "cover": "images/journal/m-2611-bracademy-launch-cover.jpg", "pages": ["images/journal/m-2611-bracademy-launch-1.jpg"]},
+{"id": "m-2611-bracademy-launch", "type": "media", "cat": "academy", "date": "2026.11", "mag": "11월호", "title": "스파비알, BR Academy 정식 출범", "lead": "현장 노하우를 실무 교육으로 확장", "cover": "images/journal/m-2611-bracademy-launch-cover.jpg", "pages": ["images/journal/m-2611-bracademy-launch-1.jpg"]},
 {"id": "m-classkin-open", "type": "media", "cat": "media", "date": "", "mag": "INDUSTRY NEWS", "title": "스파비알 김수진 대표원장, 온라인 실무 양성 아카데미 '클래스킨' 오픈", "lead": "교육청 정식 허가 받은 온라인 에스테틱 아카데미 — 비기너부터 전문가 과정까지", "cover": "images/journal/m-classkin-open-cover.jpg", "pages": ["images/journal/m-classkin-open-1.jpg"]},
 {"id": "m-2610-spabr-ydp", "type": "media", "cat": "media", "date": "2026.10", "mag": "시그니처 매거진", "author": "이정화 원장", "order": "last", "title": "SPA BR 영등포 — 펌피 컨투어링 밸런싱 케어", "lead": "피부와 두피를 함께 살피는 프리미엄 맞춤 에스테틱 & 헤드 스파", "cover": "images/journal/m-2610-spabr-ydp-cover.jpg", "pages": ["images/journal/m-2610-spabr-ydp-1.jpg"]},
 {"id": "a-2610-pumpee-edu", "type": "media", "cat": "acdrop", "date": "2026.10", "mag": "10월호", "title": "아크드롭, 펌피 컨투어링 케어 교육 진행", "lead": "비알 아카데미 출범 앞두고 전문가 실무 교육 본격화", "cover": "images/journal/a-2610-pumpee-edu-cover.jpg", "pages": ["images/journal/a-2610-pumpee-edu-1.jpg"]},
@@ -2153,7 +2154,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   }
   function personHTML(p){
     const isDir=p===S.director;
-    const label={skin:'피부 과학',therapy:'테라피 · 해부학',body:'산전산후 · 바디',wellness:'웰니스 · 트렌드',acdrop:'AC DROP',media:'매장 소개'};
+    const label={skin:'피부 과학',therapy:'테라피 · 해부학',body:'산전산후 · 바디',wellness:'웰니스 · 트렌드',acdrop:'AC DROP',media:'매장 소개',academy:'아카데미 소식'};
     const J=personJournal(p);
     const key=(p.name||'').replace(/\s|대표원장|원장/g,'');
     const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
@@ -2191,8 +2192,8 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   function journalHTML() {
     const J=(S.journal||[]).slice().sort((a,b)=>((a.order==='last')-(b.order==='last'))||String(b.date).localeCompare(String(a.date)));
     if(!J.length) return '';
-    const cats=[['all','전체'],['skin','피부 과학'],['therapy','테라피 · 해부학'],['body','산전산후 · 바디'],['wellness','웰니스 · 트렌드'],['acdrop','AC DROP'],['media','매장 소개']].filter(c=>c[0]==='all'||J.some(j=>j.cat===c[0]));
-    const label={skin:'피부 과학',therapy:'테라피 · 해부학',body:'산전산후 · 바디',wellness:'웰니스 · 트렌드',acdrop:'AC DROP',media:'매장 소개'};
+    const cats=[['all','전체'],['skin','피부 과학'],['therapy','테라피 · 해부학'],['body','산전산후 · 바디'],['wellness','웰니스 · 트렌드'],['acdrop','AC DROP'],['academy','아카데미 소식'],['media','매장 소개']].filter(c=>c[0]==='all'||J.some(j=>j.cat===c[0]));
+    const label={skin:'피부 과학',therapy:'테라피 · 해부학',body:'산전산후 · 바디',wellness:'웰니스 · 트렌드',acdrop:'AC DROP',media:'매장 소개',academy:'아카데미 소식'};
     const nCol=J.filter(j=>j.type==='column').length, nMed=J.length-nCol;
     return `<section class="section journal-section" id="journal" data-cat="all"><div class="wrap">
       ${sectionHead('','BR JOURNAL','현장의 생각을 기록합니다','매거진 칼럼과 매체 기사로, 김수진 대표원장과 BR Academy 강사진의 인사이트를 함께 공유합니다.')}
