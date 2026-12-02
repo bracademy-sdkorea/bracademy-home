@@ -60,6 +60,7 @@ const ORG = {
   url: ORIGIN + '/',
   logo,
   description: '현직 에스테틱 원장들이 직접 가르치는 피부관리·산전산후 바디·엑소좀 전문가 교육 아카데미',
+  sameAs: [S.contact && S.contact.kakaoUrl, ...((S.contact && S.contact.instagram) || []).filter(i => /academy/i.test(i.handle)).map(i => `https://www.instagram.com/${i.handle}/`)].filter(Boolean),
 };
 
 // 2) 공통 <head>
@@ -86,7 +87,7 @@ function head({ title, desc, url, image, type = 'website', jsonld = [] }) {
 
 // 3) 검색로봇용 본문 (JS가 실행되면 실제 화면으로 바로 교체됨)
 const box = inner => `<div class="wrap" style="padding:60px 20px;line-height:1.9">${inner}</div>`;
-const nav = `<nav aria-label="사이트 메뉴"><a href="/">홈</a> · ${tracks.map(t => `<a href="/education/${esc(t.key)}">${esc(t.name)} ${esc(t.displayKr || '')}</a>`).join(' · ')} · ${people.map(p => `<a href="/people/${esc(p.slug)}">${esc(p.name)}</a>`).join(' · ')} · <a href="/apply">교육 신청</a></nav>`;
+const nav = `<nav aria-label="사이트 메뉴"><a href="/">홈</a> · ${tracks.map(t => `<a href="/education/${esc(t.key)}">${esc(t.name)} ${esc(t.displayKr || '')}</a>`).join(' · ')} · ${people.map(p => `<a href="/people/${esc(p.slug)}">${esc(p.name)}</a>`).join(' · ')} · <a href="/apply">교육 신청</a>${S.contact && S.contact.kakaoChat ? ` · <a href="${esc(S.contact.kakaoChat)}">카카오톡 상담(비알아카데미)</a>` : ''}</nav>`;
 
 function courseList(t) {
   return `<ol>${(t.courses || []).map(c => `<li><h3>${esc(t.name)} ${esc(c.lv || '')} · ${esc(c.kr || '')}${c.en ? ` (${esc(c.en)})` : ''}</h3>${c.goal ? `<p>${esc(c.goal)}</p>` : ''}${c.target ? `<p>추천 대상: ${esc(c.target)}</p>` : ''}${(c.mods || []).length ? `<p>커리큘럼: ${c.mods.map(esc).join(', ')}</p>` : ''}${priceNum(c.price) ? `<p>수강료: ${esc(c.price)}${c.priceNote ? ` (${esc(c.priceNote)})` : ''}</p>` : (/free/i.test(c.price || '') ? '<p>수강료: 무료</p>' : '')}</li>`).join('')}</ol>`;
@@ -177,6 +178,7 @@ for (const p of people) {
         mainEntity: {
           '@type': 'Person', name: bareName(p.name), alternateName: p.en || undefined, jobTitle: role, image: abs(p.img), url,
           description: creds.slice(0, 6).join(', '), award: p.topAward || undefined,
+          sameAs: p.personalInstagram ? [`https://www.instagram.com/${p.personalInstagram}/`] : undefined,
           affiliation: { '@type': 'EducationalOrganization', name: 'BR ACADEMY', url: ORIGIN + '/' },
           ...(st ? { worksFor: st } : {}),
         },
