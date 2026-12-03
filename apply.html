@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script src="/i18n/i18n.js?v=20261203"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BR Academy 교육 신청</title>
 <meta name="description" content="BR Academy | 에스테틱 & 스파 교육 신청">
@@ -190,6 +191,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
     <h2>BR Academy</h2>
   </div>
   <div class="spacer"></div>
+  <div data-lang-slot></div>
   <a class="home" href="https://www.bracademy.co.kr" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
 </header>
 
@@ -224,7 +226,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
           </div>
           <div class="field" data-f="phone">
             <label class="lab" for="phone">휴대폰 번호<span class="req">필수</span></label>
-            <input type="tel" id="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
+            <input type="tel" id="phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
             <div class="err">휴대폰 번호를 정확히 입력해 주세요.</div>
           </div>
         </div>
@@ -407,10 +409,14 @@ function chips(el, items, single){
   });
 }
 // 전화번호 자동 하이픈
+// 해외 번호는 +국가번호로 입력 (예: +971501234567)
 $("phone").addEventListener("input", e=>{
-  const d=e.target.value.replace(/\D/g,"").slice(0,11);
+  const v=e.target.value.trim();
+  if(v.startsWith("+")){ e.target.value="+"+v.replace(/\D/g,"").slice(0,15); return; }
+  const d=v.replace(/\D/g,"").slice(0,11);
   e.target.value = d.length<4?d : d.length<8? d.replace(/(\d{3})(\d+)/,"$1-$2") : d.replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3");
 });
+if(window.BR_I18N && BR_I18N.lang!=="ko") $("phone").placeholder="+971 501234567 / 010-0000-0000";
 // 인스타 @ 자동
 $("insta").addEventListener("blur", e=>{ const v=e.target.value.trim().replace(/^@+/,""); e.target.value = v?"@"+v:""; });
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>i.closest("[data-f]")?.classList.remove("invalid")));
@@ -421,7 +427,7 @@ function validate(){
   const mark=(f,bad)=>{ const el=document.querySelector(`[data-f="${f}"]`); el.classList.toggle("invalid",bad); if(bad){ok=false; first=first||el;} };
   if(!state.course){ ok=false; $("courseErr").style.display="block"; first=first||$("coursePicker"); }
   mark("name", !$("name").value.trim());
-  mark("phone", !/^01\d-\d{3,4}-\d{4}$/.test($("phone").value));
+  mark("phone", !(/^01\d-\d{3,4}-\d{4}$/.test($("phone").value) || /^\+\d{7,15}$/.test($("phone").value)));
   mark("agree", !$("agree").checked);
   if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
   return ok;
