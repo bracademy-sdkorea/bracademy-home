@@ -522,6 +522,7 @@ window.BR_I18N_EN = {
 "박시현 근육학 1급 수료": "Park Si-hyun Myology, Level 1",
 "박시현 근육학 디플로마": "Park Si-hyun Myology Diploma",
 "반영구화장 1급": "Semi-permanent Makeup, Level 1",
+"ASIAN SKIN AWARD 1위": "ASIAN SKIN AWARD — 1st Place",
 "비올로직 호쉐시 스페셜 테라피스트": "Biologique Recherche Special Therapist",
 "세계건강뷰티협회 IBM 체형관리사 수료": "IBM Body Care Specialist, World Health & Beauty Association",
 "세계건강뷰티협회 산후관리사 수료": "Postpartum Care Specialist, World Health & Beauty Association",
