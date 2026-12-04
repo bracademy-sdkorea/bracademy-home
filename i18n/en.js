@@ -529,6 +529,8 @@ window.BR_I18N_EN = {
 "LG 프라엘, LG 이노텍 개발참여": "Development partner for LG Pra.L and LG Innotek",
 "LG 생활건강 '숨' 로시크숨마 교육 자문": "Training advisor for LG H&H su:m37° Losec Summa",
 "엑소코바이오 ASCE+ 자문위원": "Advisory board member, ExoCoBio ASCE+",
+"기업협업 · 앰배서더 · 방송활동": "Corporate Collaborations · Ambassadorships · Broadcasts",
+"한국예술원": "Korea Arts Institute",
 "ASIAN SKIN AWARD 1위": "ASIAN SKIN AWARD — 1st Place",
 "비올로직 호쉐시 스페셜 테라피스트": "Biologique Recherche Special Therapist",
 "세계건강뷰티협회 IBM 체형관리사 수료": "IBM Body Care Specialist, World Health & Beauty Association",
