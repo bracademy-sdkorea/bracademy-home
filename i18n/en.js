@@ -531,6 +531,7 @@ window.BR_I18N_EN = {
 "엑소코바이오 ASCE+ 자문위원": "Advisory board member, ExoCoBio ASCE+",
 "기업협업 · 앰배서더 · 방송활동": "Corporate Collaborations · Ambassadorships · Broadcasts",
 "한국예술원": "Korea Arts Institute",
+"김수진 원장은 한국의 유명 매체에 전문가 칼럼을 게재하고 있습니다.": "Director Sujin Kim writes expert columns for leading Korean media.",
 "ASIAN SKIN AWARD 1위": "ASIAN SKIN AWARD — 1st Place",
 "비올로직 호쉐시 스페셜 테라피스트": "Biologique Recherche Special Therapist",
 "세계건강뷰티협회 IBM 체형관리사 수료": "IBM Body Care Specialist, World Health & Beauty Association",
