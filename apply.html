@@ -333,7 +333,10 @@ const CONFIG = {
     "이용 목적: 교육 신청 확인, 참석 안내, 교육 운영, 신청자 관리 및 문의 대응",
     "보유 기간: 최근 교육 신청일로부터 1년"
   ],
-  doneMessage: "담당자가 확인 후 카카오 알림톡으로<br>교육 안내를 드릴게요. 감사합니다.",
+  doneMessage: "담당자가 확인 후<br>교육 안내 연락을 드릴게요. 감사합니다.",
+
+  /* 차티(직원 앱) 메시지함 'BR 아카데미' 방으로도 보내기 — 비우면 보내지 않음 */
+  appEndpoint: "https://spabr-staff.vercel.app/api/web-booking",
 
   /* 신청 저장 위치 — 둘 다 비워두면 '미리보기 모드'(저장 안 됨).
      ① 구글 시트: Apps Script '웹 앱 URL'(https://script.google.com/macros/s/…/exec)을 붙여넣기 */
@@ -448,6 +451,10 @@ $("form").addEventListener("submit", async e=>{
     status: "신규", created_at: new Date().toISOString()
   };
   const btn=$("submitBtn"); btn.disabled=true; btn.textContent="신청 중…";
+  // 차티 메시지함에도 남기기 (실패해도 신청은 그대로 진행)
+  if(CONFIG.appEndpoint){
+    try{ fetch(CONFIG.appEndpoint,{ method:"POST", keepalive:true, headers:{"Content-Type":"application/json"}, body: JSON.stringify(Object.assign({type:"academy"},data)) }).catch(()=>{}); }catch(e){}
+  }
   let saved=false;
   try{
     if(CONFIG.sheetUrl){
