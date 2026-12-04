@@ -335,12 +335,12 @@ const CONFIG = {
   ],
   doneMessage: "담당자가 확인 후<br>교육 안내 연락을 드릴게요. 감사합니다.",
 
-  /* 신청 저장 위치: 차티(직원 앱) 메시지함 'BR 아카데미' 방 */
+  /* 차티(직원 앱) 메시지함 'BR 아카데미' 방으로도 보내기 — 비우면 보내지 않음 */
   appEndpoint: "https://spabr-staff.vercel.app/api/web-booking",
 
   /* 신청 저장 위치 — 둘 다 비워두면 '미리보기 모드'(저장 안 됨).
      ① 구글 시트: Apps Script '웹 앱 URL'(https://script.google.com/macros/s/…/exec)을 붙여넣기 */
-   sheetUrl: "",   // 2026-12-04 구글 시트 저장 중단 — 신청은 차티(appEndpoint)로만 받아요
+   sheetUrl: "https://script.google.com/macros/s/AKfycbzHTXOIxItD_mFk_7Ddkeu4gRIv2DvdKM4JTgEt_-0FtdsVpgCJWoVdufH8fwCxkhiivQ/exec",
   /* ② (나중에) Supabase를 쓰게 되면 아래를 채우기 */
   supabaseUrl: "",       // 예: "https://xxxx.supabase.co"
   supabaseAnonKey: "",   // Supabase > Project Settings > API > anon public key
@@ -451,15 +451,13 @@ $("form").addEventListener("submit", async e=>{
     status: "신규", created_at: new Date().toISOString()
   };
   const btn=$("submitBtn"); btn.disabled=true; btn.textContent="신청 중…";
-
+  // 차티 메시지함에도 남기기 (실패해도 신청은 그대로 진행)
+  if(CONFIG.appEndpoint){
+    try{ fetch(CONFIG.appEndpoint,{ method:"POST", keepalive:true, headers:{"Content-Type":"application/json"}, body: JSON.stringify(Object.assign({type:"academy"},data)) }).catch(()=>{}); }catch(e){}
+  }
   let saved=false;
   try{
-    if(CONFIG.appEndpoint){
-      // 차티(직원 앱) 메시지함 'BR 아카데미' 방으로 저장
-      const r = await fetch(CONFIG.appEndpoint,{ method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(Object.assign({type:"academy"},data)) });
-      if(!r.ok) throw new Error(r.status);
-      saved=true;
-    } else if(CONFIG.sheetUrl){
+    if(CONFIG.sheetUrl){
       // 구글 시트로 전송 (Apps Script 웹 앱)
       await fetch(CONFIG.sheetUrl,{ method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data) });
       saved=true;
