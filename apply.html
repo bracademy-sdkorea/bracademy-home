@@ -58,6 +58,7 @@ button,input{font:inherit;color:inherit}
 .section h3 small{font-family:var(--sans);font-size:10px;color:var(--muted);font-weight:400;margin-left:4px}
 
 /* 과정 박스 */
+.beta-banner{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#302822;color:#fff;border:0;padding:18px 18px 16px;margin:0 0 18px;cursor:pointer;font:inherit}.beta-banner .bb-title{font-size:16px;font-weight:600;letter-spacing:-.01em}.beta-banner .bb-cta{font-size:12.5px;color:#e6cdb6}.beta-banner.hidden{display:none}
 .course{background:var(--accent-soft);border-left:3px solid var(--accent);padding:22px 18px 20px}
 .course .eyebrow{letter-spacing:.3em;font-size:9px}
 .course .name{font-family:var(--serif);font-size:18px;margin-top:8px}
@@ -207,6 +208,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
     <form class="body" id="form" novalidate>
       <!-- 과정 -->
       <div class="section" style="padding-top:4px">
+        <button type="button" class="beta-banner" id="betaBanner"><span class="bb-title">🚩에스테틱 운영 베타앱 출시🚩</span><span class="bb-cta">사전예약 신청하기 →</span></button>
         <div id="courseBox"></div>
         <div id="coursePicker" class="hidden">
           <h3>신청할 교육 과정을 선택해 주세요</h3>
@@ -313,7 +315,7 @@ const CONFIG = {
   /* code = 홈페이지 과정 코드(SK01…). alias = 예전 신청 링크 코드(BR L1…)도 계속 통하도록.
      홈페이지 '신청하기'로 들어오면 날짜·시간·강사·장소는 홈페이지 일정에서 자동으로 넘어옵니다. */
   courses: [
-    { code:"APP01", alias:"BETA",   track:"베타앱 출시",  name:"사전예약",                     date:"사전예약 접수 중", open:true },
+    { code:"APP01", alias:"BETA",   track:"🚩에스테틱 운영 베타앱 출시🚩", name:"에스테틱 운영 베타앱 사전예약",                     date:"사전예약 접수 중", open:true },
     { code:"SK01", alias:"BR L1",   track:"BR SKIN",    name:"피부 기초 완성",               open:true },
     { code:"SK02", alias:"BR L2",   track:"BR SKIN",    name:"트러블 전문 과정",             open:true },
     { code:"SK03", alias:"BR L3",   track:"BR SKIN",    name:"BR 수기 윤곽",                 open:true },
@@ -377,6 +379,7 @@ function initialCourse(){
 }
 function renderCourse(){
   const box=$("courseBox"), picker=$("coursePicker");
+  const bb=$("betaBanner"); if(bb){ bb.classList.toggle("hidden", !!(state.course && state.course.code==="APP01")); bb.onclick=()=>{ state.course=findCourse("APP01"); $("courseErr").style.display="none"; renderCourse(); }; }
   if(state.course){
     const c=state.course, meta=[ [c.date,c.time].filter(Boolean).join(" · "), c.teacher ].filter(Boolean).join("<br>");
     box.innerHTML = `<div class="course"><div class="eyebrow">COURSE · 신청 교육 과정</div>
