@@ -792,6 +792,8 @@ window.BR_I18N_EN = {
 "성함을 입력해 주세요.": "Please enter your name.",
 "휴대폰 번호": "Mobile number",
 "원장님 전용 혜택": "Owner-Only Benefits",
+"아래 내용은 선택사항입니다.": "Everything below is optional.",
+"성함·휴대폰 번호 입력과 맨 아래 개인정보 동의만 하시면 신청할 수 있어요.": "Just enter your name and phone number and agree to the privacy terms at the bottom to apply.",
 "전용 특가": "Exclusive pricing",
 "수강생·원장님 전용": "For students & clinic owners",
 "에스테틱 제품 특가 적용": "Special prices on aesthetic products",
