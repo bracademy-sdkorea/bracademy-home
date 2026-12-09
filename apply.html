@@ -58,7 +58,7 @@ button,input{font:inherit;color:inherit}
 .section h3 small{font-family:var(--sans);font-size:10px;color:var(--muted);font-weight:400;margin-left:4px}
 
 /* 과정 박스 */
-.beta-banner{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#302822;color:#fff;border:0;padding:18px 18px 16px;margin:0 0 18px;cursor:pointer;font:inherit}.beta-banner .bb-title{font-size:16px;font-weight:600;letter-spacing:-.01em}.beta-banner .bb-cta{font-size:12.5px;color:#e6cdb6}.beta-banner.hidden{display:none}.exo-banner{background:#825c49;margin-bottom:10px}.exo-banner .bb-meta{font-size:12.5px;color:#f3e4d6}.exo-banner .bb-cta{color:#fff3e8}
+.beta-banner{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#302822;color:#fff;border:0;padding:18px 18px 16px;margin:0 0 18px;cursor:pointer;font:inherit}.beta-banner .bb-title{font-size:16px;font-weight:600;letter-spacing:-.01em}.beta-banner .bb-cta{font-size:12.5px;color:#e6cdb6}.beta-banner.hidden{display:none}.picker button.more-toggle{justify-content:space-between;margin-top:10px;background:#f6f1ea;font-weight:500;font-size:14px;padding:15px 16px}.picker .mt-ico{font-size:12px;color:#8a7768;font-weight:400}.more-body{display:grid;gap:8px}.more-body.hidden{display:none}.exo-banner{background:#825c49;margin-bottom:10px}.exo-banner .bb-meta{font-size:12.5px;color:#f3e4d6}.exo-banner .bb-cta{color:#fff3e8}
 .course{background:var(--accent-soft);border-left:3px solid var(--accent);padding:22px 18px 20px}
 .course .eyebrow{letter-spacing:.3em;font-size:9px}
 .course .name{font-family:var(--serif);font-size:18px;margin-top:8px}
@@ -394,13 +394,20 @@ function renderCourse(){
   } else {
     box.classList.add("hidden"); picker.classList.remove("hidden");
     const list=$("pickerList"); list.innerHTML=""; let last="";
+    const tog=document.createElement("button"); tog.type="button"; tog.className="more-toggle"; tog.setAttribute("aria-expanded","false");
+    tog.innerHTML='<span>기타 교육 과정</span><span class="mt-ico">펼치기 ▾</span>';
+    const more=document.createElement("div"); more.className="more-body hidden";
+    tog.onclick=()=>{ const open=more.classList.toggle("hidden")===false; tog.setAttribute("aria-expanded",open); tog.querySelector(".mt-ico").textContent=open?"접기 ▴":"펼치기 ▾"; };
+    const featured=c=>c.code==="APP01";
     CONFIG.courses.filter(c=>c.open).forEach(c=>{
-      if(c.track!==last){ last=c.track; const g=document.createElement("div"); g.className="group"; g.textContent=c.track; list.appendChild(g); }
+      const target = featured(c) ? list : more;
+      if(c.track!==last){ last=c.track; const g=document.createElement("div"); g.className="group"; g.textContent=c.track; target.appendChild(g); }
       const b=document.createElement("button"); b.type="button";
       b.innerHTML=`<span class="tag">${c.code}</span><span class="pname">${c.name}</span><span class="pmeta">${c.date||"일정 추후 안내"}</span>`;
       b.onclick=()=>{ state.course=c; $("courseErr").style.display="none"; renderCourse(); window.scrollTo({top:0,behavior:"smooth"}); };
-      list.appendChild(b);
+      target.appendChild(b);
     });
+    if(more.children.length){ list.appendChild(tog); list.appendChild(more); }
   }
 }
 function chips(el, items, single){
