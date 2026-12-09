@@ -58,7 +58,7 @@ button,input{font:inherit;color:inherit}
 .section h3 small{font-family:var(--sans);font-size:10px;color:var(--muted);font-weight:400;margin-left:4px}
 
 /* 과정 박스 */
-.beta-banner{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#302822;color:#fff;border:0;padding:18px 18px 16px;margin:0 0 18px;cursor:pointer;font:inherit}.beta-banner .bb-title{font-size:16px;font-weight:600;letter-spacing:-.01em}.beta-banner .bb-cta{font-size:12.5px;color:#e6cdb6}.beta-banner.hidden{display:none}
+.beta-banner{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#302822;color:#fff;border:0;padding:18px 18px 16px;margin:0 0 18px;cursor:pointer;font:inherit}.beta-banner .bb-title{font-size:16px;font-weight:600;letter-spacing:-.01em}.beta-banner .bb-cta{font-size:12.5px;color:#e6cdb6}.beta-banner.hidden{display:none}.exo-banner{background:#825c49;margin-bottom:10px}.exo-banner .bb-meta{font-size:12.5px;color:#f3e4d6}.exo-banner .bb-cta{color:#fff3e8}
 .course{background:var(--accent-soft);border-left:3px solid var(--accent);padding:22px 18px 20px}
 .course .eyebrow{letter-spacing:.3em;font-size:9px}
 .course .name{font-family:var(--serif);font-size:18px;margin-top:8px}
@@ -209,6 +209,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
     <form class="body" id="form" novalidate>
       <!-- 과정 -->
       <div class="section" style="padding-top:4px">
+        <button type="button" class="beta-banner exo-banner" id="exoBanner"><span class="bb-title">✨엑소스킨아카데미✨ 세미나</span><span class="bb-meta">2027.01.13 (수) · 엑소코바이오 본사 (독산역)</span><span class="bb-cta">세미나 신청하기 →</span></button>
         <button type="button" class="beta-banner" id="betaBanner"><span class="bb-title">🚩에스테틱 운영 베타앱 출시🚩</span><span class="bb-cta">사전예약 신청하기 →</span></button>
         <div id="courseBox"></div>
         <div id="coursePicker" class="hidden">
@@ -381,6 +382,7 @@ function initialCourse(){
 }
 function renderCourse(){
   const box=$("courseBox"), picker=$("coursePicker");
+  const xb=$("exoBanner"); if(xb){ xb.classList.toggle("hidden", !!(state.course && state.course.code==="EX01")); xb.onclick=()=>{ state.course=Object.assign({}, findCourse("EX01"), { date:"2027.01.13 (수)", teacher:"엑소코바이오 본사 대표 및 원장 직강 · 엑소코바이오 본사 (독산역)", session:"exo0113" }); $("courseErr").style.display="none"; renderCourse(); }; }
   const bb=$("betaBanner"); if(bb){ bb.classList.toggle("hidden", !!(state.course && state.course.code==="APP01")); bb.onclick=()=>{ state.course=findCourse("APP01"); $("courseErr").style.display="none"; renderCourse(); }; }
   if(state.course){
     const c=state.course, meta=[ [c.date,c.time].filter(Boolean).join(" · "), c.teacher ].filter(Boolean).join("<br>");
