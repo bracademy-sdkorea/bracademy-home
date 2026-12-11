@@ -908,6 +908,7 @@ window.BR_I18N_EN = {
 "반영구 샵을 운영 중인데 에스테틱을 제대로 시작하고 싶어요": "I run a semi-permanent makeup shop and want to start esthetics properly",
 "왁싱샵을 운영 중인데 에스테틱을 제대로 시작하고 싶어요": "I run a waxing shop and want to start esthetics properly",
 "바디케어에 자신 있는데 산전산후를 추가하고 싶어요": "I'm confident in body care and want to add prenatal & postnatal care",
+"에스테틱을 창업했는데 저는 자격증이 없고, 직원을 교육시키고 싶어요": "I opened an esthetic shop without a license myself and want my staff trained",
 "오픈했는데 매출과 재방문이 기대에 못 미쳐요": "We've opened, but sales and return visits are below expectations",
 "화장품·장비 브랜드인데 제품 전용 관리법이 필요해요": "We're a cosmetic or device brand and need a treatment protocol for our products",
 "운영 중인 스파에 산전·산후나 헤드스파 메뉴를 넣고 싶어요": "I want to add pre/postnatal or head spa menus to my spa",
