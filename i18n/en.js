@@ -983,6 +983,16 @@ window.BR_I18N_EN = {
 "한국식 스파 창업,": "Opening a Korean-style spa —",
 "한국에서 피부관리실과 산후조리원 스파를 직접 운영해 온 원장들이 메뉴, 인력, 장비, SOP, 직원 교육까지 매장이 문을 여는 데 필요한 것을 함께 만듭니다.": "Directors who have run skin clinics and postpartum-care-center spas in Korea build everything your spa needs to open with you: menu, staffing, equipment, SOPs and staff training.",
 "스킨케어·산전산후·바디·헤드스파 메뉴별 SOP": "SOPs for each skin care, pre/postnatal, body and head spa menu",
-"운영 중인 스파에 한국식 스킨케어, 산전·산후, 바디, 헤드스파 메뉴를 넣고 싶어요": "I want to add Korean skin care, pre/postnatal, body or head spa menus to my spa"
+"운영 중인 스파에 한국식 스킨케어, 산전·산후, 바디, 헤드스파 메뉴를 넣고 싶어요": "I want to add Korean skin care, pre/postnatal, body or head spa menus to my spa",
+"운영 앱 차티": "Charti Operations App",
+"담당자별 예약표, 끌어서 시간·담당자 변경": "Booking board by therapist; drag to change time or therapist",
+"고객 카드와 관리 기록": "Client cards and treatment records",
+"왓츠앱·라인 메시지를 앱 한곳에서 확인": "WhatsApp and LINE messages in one inbox",
+"지점·직원별 권한과 판매·패키지 기록": "Branch & staff permissions; sales and package records",
+"도입 문의": "Contact us",
+"베타 운영 중": "Now in beta",
+"예약, 고객 기록, 해외 고객 메시지를 한곳에서 관리하고 싶어요": "I want bookings, client records and international client messages in one place",
+"C 운영 앱 차티": "C Charti Operations App",
+"추천: 패키지 C 운영 앱 차티. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Charti Operations App. See the highlighted card above."
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
