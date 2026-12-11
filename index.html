@@ -1460,7 +1460,7 @@ window.SITE = {
         "leadStrong": "필요한 단계만 고르셔도 됩니다.",
         "note": "패키지 비용은 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
         "packages": [
-          { "k": "A", "en": "TRAINING", "name": "교육", "who": "운영 중인 피부관리실·스파", "items": ["피부·헤드스파·산전산후 메뉴별 SOP", "현직 원장의 매장 방문 실습 교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "상담 후 견적", "sub": "일정 협의" },
+          { "k": "A", "en": "TRAINING", "name": "교육", "nameEn": "Technique Training", "who": "운영 중인 피부관리실·스파", "items": ["피부·헤드스파·산전산후 메뉴별 SOP", "현직 원장의 매장 방문 실습 교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "상담 후 견적", "sub": "일정 협의" },
           { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "창업을 준비하는 원장님", "items": ["상권 진단과 공간·동선·룸 구성 검토", "인력 구성, 메뉴와 가격·원가 설계", "장비·제품 제안과 매장용 프로토콜·SOP", "오픈 전 직원 교육 포함"], "price": "상담 후 견적", "sub": "일정 협의" },
           { "k": "C", "en": "OPERATION", "name": "운영관리", "who": "오픈한 매장", "items": ["월간 점검 (객단가, 재방문율, 룸 가동률)", "정기 미팅과 카카오톡 질의응답", "원가·SOP·위생 점검, 신입 직원 교육", "시즌 메뉴와 프로모션 기획"], "price": "월 단위 · 문의", "sub": "3·6·12개월" },
           { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
@@ -1497,7 +1497,7 @@ window.SITE = {
         "leadStrong": "필요한 단계만 고르셔도 됩니다.",
         "note": "표시 비용에 항공·숙박 등 출장 경비는 포함되지 않습니다. 나머지 패키지는 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
         "packages": [
-          { "k": "A", "en": "TRAINING", "name": "교육", "who": "운영 중인 스파", "items": ["스킨케어·산전산후·바디·헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 교육생 5명" },
+          { "k": "A", "en": "TRAINING", "name": "교육", "nameEn": "Technique Training", "who": "운영 중인 스파", "items": ["스킨케어·산전산후·바디·헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 교육생 5명" },
           { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "오픈 준비 중인 스파", "items": ["상권 진단과 공간·동선 검토", "인력 구성, 메뉴와 가격 설계", "장비 제안과 매장용 프로토콜·SOP", "현장 방문 2회, 교육 패키지 포함"], "price": "상담 후 견적", "sub": "6~8개월" },
           { "k": "C", "en": "OPERATION", "name": "운영관리", "who": "오픈한 스파", "items": ["월간 KPI 리포트 (객단가, 재방문율, 룸 가동률)", "정기 화상회의와 메신저 질의응답", "원가·SOP·위생 점검, 신입 원격 교육", "시즌 메뉴와 프로모션 기획"], "price": "월 단위 · 문의", "sub": "3·6·12개월" },
           { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
@@ -2459,7 +2459,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const r=startupRegion(key); if(!r) return '';
     const R=S.startup.regions;
     const tabs=`<nav class="su-tabs" aria-label="국내 · 해외 선택">${R.map(x=>`<a href="#/startup${x.key==='kr'?'':'/'+esc(x.key)}"${x.key===r.key?' class="on" aria-current="page"':''}>${esc(x.tab)}<small>${esc(x.tabEn)}</small></a>`).join('')}</nav>`;
-    const route=`<div class="su-route" id="suRoute">${r.packages.map(p=>`<article class="su-st" data-k="${esc(p.k)}"><div class="dot">${esc(p.k)}</div><span class="kind">${esc(p.en)}</span><h3>${esc(p.name)}</h3><span class="who">${esc(p.who)}</span><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="su-price"><b>${esc(p.price)}</b><small>${esc(p.sub)}</small></div></article>`).join('')}</div>`;
+    const route=`<div class="su-route" id="suRoute">${r.packages.map(p=>`<article class="su-st" data-k="${esc(p.k)}"><div class="dot">${esc(p.k)}</div><span class="kind">${esc(p.en)}</span><h3>${esc(((window.BR_I18N&&BR_I18N.lang)||'ko')!=='ko'&&p.nameEn?p.nameEn:p.name)}</h3><span class="who">${esc(p.who)}</span><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="su-price"><b>${esc(p.price)}</b><small>${esc(p.sub)}</small></div></article>`).join('')}</div>`;
     const c=r.case;
     const steps=[['문의','매장 현황과 원하시는 내용을 남겨 주세요.'],['무료 진단 미팅',r.meetStep],['제안서와 계약','범위, 일정, 산출물, 비용을 문서로 확정합니다.'],['진행과 공유','단계별로 진행하고 업무 이력표로 매번 공유합니다.']];
     const alt=r.key==='kr'?kakaoLink('카카오톡 상담하기',''):`<a href="mailto:${esc(S.startup.email)}?subject=${encodeURIComponent('BR ACADEMY Spa Startup Package')}">이메일 문의 · ${esc(S.startup.email)} <span aria-hidden="true">↗</span></a>`;
