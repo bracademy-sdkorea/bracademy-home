@@ -899,6 +899,7 @@ window.BR_I18N_EN = {
 "USD 5,000부터": "From USD 5,000",
 "3일 · 교육생 5명": "3 days · 5 trainees",
 "6~8개월": "6–8 months",
+"1~2개월": "1–2 months",
 "어떤 패키지가 맞을까요": "Which package fits you?",
 "지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.": "Tap the situation closest to yours and the matching package is highlighted above. Packages can be contracted separately or together.",
 "운영 중인 샵에 헤드스파나 산전·산후 메뉴를 넣고 싶어요": "I want to add head spa or pre/postnatal menus to my shop",
