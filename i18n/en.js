@@ -897,7 +897,7 @@ window.BR_I18N_EN = {
 "3·6·12개월": "3, 6 or 12 months",
 "1종 4~6주": "4–6 weeks per protocol",
 "USD 5,000부터": "From USD 5,000",
-"3일 · 교육생 5명": "3 days · 5 trainees",
+"3일 · 최대 5명": "3 days · max 5 trainees",
 "6~8개월": "6–8 months",
 "1~2개월": "1–2 months",
 "어떤 패키지가 맞을까요": "Which package fits you?",
