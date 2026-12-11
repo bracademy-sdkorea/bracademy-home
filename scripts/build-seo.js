@@ -6,6 +6,7 @@
  *      /                       홈
  *      /education/<트랙키>       교육 트랙 (홈에 노출되는 트랙만)
  *      /people/<강사 slug>       강사 상세
+ *      /startup, /startup/global 창업패키지 (국내 · 해외)
  *  - sitemap.xml, robots.txt
  * 화면은 기존과 똑같이 자바스크립트가 그립니다. 여기서 넣는 본문은 검색로봇(네이버·구글)이 읽는 용도입니다.
  *
@@ -87,7 +88,7 @@ function head({ title, desc, url, image, type = 'website', jsonld = [] }) {
 
 // 3) 검색로봇용 본문 (JS가 실행되면 실제 화면으로 바로 교체됨)
 const box = inner => `<div class="wrap" style="padding:60px 20px;line-height:1.9">${inner}</div>`;
-const nav = `<nav aria-label="사이트 메뉴"><a href="/">홈</a> · ${tracks.map(t => `<a href="/education/${esc(t.key)}">${esc(t.name)} ${esc(t.displayKr || '')}</a>`).join(' · ')} · ${people.map(p => `<a href="/people/${esc(p.slug)}">${esc(p.name)}</a>`).join(' · ')} · <a href="/apply">교육 신청</a>${S.contact && S.contact.kakaoChat ? ` · <a href="${esc(S.contact.kakaoChat)}">카카오톡 상담(비알아카데미)</a>` : ''}</nav>`;
+const nav = `<nav aria-label="사이트 메뉴"><a href="/">홈</a> · ${tracks.map(t => `<a href="/education/${esc(t.key)}">${esc(t.name)} ${esc(t.displayKr || '')}</a>`).join(' · ')} · ${people.map(p => `<a href="/people/${esc(p.slug)}">${esc(p.name)}</a>`).join(' · ')} · <a href="/startup">창업패키지</a> · <a href="/apply">교육 신청</a>${S.contact && S.contact.kakaoChat ? ` · <a href="${esc(S.contact.kakaoChat)}">카카오톡 상담(비알아카데미)</a>` : ''}</nav>`;
 
 function courseList(t) {
   return `<ol>${(t.courses || []).map(c => `<li><h3>${esc(t.name)} ${esc(c.lv || '')} · ${esc(c.kr || '')}${c.en ? ` (${esc(c.en)})` : ''}</h3>${c.goal ? `<p>${esc(c.goal)}</p>` : ''}${c.target ? `<p>추천 대상: ${esc(c.target)}</p>` : ''}${(c.mods || []).length ? `<p>커리큘럼: ${c.mods.map(esc).join(', ')}</p>` : ''}${priceNum(c.price) ? `<p>수강료: ${esc(c.price)}${c.priceNote ? ` (${esc(c.priceNote)})` : ''}</p>` : (/free/i.test(c.price || '') ? '<p>수강료: 무료</p>' : '')}</li>`).join('')}</ol>`;
@@ -186,6 +187,28 @@ for (const p of people) {
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'BR ACADEMY', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '강사 소개', item: ORIGIN + '/#/people' }, { '@type': 'ListItem', position: 3, name: p.name, item: url }] },
     ],
     body: box(`<h1>${esc(p.name)} ${p.en ? `(${esc(p.en)})` : ''}</h1><p>${esc(role)}</p>${p.topAward ? `<p>${esc(p.topAward)}</p>` : ''}<h2>주요 경력</h2><ul>${(p.creds || creds).map(c => `<li>${esc(c)}</li>`).join('')}</ul>${storeBlock(p.store)}${scheduleList(x => x.instructor === p.name)}${journalList(j => p === S.director ? !j.author || j.author === p.name : j.author === p.name, 20)}${nav}`),
+  });
+}
+
+// 창업패키지 (국내 · 해외)
+for (const r of ((S.startup && S.startup.regions) || [])) {
+  const slug = r.key === 'kr' ? 'startup' : `startup/${r.key}`;
+  const url = `${ORIGIN}/${slug}`;
+  const where = r.key === 'kr' ? '국내' : '해외';
+  pages.push({
+    file: `${slug}.html`, url,
+    title: `${where} 에스테틱·스파 창업패키지 | BR ACADEMY 비알아카데미`,
+    desc: clip(`${r.title.join(' ')}. ${r.lead} ${r.packages.map(p => `${p.k} ${p.name}`).join(' · ')}.`, 155),
+    image: abs('images/hero.jpg'),
+    jsonld: [
+      {
+        '@context': 'https://schema.org', '@type': 'Service', name: `BR ACADEMY ${where} 창업패키지`, serviceType: '에스테틱·스파 창업 교육 및 컨설팅',
+        provider: { '@type': 'EducationalOrganization', name: 'BR ACADEMY', url: ORIGIN + '/' }, areaServed: r.key === 'kr' ? 'KR' : 'Worldwide', url,
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: `${where} 창업패키지`, itemListElement: r.packages.map(p => ({ '@type': 'Offer', name: `${p.k} ${p.name}`, description: p.items.join(', '), ...(/^USD ([\d,]+)/.test(p.price) ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: Number(p.price.match(/^USD ([\d,]+)/)[1].replace(/,/g, '')), priceCurrency: 'USD' } } : {}) })) },
+      },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'BR ACADEMY', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: `${where} 창업패키지`, item: url }] },
+    ],
+    body: box(`<h1>${esc(r.title.join(' '))}</h1><p>${esc(r.lead)}</p>${r.packages.map(p => `<section><h2>${esc(p.k)} ${esc(p.name)} — ${esc(p.who)}</h2><ul>${p.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p>${esc(p.price)} · ${esc(p.sub)}</p></section>`).join('')}<p>${esc(r.note)}</p><h2>수행 사례: ${esc(r.case.title.join(' '))}</h2>${r.case.paras.map(t => `<p>${esc(t)}</p>`).join('')}${nav}`),
   });
 }
 
