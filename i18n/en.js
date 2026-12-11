@@ -986,7 +986,7 @@ window.BR_I18N_EN = {
 "운영 중인 스파에 한국식 스킨케어, 산전·산후, 바디, 헤드스파 메뉴를 넣고 싶어요": "I want to add Korean skin care, pre/postnatal, body or head spa menus to my spa",
 "운영 앱 차티": "Charti Operations App",
 "담당자별 예약표, 끌어서 시간·담당자 변경": "Booking board by therapist; drag to change time or therapist",
-"고객 카드와 관리 기록": "Client cards and treatment records",
+"고객 차트 데이터화, 관리 기록": "Digitized client charts and treatment records",
 "왓츠앱·라인 메시지를 앱 한곳에서 확인": "WhatsApp and LINE messages in one inbox",
 "지점·직원별 권한과 판매·패키지 기록": "Branch & staff permissions; sales and package records",
 "도입 문의": "Contact us",
