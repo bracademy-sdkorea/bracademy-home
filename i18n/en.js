@@ -978,6 +978,10 @@ window.BR_I18N_EN = {
 "추천: 패키지 A 교육. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package A, Training. See the highlighted card above.",
 "추천: 패키지 B 오픈 컨설팅. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package B, Opening Consulting. See the highlighted card above.",
 "추천: 패키지 C 운영관리. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Operations Management. See the highlighted card above.",
-"추천: 패키지 D 브랜드 전용 프로토콜. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package D, Brand Protocol. See the highlighted card above."
+"추천: 패키지 D 브랜드 전용 프로토콜. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package D, Brand Protocol. See the highlighted card above.",
+"한국식 스파 창업,": "Opening a Korean-style spa —",
+"한국에서 피부관리실과 산후조리원 스파를 직접 운영해 온 원장들이 메뉴, 인력, 장비, SOP, 직원 교육까지 매장이 문을 여는 데 필요한 것을 함께 만듭니다.": "Directors who have run skin clinics and postpartum-care-center spas in Korea build everything your spa needs to open with you: menu, staffing, equipment, SOPs and staff training.",
+"스킨케어·산전산후·바디·헤드스파 메뉴별 SOP": "SOPs for each skin care, pre/postnatal, body and head spa menu",
+"운영 중인 스파에 한국식 스킨케어, 산전·산후, 바디, 헤드스파 메뉴를 넣고 싶어요": "I want to add Korean skin care, pre/postnatal, body or head spa menus to my spa"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();

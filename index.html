@@ -559,6 +559,8 @@ body.jv-open{overflow:hidden}
 .su-tabs a.on{background:var(--ink);color:#f7f4ef}.su-tabs a.on small{color:#d9c6b6}
 .su-head{text-align:center}
 .su-head h1{font:300 clamp(26px,3.6vw,42px)/1.45 var(--serif);letter-spacing:-.04em;margin:18px 0 0;text-wrap:balance}
+.su-menus{list-style:none;padding:0;margin:22px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.su-menus li{font:400 12px var(--en);letter-spacing:.14em;text-transform:uppercase;color:var(--su-acc);border:1px solid var(--su-acc);padding:7px 14px}
 .su-rule{width:44px;height:1px;background:var(--su-mute);margin:26px auto}
 .su-lead{max-width:38em;margin:0 auto;color:var(--su-body);font-size:15px;line-height:2}
 .su-lead strong{color:var(--ink);font-weight:500}
@@ -1489,18 +1491,19 @@ window.SITE = {
         "tab": "해외 창업",
         "tabEn": "GLOBAL",
         "eyebrow": "SPA STARTUP PACKAGE · GLOBAL",
-        "title": ["산전·산후 스파와 헤드스파 창업,", "교육부터 오픈과 운영까지"],
-        "lead": "산후조리원 스파를 직접 운영해 온 원장들이 메뉴, 인력, 장비, SOP, 직원 교육까지 매장이 문을 여는 데 필요한 것을 함께 만듭니다.",
+        "title": ["한국식 스파 창업,", "교육부터 오픈과 운영까지"],
+        "menus": ["Korean Glow Skin Care", "Pre & Postnatal Care", "Korean Body Relaxing", "Head Spa"],
+        "lead": "한국에서 피부관리실과 산후조리원 스파를 직접 운영해 온 원장들이 메뉴, 인력, 장비, SOP, 직원 교육까지 매장이 문을 여는 데 필요한 것을 함께 만듭니다.",
         "leadStrong": "필요한 단계만 고르셔도 됩니다.",
         "note": "표시 비용에 항공·숙박 등 출장 경비는 포함되지 않습니다. 나머지 패키지는 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
         "packages": [
-          { "k": "A", "en": "TRAINING", "name": "교육", "who": "운영 중인 스파", "items": ["산전·산후 또는 헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 교육생 5명" },
+          { "k": "A", "en": "TRAINING", "name": "교육", "who": "운영 중인 스파", "items": ["스킨케어·산전산후·바디·헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 교육생 5명" },
           { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "오픈 준비 중인 스파", "items": ["상권 진단과 공간·동선 검토", "인력 구성, 메뉴와 가격 설계", "장비 제안과 매장용 프로토콜·SOP", "현장 방문 2회, 교육 패키지 포함"], "price": "상담 후 견적", "sub": "6~8개월" },
           { "k": "C", "en": "OPERATION", "name": "운영관리", "who": "오픈한 스파", "items": ["월간 KPI 리포트 (객단가, 재방문율, 룸 가동률)", "정기 화상회의와 메신저 질의응답", "원가·SOP·위생 점검, 신입 원격 교육", "시즌 메뉴와 프로모션 기획"], "price": "월 단위 · 문의", "sub": "3·6·12개월" },
           { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
         ],
         "situations": [
-          ["운영 중인 스파에 산전·산후나 헤드스파 메뉴를 넣고 싶어요", "A"],
+          ["운영 중인 스파에 한국식 스킨케어, 산전·산후, 바디, 헤드스파 메뉴를 넣고 싶어요", "A"],
           ["직원 기술을 한국 수준으로 끌어올리고 싶어요", "A"],
           ["새 스파를 열거나 호텔·병원·조리원에 스파를 만들어요", "B"],
           ["공간은 있는데 메뉴, 가격, 인력, 장비가 막막해요", "B"],
@@ -2461,7 +2464,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const steps=[['문의','매장 현황과 원하시는 내용을 남겨 주세요.'],['무료 진단 미팅',r.meetStep],['제안서와 계약','범위, 일정, 산출물, 비용을 문서로 확정합니다.'],['진행과 공유','단계별로 진행하고 업무 이력표로 매번 공유합니다.']];
     const alt=r.key==='kr'?kakaoLink('카카오톡 상담하기',''):`<a href="mailto:${esc(S.startup.email)}?subject=${encodeURIComponent('BR ACADEMY Spa Startup Package')}">이메일 문의 · ${esc(S.startup.email)} <span aria-hidden="true">↗</span></a>`;
     return `<div class="su-page" data-region="${esc(r.key)}">
-    <section class="su-hero" id="startup"><div class="wrap">${tabs}<div class="su-head"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${r.title.map(esc).join('<br>')}</h1><div class="su-rule"></div><p class="su-lead">${esc(r.lead)} <strong>${esc(r.leadStrong)}</strong></p></div>${route}<p class="su-note">${esc(r.note)}</p></div></section>
+    <section class="su-hero" id="startup"><div class="wrap">${tabs}<div class="su-head"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${r.title.map(esc).join('<br>')}</h1>${(r.menus||[]).length?`<ul class="su-menus" lang="en">${r.menus.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}<div class="su-rule"></div><p class="su-lead">${esc(r.lead)} <strong>${esc(r.leadStrong)}</strong></p></div>${route}<p class="su-note">${esc(r.note)}</p></div></section>
     <section class="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p></div></div></section>
     <section class="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
     <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
