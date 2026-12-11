@@ -993,6 +993,9 @@ window.BR_I18N_EN = {
 "베타 운영 중": "Now in beta",
 "예약, 고객 기록, 해외 고객 메시지를 한곳에서 관리하고 싶어요": "I want bookings, client records and international client messages in one place",
 "C 운영 앱 차티": "C Charti Operations App",
-"추천: 패키지 C 운영 앱 차티. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Charti Operations App. See the highlighted card above."
+"추천: 패키지 C 운영 앱 차티. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Charti Operations App. See the highlighted card above.",
+"운영관리 앱": "Operation Management App",
+"C 운영관리 앱": "C Operation Management App",
+"추천: 패키지 C 운영관리 앱. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Operation Management App. See the highlighted card above."
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
