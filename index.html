@@ -586,6 +586,7 @@ body.jv-open{overflow:hidden}
 .su-opt:hover{background:var(--bg)}
 .su-opt:focus-visible,.su-tabs a:focus-visible,.su-form select:focus-visible{outline:2px solid var(--su-acc);outline-offset:2px}
 .su-opt[aria-pressed=true]{background:var(--ink);color:#f7f4ef}
+.su-opt:last-child:nth-child(odd){grid-column:1/-1}
 .su-opt i{font:400 15px var(--en);font-style:normal;color:var(--su-acc);flex:none;width:14px}
 .su-opt[aria-pressed=true] i{color:#f7f4ef}
 .su-answer{margin-top:14px;font-size:14px;color:var(--su-acc);min-height:1.7em}
@@ -1467,6 +1468,7 @@ window.SITE = {
           ["직원 관리 실력을 한 단계 끌어올리고 싶어요", "A"],
           ["피부관리실·스파를 새로 오픈하려고 해요", "B"],
           ["자리는 구했는데 메뉴, 가격, 인력, 장비가 막막해요", "B"],
+          ["반영구 샵을 운영 중인데 에스테틱을 제대로 시작하고 싶어요", "B"],
           ["오픈했는데 매출과 재방문이 기대에 못 미쳐요", "C"],
           ["화장품·장비 브랜드인데 제품 전용 관리법이 필요해요", "D"]
         ],
