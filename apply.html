@@ -65,17 +65,17 @@ button,input{font:inherit;color:inherit}
 .course .meta{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
 .course .change{font-size:11px;color:var(--accent);background:none;border:none;text-decoration:underline;cursor:pointer;margin-top:10px;padding:0}
 .feat-head{margin:0 0 14px}
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#302822;color:#fff;border:2px solid #302822;padding:18px 20px;cursor:pointer;font:inherit;min-height:132px}
-.feat .feat-tag{font-size:10.5px;letter-spacing:.16em;color:#d9b99c;font-weight:600}
+.feat-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.feat{display:grid;grid-template-columns:1fr auto;grid-template-areas:"tag cta" "title cta" "meta cta";column-gap:16px;row-gap:4px;align-items:center;text-align:left;background:#302822;color:#fff;border:2px solid #302822;padding:16px 20px;cursor:pointer;font:inherit}
+.feat .feat-tag{grid-area:tag;font-size:10.5px;letter-spacing:.16em;color:#d9b99c;font-weight:600}
 .feat .feat-title,.feat .feat-meta{word-break:keep-all}
-.feat .feat-title{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
-.feat .feat-meta{font-size:12.5px;color:#d8cfc6;line-height:1.5}
-.feat .feat-cta{margin-top:auto;padding-top:6px;font-size:12.5px;color:#f0d9c2}
+.feat .feat-title{grid-area:title;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.feat .feat-meta{grid-area:meta;font-size:12.5px;color:#d8cfc6;line-height:1.5}
+.feat .feat-cta{grid-area:cta;font-size:12.5px;color:#f0d9c2;white-space:nowrap}
 .feat:hover{background:#3d332c}
 .feat.on{background:#fff;color:#302822;border-color:#825c49}
 .feat.on .feat-tag{color:#825c49}.feat.on .feat-meta{color:#6b5a4e}.feat.on .feat-cta{color:#825c49;font-weight:600}
-@media (max-width:620px){.feat-grid{grid-template-columns:1fr}.feat{min-height:0}}
+@media (max-width:620px){.feat{grid-template-columns:1fr;grid-template-areas:"tag" "title" "meta" "cta"}.feat .feat-cta{margin-top:6px}}
 .picker button.more-toggle{justify-content:space-between;margin-top:12px;background:#f6f1ea;font-weight:500;font-size:14px;padding:15px 20px}
 #courseBox .course{margin-top:12px}
 .picker{display:grid;gap:8px;margin-top:4px}
@@ -228,6 +228,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
         <div class="feat-grid">
           <button type="button" class="feat" id="exoBanner"><span class="feat-tag">SEMINAR</span><span class="feat-title">✨엑소스킨아카데미 세미나</span><span class="feat-meta">1월 13일(수) · 엑소코바이오 본사(독산역)</span><span class="feat-cta">신청하기 →</span></button>
           <button type="button" class="feat" id="betaBanner"><span class="feat-tag">BETA APP</span><span class="feat-title">🚩에스테틱 운영 베타앱 출시</span><span class="feat-meta">사전예약 중 · 오픈 시 무료 체험</span><span class="feat-cta">사전예약하기 →</span></button>
+          <button type="button" class="feat" id="parcBanner"><span class="feat-tag">PARC BODY</span><span class="feat-title">🤍산전산후 교육</span><span class="feat-meta">산전 관리 · 산후 회복 · 바디 컨투어링</span><span class="feat-cta">교육 신청하기 →</span></button>
         </div>
         <div id="courseBox"></div>
         <div id="coursePicker" class="hidden">
@@ -342,6 +343,7 @@ const CONFIG = {
     { code:"SK02", alias:"BR L2",   track:"BR SKIN",    name:"트러블 전문 과정",             open:true },
     { code:"SK03", alias:"BR L3",   track:"BR SKIN",    name:"BR 수기 윤곽",                 open:true },
     { code:"SK04", alias:"BR L4",   track:"BR SKIN",    name:"BR 통합 마스터 (1-3단계)",     open:true },
+    { code:"PARC", alias:"PARC",    track:"PARC BODY",  name:"산전산후 교육 신청",           date:"과정·일정 상담 후 안내", open:true, hideInList:true },
     { code:"PA01", alias:"PARC L1", track:"PARC BODY",  name:"산전 전문 관리",               open:true },
     { code:"PA02", alias:"PARC L2", track:"PARC BODY",  name:"산후 회복·부종 관리",          open:true },
     { code:"PA03", alias:"PARC L3", track:"PARC BODY",  name:"산후 바디 컨투어링",           open:true },
@@ -402,6 +404,7 @@ function initialCourse(){
 function renderCourse(){
   const box=$("courseBox"), picker=$("coursePicker");
   const xb=$("exoBanner"); if(xb){ const xOn=!!(state.course && state.course.code==="EX01"); xb.classList.toggle("on", xOn); xb.querySelector(".feat-cta").textContent = xOn ? "✓ 선택됨" : "신청하기 →"; xb.onclick=()=>{ state.course=Object.assign({}, findCourse("EX01"), { date:"2027.01.13 (수)", teacher:"엑소코바이오 본사 대표 및 원장 직강 · 엑소코바이오 본사 (독산역)", session:"exo0113" }); $("courseErr").style.display="none"; renderCourse(); }; }
+  const pb=$("parcBanner"); if(pb){ const pOn=!!(state.course && state.course.code==="PARC"); pb.classList.toggle("on", pOn); pb.querySelector(".feat-cta").textContent = pOn ? "✓ 선택됨" : "교육 신청하기 →"; pb.onclick=()=>{ state.course=findCourse("PARC"); $("courseErr").style.display="none"; renderCourse(); }; }
   const bb=$("betaBanner"); if(bb){ const bOn=!!(state.course && state.course.code==="APP01"); bb.classList.toggle("on", bOn); bb.querySelector(".feat-cta").textContent = bOn ? "✓ 선택됨" : "사전예약하기 →"; bb.onclick=()=>{ state.course=findCourse("APP01"); $("courseErr").style.display="none"; renderCourse(); }; }
   if(state.course){
     const c=state.course, meta=[ [c.date,c.time].filter(Boolean).join(" · "), c.teacher ].filter(Boolean).join("<br>");
@@ -417,7 +420,7 @@ function renderCourse(){
     tog.innerHTML='<span>기타 교육 과정</span><span class="mt-ico">펼치기 ▾</span>';
     const more=document.createElement("div"); more.className="more-body hidden";
     tog.onclick=()=>{ const open=more.classList.toggle("hidden")===false; tog.setAttribute("aria-expanded",open); tog.querySelector(".mt-ico").textContent=open?"접기 ▴":"펼치기 ▾"; };
-    CONFIG.courses.filter(c=>c.open && c.code!=="APP01").forEach(c=>{
+    CONFIG.courses.filter(c=>c.open && c.code!=="APP01" && !c.hideInList).forEach(c=>{
       const target = more;
       if(c.track!==last){ last=c.track; const g=document.createElement("div"); g.className="group"; g.textContent=c.track; target.appendChild(g); }
       const b=document.createElement("button"); b.type="button";
