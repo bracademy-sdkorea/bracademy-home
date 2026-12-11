@@ -550,6 +550,76 @@ body.jv-open{overflow:hidden}
 @media(max-width:900px){.social-dream{margin-top:44px;padding-top:40px}.social-dream h3{font-size:22px}.social-photos.two{gap:8px}.social-photos figcaption{font-size:11px}}
 .jc-author{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--line);font-size:11px;color:var(--accent);border-radius:20px;line-height:1.6}
 .fm-journal{display:inline-block;margin-top:8px;font-size:12.5px}.journal-author-note{display:flex;align-items:center;gap:14px;margin:-6px 0 22px;font-size:13.5px;color:var(--sub)}.journal-author-note b{color:var(--ink);font-weight:500}.journal-author-note button{border:1px solid var(--line);background:transparent;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+/* ── 창업패키지 (#/startup) ── */
+.su-page{--su-acc:#98513e;--su-card:#f7f4ef;--su-line:#e1d8cc;--su-mute:#766a5e;--su-body:#5a5148}
+.su-hero{padding:72px 0 96px;background:var(--bg)}
+.su-tabs{display:flex;justify-content:center;gap:0;margin:0 auto 46px;border:1px solid var(--su-line);width:max-content;max-width:100%;background:var(--su-card)}
+.su-tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 30px;min-width:150px;min-height:44px;font-size:14px;color:var(--su-body)}
+.su-tabs a small{font:400 10px var(--en);letter-spacing:.3em;color:var(--su-mute)}
+.su-tabs a.on{background:var(--ink);color:#f7f4ef}.su-tabs a.on small{color:#d9c6b6}
+.su-head{text-align:center}
+.su-head h1{font:300 clamp(26px,3.6vw,42px)/1.45 var(--serif);letter-spacing:-.04em;margin:18px 0 0;text-wrap:balance}
+.su-rule{width:44px;height:1px;background:var(--su-mute);margin:26px auto}
+.su-lead{max-width:38em;margin:0 auto;color:var(--su-body);font-size:15px;line-height:2}
+.su-lead strong{color:var(--ink);font-weight:500}
+.su-route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.su-route:before{content:"";position:absolute;left:12%;right:12%;top:27px;height:1px;background:var(--su-mute);opacity:.6}
+.su-st{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--su-card);padding:76px 24px 24px;border:1px solid transparent;transition:opacity .3s,border-color .3s,transform .3s}
+.su-st .dot{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 18px var(--en);background:var(--bg);color:var(--su-acc);border:1px solid var(--su-acc)}
+.su-st .kind{font:400 11px var(--en);letter-spacing:.2em;color:var(--su-acc)}
+.su-st h3{font:500 21px/1.5 var(--sans)}
+.su-st .who{font-size:14px;color:var(--su-mute)}
+.su-st ul{margin:6px 0 0;padding:16px 0 0 18px;border-top:1px solid var(--su-line);font-size:14px;color:var(--su-body)}
+.su-st li{margin:3px 0}
+.su-price{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.su-price b{font:400 17px var(--sans);white-space:nowrap}
+.su-price small{font-size:12px;color:var(--su-mute)}
+.su-route.pick .su-st{opacity:.45}
+.su-route.pick .su-st.hit{opacity:1;border-color:var(--su-acc);transform:translateY(-6px)}
+.su-note{margin-top:20px;font-size:13px;color:var(--su-mute)}
+.su-choose{background:#e7e1d8;padding:96px 0}
+.su-chgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:28px 64px;align-items:start}
+.su-h2{font:400 clamp(24px,2.8vw,31px)/1.45 var(--serif);letter-spacing:-.04em;margin-top:14px}
+.su-chgrid .sub{margin-top:14px;color:var(--su-body);font-size:15px}
+.su-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--su-line);border:1px solid var(--su-line)}
+.su-opt{font:300 15px/1.6 var(--sans);text-align:left;color:var(--ink);background:var(--su-card);border:0;padding:16px 18px;min-height:44px;display:flex;gap:14px;align-items:flex-start}
+.su-opt:hover{background:var(--bg)}
+.su-opt:focus-visible,.su-tabs a:focus-visible,.su-form select:focus-visible{outline:2px solid var(--su-acc);outline-offset:2px}
+.su-opt[aria-pressed=true]{background:var(--ink);color:#f7f4ef}
+.su-opt i{font:400 15px var(--en);font-style:normal;color:var(--su-acc);flex:none;width:14px}
+.su-opt[aria-pressed=true] i{color:#f7f4ef}
+.su-answer{margin-top:14px;font-size:14px;color:var(--su-acc);min-height:1.7em}
+.su-case{background:var(--bg);padding:96px 0}
+.su-casegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px 64px;align-items:start}
+.su-casegrid .txt{display:grid;gap:16px;color:var(--su-body);font-size:15px}
+.su-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--su-line);border:1px solid var(--su-line);margin-bottom:24px}
+.su-nums div{background:var(--su-card);padding:18px 16px}
+.su-nums b{display:block;font:300 clamp(22px,2.6vw,30px)/1.2 var(--en);color:var(--ink);white-space:nowrap}
+.su-nums span{font-size:12px;color:var(--su-mute)}
+.su-did{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding:0;margin:0;list-style:none;font-size:14px;color:var(--su-body)}
+.su-did li{padding:12px 0;border-bottom:1px solid var(--su-line);display:flex;gap:14px}
+.su-did li b{flex:none;width:4.6em;color:var(--ink);font-weight:500}
+.su-flow{background:var(--su-card);padding:96px 0}
+.su-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:40px 0 0}
+.su-steps li{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:6px}
+.su-steps em{font:400 11px var(--en);font-style:normal;letter-spacing:.2em;color:var(--su-acc)}
+.su-steps b{font-size:17px;font-weight:500}
+.su-steps span{font-size:14px;color:var(--su-body)}
+.su-cta{background:#352e2a;color:#f7f4ef;padding:96px 0}
+.su-cta .eyebrow{color:#c9b6a6}
+.su-ctagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.su-cta .su-h2{color:#f7f4ef;font-weight:300}
+.su-cta p{color:#cfc4b8;margin-top:16px;font-size:15px}
+.su-form{display:grid;gap:14px;border:1px solid #5a5048;padding:26px}
+.su-form label{font-size:13px;display:grid;gap:6px;color:#cfc4b8}
+.su-form select{font:300 16px var(--sans);padding:11px 12px;border:1px solid #6f6458;border-radius:0;background:#f7f4ef;color:#2a2420;min-height:46px}
+.su-form .btn{background:#f7f4ef;color:#2a2420;width:100%}
+.su-form .su-alt{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px}
+.su-form .su-alt a{color:#f2e6da;border-bottom:1px solid #8d7a6c;padding:6px 0}
+.su-teaser{margin-top:26px;font-size:14px}
+@media(max-width:900px){.su-route{grid-template-columns:repeat(2,minmax(0,1fr))}.su-route:before{display:none}.su-chgrid,.su-casegrid,.su-ctagrid{grid-template-columns:minmax(0,1fr)}.su-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.su-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.su-hero{padding:44px 0 64px}.su-tabs a{min-width:0;flex:1;padding:10px 14px}.su-tabs{width:100%}.su-route{grid-template-columns:minmax(0,1fr);padding-left:24px}.su-route:after{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:var(--su-mute)}.su-st{padding:22px 20px 20px 72px}.su-st .dot{top:20px;left:12px;transform:none;width:42px;height:42px}.su-opts,.su-did{grid-template-columns:minmax(0,1fr)}.su-choose,.su-case,.su-flow,.su-cta{padding:64px 0}.su-steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.su-st{transition:none}.su-route.pick .su-st.hit{transform:none}}
 </style>
 </head>
 <body>
@@ -1374,6 +1444,75 @@ window.SITE = {
   },
   "footerNote": "교육 일정 및 과정별 세부 조건은 신청 페이지 또는 담당자 안내를 확인해주세요.",
   "company": "(주)에스디코리아 · BR ACADEMY",
+  "startup": {
+    "email": "inc.sdkorea@gmail.com",
+    "regions": [
+      {
+        "key": "kr",
+        "tab": "국내 창업",
+        "tabEn": "KOREA",
+        "eyebrow": "SPA & ESTHETIC STARTUP · KOREA",
+        "title": ["피부관리실·스파 창업,", "교육부터 오픈과 운영까지"],
+        "lead": "청담·정자·영등포에서 매장을 직접 운영하는 현직 원장들이 메뉴, 인력, 장비, SOP, 직원 교육까지 매장이 문을 여는 데 필요한 것을 함께 만듭니다.",
+        "leadStrong": "필요한 단계만 고르셔도 됩니다.",
+        "note": "패키지 비용은 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
+        "packages": [
+          { "k": "A", "en": "TRAINING", "name": "교육", "who": "운영 중인 피부관리실·스파", "items": ["피부·헤드스파·산전산후 메뉴별 SOP", "현직 원장의 매장 방문 실습 교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "상담 후 견적", "sub": "일정 협의" },
+          { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "창업을 준비하는 원장님", "items": ["상권 진단과 공간·동선·룸 구성 검토", "인력 구성, 메뉴와 가격·원가 설계", "장비·제품 제안과 매장용 프로토콜·SOP", "오픈 전 직원 교육 포함"], "price": "상담 후 견적", "sub": "일정 협의" },
+          { "k": "C", "en": "OPERATION", "name": "운영관리", "who": "오픈한 매장", "items": ["월간 점검 (객단가, 재방문율, 룸 가동률)", "정기 미팅과 카카오톡 질의응답", "원가·SOP·위생 점검, 신입 직원 교육", "시즌 메뉴와 프로모션 기획"], "price": "월 단위 · 문의", "sub": "3·6·12개월" },
+          { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
+        ],
+        "situations": [
+          ["운영 중인 샵에 헤드스파나 산전·산후 메뉴를 넣고 싶어요", "A"],
+          ["직원 관리 실력을 한 단계 끌어올리고 싶어요", "A"],
+          ["피부관리실·스파를 새로 오픈하려고 해요", "B"],
+          ["자리는 구했는데 메뉴, 가격, 인력, 장비가 막막해요", "B"],
+          ["오픈했는데 매출과 재방문이 기대에 못 미쳐요", "C"],
+          ["화장품·장비 브랜드인데 제품 전용 관리법이 필요해요", "D"]
+        ],
+        "case": {
+          "title": ["스파비알 매장", "리브랜딩 오픈"],
+          "paras": ["2022년 10월 매장을 리브랜딩해 다시 열면서 스파비알 프로토콜을 메뉴 전반에 적용했습니다. 이때 정리한 메뉴, SOP, 교육 방식이 창업패키지의 기준이 됩니다.", "2024년 3월에는 셀리차지 기술을 도입해 메뉴를 넓혔고, 지점 원장들이 BR ACADEMY 강사로 같은 방식을 직접 가르칩니다."],
+          "nums": [["3", "운영 지점 (청담·정자·영등포)"], ["10년+", "에스테틱 현장 경력"], ["2022.10", "리브랜딩 오픈"], ["3", "교육 트랙"]],
+          "did": [["프로토콜", "스파비알 프로토콜을 메뉴 전반에 적용"], ["메뉴", "피부·두피·산전산후 바디 메뉴 구성"], ["기술", "2024년 3월 셀리차지 기술 도입"], ["교육", "지점 원장이 BR ACADEMY 강사로 직접 교육"], ["지점", "청담·정자·영등포 3개 지점 운영"], ["컨설팅", "다른 매장에 운영 컨설팅과 SOP 제공"]]
+        },
+        "meetStep": "매장 방문 또는 화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
+        "contactText": "첫 진단 미팅은 무료입니다. 상담 신청을 남기시거나 카카오톡 '비알아카데미'로 편하게 물어보세요."
+      },
+      {
+        "key": "global",
+        "tab": "해외 창업",
+        "tabEn": "GLOBAL",
+        "eyebrow": "SPA STARTUP PACKAGE · GLOBAL",
+        "title": ["산전·산후 스파와 헤드스파 창업,", "교육부터 오픈과 운영까지"],
+        "lead": "산후조리원 스파를 직접 운영해 온 원장들이 메뉴, 인력, 장비, SOP, 직원 교육까지 매장이 문을 여는 데 필요한 것을 함께 만듭니다.",
+        "leadStrong": "필요한 단계만 고르셔도 됩니다.",
+        "note": "표시 비용에 항공·숙박 등 출장 경비는 포함되지 않습니다. 나머지 패키지는 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
+        "packages": [
+          { "k": "A", "en": "TRAINING", "name": "교육", "who": "운영 중인 스파", "items": ["산전·산후 또는 헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 교육생 5명" },
+          { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "오픈 준비 중인 스파", "items": ["상권 진단과 공간·동선 검토", "인력 구성, 메뉴와 가격 설계", "장비 제안과 매장용 프로토콜·SOP", "현장 방문 2회, 교육 패키지 포함"], "price": "상담 후 견적", "sub": "6~8개월" },
+          { "k": "C", "en": "OPERATION", "name": "운영관리", "who": "오픈한 스파", "items": ["월간 KPI 리포트 (객단가, 재방문율, 룸 가동률)", "정기 화상회의와 메신저 질의응답", "원가·SOP·위생 점검, 신입 원격 교육", "시즌 메뉴와 프로모션 기획"], "price": "월 단위 · 문의", "sub": "3·6·12개월" },
+          { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
+        ],
+        "situations": [
+          ["운영 중인 스파에 산전·산후나 헤드스파 메뉴를 넣고 싶어요", "A"],
+          ["직원 기술을 한국 수준으로 끌어올리고 싶어요", "A"],
+          ["새 스파를 열거나 호텔·병원·조리원에 스파를 만들어요", "B"],
+          ["공간은 있는데 메뉴, 가격, 인력, 장비가 막막해요", "B"],
+          ["오픈했는데 매출과 재방문이 기대에 못 미쳐요", "C"],
+          ["화장품·장비 브랜드인데 제품 전용 관리법이 필요해요", "D"]
+        ],
+        "case": {
+          "title": ["베트남 하노이", "산전·산후 스파 오픈"],
+          "paras": ["한국 산후 스파의 메뉴와 관리법을 하노이 현지 스파에 옮겨 심은 프로젝트입니다. 오픈 컨설팅과 헤드스파 현장교육을 함께 진행했습니다.", "현지 룸과 장비 공급이 늦어졌을 때도 수기 테크닉 중심의 대체 교육안으로 바꿔 교육 일정을 지켰습니다."],
+          "nums": [["120㎡", "스파 공간"], ["6", "관리 룸"], ["7개월", "2026년 6월~12월"], ["5", "현지 교육생"]],
+          "did": [["공간", "도면·동선 검토, 3D 디자인안 피드백"], ["인력", "테라피스트 3명과 운영 1명 구성, 채용 기준"], ["메뉴·가격", "한국 산후 스파 메뉴 기반 메뉴·가격·원가 설계"], ["장비", "장비 4종 제안, 현지 수입 요건에 맞춰 조정"], ["SOP", "산전·산후, 헤드스파 SOP와 산모 상담차트"], ["교육", "산전·산후, 헤드스파 3일 현장교육"]]
+        },
+        "meetStep": "화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
+        "contactText": "첫 진단 미팅은 무료입니다. 상담 신청을 남기시거나 이메일로 문의해 주세요. 담당 원장이 연락드립니다."
+      }
+    ]
+  },
   "tracks": [
     {
       "key": "skin",
@@ -2041,7 +2180,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     return Number.isNaN(d.getTime()) ? esc(val) : `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
   };
   function navHTML() {
-    nav.innerHTML = `<a href="#/education">교육과정</a><a href="#/results">교육성과</a><a href="#/people">교육강사</a><a href="#/journal">칼럼</a>${applyLink('교육 상담 신청', 'mobile-apply')}`;
+    nav.innerHTML = `<a href="#/education">교육과정</a><a href="#/startup">창업패키지</a><a href="#/results">교육성과</a><a href="#/people">교육강사</a><a href="#/journal">칼럼</a>${applyLink('교육 상담 신청', 'mobile-apply')}`;
     document.querySelector('.brand img').src = S.logoHorizontal;
     const topButton = document.querySelector('.btn-apply');
     topButton.textContent = '모집 중 · 교육 신청';
@@ -2264,7 +2403,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     </div></section></div>`;
   }
   function footerHTML() {
-    return `<div class="wrap footer-grid"><div class="footer-brand"><img src="${esc(S.logoVertical)}" alt="BR Academy 로고"><p>PROFESSIONAL AESTHETIC EDUCATION</p></div><div><h4>바로가기</h4><a href="#/education">교육과정</a><a href="#/results">교육성과</a><a href="#/people">교육강사</a><a href="#/journal">칼럼</a></div><div><h4>교육 트랙</h4>${primaryTracks().map(t=>`<a href="#/education/${esc(t.key)}">${esc(t.name)}</a>`).join('')}</div><div><h4>문의 · 신청</h4>${C.kakaoChat?`<a href="${esc(C.kakaoChat)}" target="_blank" rel="noopener">카카오톡 상담 · '${esc(C.kakaoName)}' ↗</a>`:''}<a href="${esc(S.applyUrl)}">교육 신청 페이지 ↗</a>${(C.instagram||[]).map(i=>`<a href="${esc(igUrl(i.handle))}" target="_blank" rel="noopener">Instagram @${esc(i.handle)} <small style="opacity:.7">· ${esc(i.label)}</small></a>`).join('')}<a href="mailto:${esc(S.partnership.email)}">${esc(S.partnership.email)}</a></div></div><div class="wrap copyright"><span>${esc(S.company)} · © ${new Date().getFullYear()}</span><span>EDUCATION THAT STAYS WITH YOU.</span></div>`;
+    return `<div class="wrap footer-grid"><div class="footer-brand"><img src="${esc(S.logoVertical)}" alt="BR Academy 로고"><p>PROFESSIONAL AESTHETIC EDUCATION</p></div><div><h4>바로가기</h4><a href="#/education">교육과정</a><a href="#/startup">창업패키지</a><a href="#/results">교육성과</a><a href="#/people">교육강사</a><a href="#/journal">칼럼</a></div><div><h4>교육 트랙</h4>${primaryTracks().map(t=>`<a href="#/education/${esc(t.key)}">${esc(t.name)}</a>`).join('')}</div><div><h4>문의 · 신청</h4>${C.kakaoChat?`<a href="${esc(C.kakaoChat)}" target="_blank" rel="noopener">카카오톡 상담 · '${esc(C.kakaoName)}' ↗</a>`:''}<a href="${esc(S.applyUrl)}">교육 신청 페이지 ↗</a>${(C.instagram||[]).map(i=>`<a href="${esc(igUrl(i.handle))}" target="_blank" rel="noopener">Instagram @${esc(i.handle)} <small style="opacity:.7">· ${esc(i.label)}</small></a>`).join('')}<a href="mailto:${esc(S.partnership.email)}">${esc(S.partnership.email)}</a></div></div><div class="wrap copyright"><span>${esc(S.company)} · © ${new Date().getFullYear()}</span><span>EDUCATION THAT STAYS WITH YOU.</span></div>`;
   }
 
   function leadModalHTML() {
@@ -2305,10 +2444,48 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     } catch(e){console.error('Schedule loading failed',e);state.sessions=[];state.sessionsError='online';}
     route();
   }
+  // ── 창업패키지 (#/startup = 국내, #/startup/global = 해외) ──
+  const startupRegion = key => { const R=(S.startup&&S.startup.regions)||[]; return R.find(r=>r.key===key)||R[0]; };
+  const startupApplyHref = (r, k) => { const p=r.packages.find(x=>x.k===k); return S.applyUrl+'?'+new URLSearchParams({course:'STARTUP-'+r.key.toUpperCase()+(p?'-'+p.k:''), title:'창업패키지 상담 · '+(r.key==='kr'?'국내':'해외')+(p?' · '+p.k+' '+p.name:'')}).toString(); };
+  function startupHTML(key) {
+    const r=startupRegion(key); if(!r) return '';
+    const R=S.startup.regions;
+    const tabs=`<nav class="su-tabs" aria-label="국내 · 해외 선택">${R.map(x=>`<a href="#/startup${x.key==='kr'?'':'/'+esc(x.key)}"${x.key===r.key?' class="on" aria-current="page"':''}>${esc(x.tab)}<small>${esc(x.tabEn)}</small></a>`).join('')}</nav>`;
+    const route=`<div class="su-route" id="suRoute">${r.packages.map(p=>`<article class="su-st" data-k="${esc(p.k)}"><div class="dot">${esc(p.k)}</div><span class="kind">${esc(p.en)}</span><h3>${esc(p.name)}</h3><span class="who">${esc(p.who)}</span><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="su-price"><b>${esc(p.price)}</b><small>${esc(p.sub)}</small></div></article>`).join('')}</div>`;
+    const c=r.case;
+    const steps=[['문의','매장 현황과 원하시는 내용을 남겨 주세요.'],['무료 진단 미팅',r.meetStep],['제안서와 계약','범위, 일정, 산출물, 비용을 문서로 확정합니다.'],['진행과 공유','단계별로 진행하고 업무 이력표로 매번 공유합니다.']];
+    const alt=r.key==='kr'?kakaoLink('카카오톡 상담하기',''):`<a href="mailto:${esc(S.startup.email)}?subject=${encodeURIComponent('BR ACADEMY Spa Startup Package')}">이메일 문의 · ${esc(S.startup.email)} <span aria-hidden="true">↗</span></a>`;
+    return `<div class="su-page" data-region="${esc(r.key)}">
+    <section class="su-hero" id="startup"><div class="wrap">${tabs}<div class="su-head"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${r.title.map(esc).join('<br>')}</h1><div class="su-rule"></div><p class="su-lead">${esc(r.lead)} <strong>${esc(r.leadStrong)}</strong></p></div>${route}<p class="su-note">${esc(r.note)}</p></div></section>
+    <section class="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p></div></div></section>
+    <section class="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
+    <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
+    <section class="su-cta" id="startup-contact"><div class="wrap su-ctagrid"><div><div class="eyebrow">CONTACT</div><h2 class="su-h2">창업, 어디서부터 시작할지<br>함께 정리해 드립니다</h2><p>${esc(r.contactText)}</p></div><div class="su-form"><label for="suPick">관심 패키지<select id="suPick"><option value="">아직 잘 모르겠어요</option>${r.packages.map(p=>`<option value="${esc(p.k)}">${esc(p.k)} ${esc(p.name)}</option>`).join('')}</select></label><a class="btn" id="suApply" href="${esc(startupApplyHref(r,''))}">창업 상담 신청하기 <span aria-hidden="true">↗</span></a><div class="su-alt">${alt}</div></div></div></section>
+    </div>`;
+  }
+  function startupPick(k) {
+    const page=document.querySelector('.su-page'); if(!page) return;
+    const r=startupRegion(page.dataset.region), route=document.getElementById('suRoute'), ans=document.getElementById('suAnswer');
+    route.classList.toggle('pick',!!k);
+    route.querySelectorAll('.su-st').forEach(s=>s.classList.toggle('hit',!!k&&s.dataset.k===k));
+    const p=r.packages.find(x=>x.k===k);
+    ans.textContent=p?`추천: 패키지 ${p.k} ${p.name}. 위 패키지 안내에서 표시된 카드를 확인하세요.`:'';
+    const sel=document.getElementById('suPick'); if(sel) sel.value=k||'';
+    const a=document.getElementById('suApply'); if(a) a.href=startupApplyHref(r,k||'');
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-su-k]'); if(!b) return;
+    const was=b.getAttribute('aria-pressed')==='true';
+    document.querySelectorAll('.su-opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+    if(!was) b.setAttribute('aria-pressed','true');
+    startupPick(was?'':b.dataset.suK);
+  });
+  document.addEventListener('change',e=>{ if(e.target.id!=='suPick') return; document.querySelectorAll('.su-opt').forEach(o=>o.setAttribute('aria-pressed','false')); startupPick(e.target.value); });
   function render() {
     navHTML();
     const t=state.track? getTrack(state.track):null;
     const person=state.person?getPerson(state.person):null;
+    if(state.startup){app.innerHTML=startupHTML(state.startup)+leadModalHTML();footer.innerHTML=footerHTML();document.title='창업패키지 · BR ACADEMY 비알아카데미';return;}
     app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
     footer.innerHTML=footerHTML();
     document.title=person?person.name+' · BR ACADEMY 비알아카데미':t?t.name+(t.displayKr?' '+t.displayKr:'')+' 교육과정 · BR ACADEMY 비알아카데미':(window.BR_HOME_TITLE||(window.BR_HOME_TITLE=document.title));
@@ -2319,6 +2496,15 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const hash=decodeURIComponent((location.hash&&location.hash!=='#'?location.hash:'#'+location.pathname.replace(/\.html$/,'')).replace(/^#\/?/,''));
     const bits=hash.split('/').filter(Boolean);
     menu.classList.remove('active');document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');
+    state.startup=null;
+    if(bits[0]==='startup') {
+      const lang=(window.BR_I18N&&window.BR_I18N.lang)||'ko';
+      state.track=null;state.person=null;state.startup=(bits[1]==='global'||bits[1]==='kr')?bits[1]:(lang==='ko'?'kr':'global');
+      render();
+      if(bits[2]==='contact'||bits[1]==='contact') requestAnimationFrame(()=>{const el=document.getElementById('startup-contact');if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-header.offsetHeight-10,behavior:'instant'});});
+      else window.scrollTo(0,0);
+      return;
+    }
     if(bits[0]==='education' && bits[1] && getTrack(bits[1])) {
       const t=getTrack(bits[1]);state.track=t.key;state.selected=Math.max(0,t.courses.findIndex(c=>c.id===bits[2]));
       render();window.scrollTo(0,0);return;
