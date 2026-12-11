@@ -7,6 +7,10 @@
     {
       "source": "/c/:id",
       "destination": "/apply"
+    },
+    {
+      "source": "/parc",
+      "destination": "/apply"
     }
   ]
 }

@@ -64,6 +64,20 @@ button,input{font:inherit;color:inherit}
 .course .name{font-family:var(--serif);font-size:18px;margin-top:8px}
 .course .meta{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
 .course .change{font-size:11px;color:var(--accent);background:none;border:none;text-decoration:underline;cursor:pointer;margin-top:10px;padding:0}
+.parc-intro{padding:0 0 8px}
+.parc-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#ece6df}
+.parc-slides::-webkit-scrollbar{display:none}
+.parc-slides img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;display:block}
+.parc-dots{display:flex;gap:7px;justify-content:center;margin:12px 0 0}
+.parc-dots i{width:7px;height:7px;border-radius:50%;background:#d6cbc0;cursor:pointer}.parc-dots i.on{background:#825c49}
+.parc-copy{padding:22px 44px 0}
+@media (max-width:620px){.parc-copy{padding:20px 22px 0}}
+.parc-copy p{font-size:14px;line-height:1.8;color:var(--ink);margin:8px 0 14px;word-break:keep-all}
+.parc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.parc-steps li{background:#fff;border:1px solid var(--line);padding:11px 13px;font-size:13px;display:flex;gap:10px;align-items:center;word-break:keep-all}
+.parc-steps b{font-size:11px;color:#fff;background:#825c49;padding:2px 7px;letter-spacing:.04em}
+.mode-parc #courseSection{display:none}
+@media (max-width:620px){.parc-steps{grid-template-columns:1fr}}
 .feat-head{margin:0 0 4px}.feat-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
 .feat-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .feat{display:grid;grid-template-columns:1fr auto;grid-template-areas:"tag cta" "title cta" "meta cta";column-gap:16px;row-gap:4px;align-items:center;text-align:left;background:#302822;color:#fff;border:2px solid #302822;padding:16px 20px;cursor:pointer;font:inherit}
@@ -221,10 +235,28 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
       <h1>교육 신청</h1>
       <p>교육 신청부터 원장님 전용 특가·혜택 신청까지 30초면 끝나요.</p>
     </div>
+    <div class="parc-intro hidden" id="parcIntro">
+      <div class="parc-slides" id="parcSlides">
+        <img src="/images/parc/parc-card-1.jpg" alt="산전·산후 전문 스파로 우뚝 선 PARC BR, 이제 세계로 뻗어갑니다.">
+        <img src="/images/parc/parc-card-2.jpg" alt="수만 회의 임상으로 증명해 온 Korean Hand Technique, 이제 글로벌 스파의 기준이 됩니다." loading="lazy">
+        <img src="/images/parc/parc-card-3.jpg" alt="같은 기준으로 호흡을 맞춰 온 PARC MASTER, 7년 차부터 20년 차까지, 단단한 기본기." loading="lazy">
+      </div>
+      <div class="parc-dots" id="parcDots"><i class="on"></i><i></i><i></i></div>
+      <div class="parc-copy">
+        <div class="eyebrow">PARC BODY · 산전산후 교육</div>
+        <p>수만 회의 산전·산후 케어로 다듬어 온 파크비알의 테크닉을 현장 그대로 배웁니다. 교육 일정이 열리면 신청하신 분께 가장 먼저 안내드려요.</p>
+        <ol class="parc-steps">
+          <li><b>L1</b>산전 전문 관리</li>
+          <li><b>L2</b>산후 부종 관리</li>
+          <li><b>L3</b>산후 바디 컨투어링</li>
+          <li><b>L4</b>PARC 통합 마스터 (L1–L3)</li>
+        </ol>
+      </div>
+    </div>
 
     <form class="body" id="form" novalidate>
       <!-- 과정 -->
-      <div class="section" style="padding-top:4px">
+      <div class="section" id="courseSection" style="padding-top:4px">
         <h3 class="feat-head">지금 모집 중인 교육</h3>
         <p class="feat-sub">원하는 교육을 눌러 선택해 주세요.</p>
         <div class="feat-grid">
@@ -345,7 +377,7 @@ const CONFIG = {
     { code:"SK02", alias:"BR L2",   track:"BR SKIN",    name:"트러블 전문 과정",             open:true },
     { code:"SK03", alias:"BR L3",   track:"BR SKIN",    name:"BR 수기 윤곽",                 open:true },
     { code:"SK04", alias:"BR L4",   track:"BR SKIN",    name:"BR 통합 마스터 (1-3단계)",     open:true },
-    { code:"PARC", alias:"PARC",    track:"PARC BODY",  name:"산전산후 교육 오픈 소식 받기", date:"오픈 시 가장 먼저 안내", open:true, hideInList:true },
+    { code:"PARC", alias:"PARC",    track:"PARC BODY",  name:"산전산후 교육 신청", date:"교육 일정 오픈 시 가장 먼저 안내", open:true, hideInList:true },
     { code:"PA01", alias:"PARC L1", track:"PARC BODY",  name:"산전 전문 관리",               open:true },
     { code:"PA02", alias:"PARC L2", track:"PARC BODY",  name:"산후 회복·부종 관리",          open:true },
     { code:"PA03", alias:"PARC L3", track:"PARC BODY",  name:"산후 바디 컨투어링",           open:true },
@@ -536,7 +568,20 @@ $("againBtn").onclick=()=>{
 $("termsText").innerHTML = CONFIG.terms.join("<br>");
 chips($("roleChips"), CONFIG.roles, true);
 chips($("interestChips"), CONFIG.interests, false);
-state.course = initialCourse();
+const PARC_MODE = /^\/parc\/?$/.test(location.pathname) || new URLSearchParams(location.search).get("page")==="parc";
+if(PARC_MODE){
+  document.body.classList.add("mode-parc");
+  document.title = "산전산후 교육 신청 · BR Academy";
+  document.querySelector(".hero h1").textContent = "산전산후 교육 신청";
+  document.querySelector(".hero p").textContent = "PARC BR의 산전·산후 테크닉, 교육 오픈 소식을 가장 먼저 받아보세요.";
+  $("parcIntro").classList.remove("hidden");
+  const sl=$("parcSlides"), dots=[...$("parcDots").children];
+  sl.addEventListener("scroll",()=>{ const i=Math.round(sl.scrollLeft/sl.clientWidth); dots.forEach((d,k)=>d.classList.toggle("on",k===i)); },{passive:true});
+  dots.forEach((d,k)=>d.onclick=()=>sl.scrollTo({left:k*sl.clientWidth,behavior:"smooth"}));
+  state.course = findCourse("PARC");
+} else {
+  state.course = initialCourse();
+}
 renderCourse();
 loadShortLink();
 
