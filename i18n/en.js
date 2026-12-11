@@ -922,7 +922,7 @@ window.BR_I18N_EN = {
 "메뉴": "Menu",
 "피부·두피·산전산후 바디 메뉴 구성": "Skin, scalp and pre/postnatal body menus",
 "기술": "Technology",
-"2024년 3월 셀리차지 기술 도입": "Cellicharge technology added, March 2024",
+"피부개선 전문 에스테틱": "Esthetics specialized in skin improvement",
 "지점 원장이 BR ACADEMY 강사로 직접 교육": "Branch directors teach as BR ACADEMY faculty",
 "지점": "Branches",
 "청담·정자·영등포 3개 지점 운영": "3 branches: Cheongdam, Jeongja, Yeongdeungpo",
