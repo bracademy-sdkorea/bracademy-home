@@ -907,6 +907,7 @@ window.BR_I18N_EN = {
 "자리는 구했는데 메뉴, 가격, 인력, 장비가 막막해요": "I have a location, but menu, pricing, staffing and equipment feel overwhelming",
 "반영구 샵을 운영 중인데 에스테틱을 제대로 시작하고 싶어요": "I run a semi-permanent makeup shop and want to start esthetics properly",
 "왁싱샵을 운영 중인데 에스테틱을 제대로 시작하고 싶어요": "I run a waxing shop and want to start esthetics properly",
+"바디케어에 자신 있는데 산전산후를 추가하고 싶어요": "I'm confident in body care and want to add prenatal & postnatal care",
 "오픈했는데 매출과 재방문이 기대에 못 미쳐요": "We've opened, but sales and return visits are below expectations",
 "화장품·장비 브랜드인데 제품 전용 관리법이 필요해요": "We're a cosmetic or device brand and need a treatment protocol for our products",
 "운영 중인 스파에 산전·산후나 헤드스파 메뉴를 넣고 싶어요": "I want to add pre/postnatal or head spa menus to my spa",
