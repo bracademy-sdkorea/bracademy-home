@@ -1114,6 +1114,7 @@ window.BR_I18N_EN = {
 "에스테틱 운영 베타앱": "Esthetic operations beta app",
 "사전예약 중": "Pre-registration open",
 "오픈 시 무료로 먼저 체험할 수 있어요.": "Try it free first when it launches.",
-"사전예약 하기": "Pre-register"
+"사전예약 하기": "Pre-register",
+"운영관리 앱 차티 예약 화면": "Charti operation app booking screen"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
