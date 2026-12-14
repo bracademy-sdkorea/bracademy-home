@@ -1023,6 +1023,17 @@ window.BR_I18N_EN = {
 "관리사가 편한 담당자별 예약표, 끌어서 시간·담당자 변경": "Therapist-friendly booking board; drag to change time or therapist",
 "고객별 보유 패키지 확인과 판매 기록": "Each client's remaining packages and sales records",
 "지점·직원별 권한 관리": "Permissions by branch and staff",
-"예약, 고객 차트, 관리 기록을 한곳에서 편하게 관리하고 싶어요": "I want bookings, client charts and treatment records easy to manage in one place"
+"예약, 고객 차트, 관리 기록을 한곳에서 편하게 관리하고 싶어요": "I want bookings, client charts and treatment records easy to manage in one place",
+"성함 또는 업체명": "Name or company",
+"이메일": "Email",
+"국가 · 도시": "Country · City",
+"문의 내용": "Message",
+"매장 현황이나 궁금한 점을 적어 주세요.": "Tell us about your spa or anything you'd like to ask.",
+"내용 보기": "View details",
+"수집 항목: 성함 또는 업체명, 휴대폰 번호, 이메일, 국가·도시, 문의 내용": "Data collected: name or company, mobile number, email, country/city, message",
+"이용 목적: 창업 상담 연락과 제안서 안내": "Purpose: contacting you about your startup consultation and sending a proposal",
+"보유 기간: 상담 신청일로부터 1년": "Retention: 1 year from the date of your request",
+"필수 항목을 확인해 주세요. (성함·휴대폰 번호·이메일·개인정보 동의)": "Please check the required fields (name, mobile number, email, privacy consent).",
+"남겨 주신 연락처와 이메일로 담당 원장이 연락드립니다. 감사합니다.": "A director will contact you by phone or email. Thank you."
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();

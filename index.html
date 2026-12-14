@@ -616,7 +616,22 @@ body.jv-open{overflow:hidden}
 .su-form{display:grid;gap:14px;border:1px solid #5a5048;padding:26px}
 .su-form label{font-size:13px;display:grid;gap:6px;color:#cfc4b8}
 .su-form select{font:300 16px var(--sans);padding:11px 12px;border:1px solid #6f6458;border-radius:0;background:#f7f4ef;color:#2a2420;min-height:46px}
-.su-form .btn{background:#f7f4ef;color:#2a2420;width:100%}
+.su-form .btn{background:#f7f4ef;color:#2a2420;width:100%;border:0;cursor:pointer}
+.su-form .btn[disabled]{opacity:.6;cursor:wait}
+.su-form label em{font-style:normal;font-size:11px;color:#e0a48f;margin-left:4px}
+.su-form input,.su-form textarea{font:300 16px var(--sans);padding:11px 12px;border:1px solid #6f6458;border-radius:0;background:#f7f4ef;color:#2a2420;min-height:46px;width:100%}
+.su-form textarea{resize:vertical;min-height:84px}
+.su-form input:focus-visible,.su-form textarea:focus-visible{outline:2px solid #e0a48f;outline-offset:2px}
+.su-form .bad input,.su-form .bad textarea,.su-form .bad.su-check{outline:2px solid #e0a48f}
+.su-agree{font-size:13px;color:#cfc4b8}
+.su-form .su-check{display:flex;gap:10px;align-items:center;font-size:13px;color:#f2e6da;min-height:44px;cursor:pointer}
+.su-check input{width:18px;height:18px;min-height:0;accent-color:#98513e}
+.su-agree summary{cursor:pointer;font-size:12px;color:#b9a99b}
+.su-agree ul{margin:6px 0 0;padding-left:18px;font-size:12px;color:#b9a99b}
+.su-err{color:#f0b9a6;font-size:13px;min-height:0;margin:0}
+.su-err:empty{display:none}
+.su-done{border:1px solid #5a5048;padding:34px 26px;display:grid;gap:12px}
+.su-done b{font:300 22px/1.5 var(--serif);color:#f7f4ef}
 .su-form .su-alt{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px}
 .su-form .su-alt a{color:#f2e6da;border-bottom:1px solid #8d7a6c;padding:6px 0}
 .su-teaser{margin-top:26px;font-size:14px}
@@ -1449,6 +1464,8 @@ window.SITE = {
   "company": "(주)에스디코리아 · BR ACADEMY",
   "startup": {
     "email": "inc.sdkorea@gmail.com",
+    "sheetUrl": "https://script.google.com/macros/s/AKfycbzHTXOIxItD_mFk_7Ddkeu4gRIv2DvdKM4JTgEt_-0FtdsVpgCJWoVdufH8fwCxkhiivQ/exec",
+    "terms": ["수집 항목: 성함 또는 업체명, 휴대폰 번호, 이메일, 국가·도시, 문의 내용", "이용 목적: 창업 상담 연락과 제안서 안내", "보유 기간: 상담 신청일로부터 1년"],
     "regions": [
       {
         "key": "kr",
@@ -2454,7 +2471,6 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   }
   // ── 창업패키지 (#/startup = 국내, #/startup/global = 해외) ──
   const startupRegion = key => { const R=(S.startup&&S.startup.regions)||[]; return R.find(r=>r.key===key)||R[0]; };
-  const startupApplyHref = (r, k) => { const p=r.packages.find(x=>x.k===k); return S.applyUrl+'?'+new URLSearchParams({course:'STARTUP-'+r.key.toUpperCase()+(p?'-'+p.k:''), title:'창업패키지 상담 · '+(r.key==='kr'?'국내':'해외')+(p?' · '+p.k+' '+p.name:'')}).toString(); };
   function startupHTML(key) {
     const r=startupRegion(key); if(!r) return '';
     const R=S.startup.regions;
@@ -2468,7 +2484,18 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     <section class="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p></div></div></section>
     <section class="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
     <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
-    <section class="su-cta" id="startup-contact"><div class="wrap su-ctagrid"><div><div class="eyebrow">CONTACT</div><h2 class="su-h2">창업, 어디서부터 시작할지<br>함께 정리해 드립니다</h2><p>${esc(r.contactText)}</p></div><div class="su-form"><label for="suPick">관심 패키지<select id="suPick"><option value="">아직 잘 모르겠어요</option>${r.packages.map(p=>`<option value="${esc(p.k)}">${esc(p.k)} ${esc(p.name)}</option>`).join('')}</select></label><a class="btn" id="suApply" href="${esc(startupApplyHref(r,''))}">창업 상담 신청하기 <span aria-hidden="true">↗</span></a><div class="su-alt">${alt}</div></div></div></section>
+    <section class="su-cta" id="startup-contact"><div class="wrap su-ctagrid"><div><div class="eyebrow">CONTACT</div><h2 class="su-h2">창업, 어디서부터 시작할지<br>함께 정리해 드립니다</h2><p>${esc(r.contactText)}</p></div><form class="su-form" id="suForm" novalidate data-region="${esc(r.key)}">
+      <label for="suName"><span>성함 또는 업체명 <em>필수</em></span><input id="suName" autocomplete="name" required></label>
+      <label for="suPhone"><span>휴대폰 번호 <em>필수</em></span><input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${r.key==='kr'?'010-0000-0000':'+971 50 123 4567'}" required></label>
+      <label for="suEmail"><span>이메일 <em>필수</em></span><input id="suEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required></label>
+      ${r.key==='kr'?'':'<label for="suLoc">국가 · 도시<input id="suLoc" autocomplete="country-name" placeholder="Dubai, UAE"></label>'}
+      <label for="suPick">관심 패키지<select id="suPick"><option value="">아직 잘 모르겠어요</option>${r.packages.map(p=>`<option value="${esc(p.k)}">${esc(p.k)} ${esc(p.name)}</option>`).join('')}</select></label>
+      <label for="suMsg">문의 내용<textarea id="suMsg" rows="3" placeholder="${esc((window.BR_I18N&&BR_I18N.t)?BR_I18N.t('매장 현황이나 궁금한 점을 적어 주세요.'):'매장 현황이나 궁금한 점을 적어 주세요.')}"></textarea></label>
+      <div class="su-agree"><label class="su-check"><input type="checkbox" id="suAgree"> [필수] 개인정보 수집 및 이용에 동의합니다.</label><details><summary>내용 보기</summary><ul>${(S.startup.terms||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details></div>
+      <p class="su-err" id="suErr" role="alert"></p>
+      <button class="btn" type="submit" id="suSubmit">창업 상담 신청하기 <span aria-hidden="true">↗</span></button>
+      <div class="su-alt">${alt}</div>
+    </form></div></div></section>
     </div>`;
   }
   function startupPick(k) {
@@ -2479,7 +2506,6 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const p=r.packages.find(x=>x.k===k);
     ans.textContent=p?`추천: 패키지 ${p.k} ${p.name}. 위 패키지 안내에서 표시된 카드를 확인하세요.`:'';
     const sel=document.getElementById('suPick'); if(sel) sel.value=k||'';
-    const a=document.getElementById('suApply'); if(a) a.href=startupApplyHref(r,k||'');
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-su-k]'); if(!b) return;
@@ -2489,6 +2515,26 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     startupPick(was?'':b.dataset.suK);
   });
   document.addEventListener('change',e=>{ if(e.target.id!=='suPick') return; document.querySelectorAll('.su-opt').forEach(o=>o.setAttribute('aria-pressed','false')); startupPick(e.target.value); });
+  document.addEventListener('submit',async e=>{
+    const f=e.target; if(f.id!=='suForm') return; e.preventDefault();
+    const r=startupRegion(f.dataset.region), v=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+    const phone=v('suPhone').replace(/[\s()]/g,''), email=v('suEmail'), digits=phone.replace(/\D/g,'');
+    const checks=[['suName',!!v('suName')],['suPhone',/^\+?[\d-]+$/.test(phone)&&digits.length>=9&&digits.length<=15],['suEmail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],['suAgree',document.getElementById('suAgree').checked]];
+    let first=null; checks.forEach(([id,ok])=>{const box=document.getElementById(id).closest('label');box.classList.toggle('bad',!ok);if(!ok&&!first)first=document.getElementById(id);});
+    const err=document.getElementById('suErr');
+    if(first){ err.textContent='필수 항목을 확인해 주세요. (성함·휴대폰 번호·이메일·개인정보 동의)'; first.focus(); return; }
+    err.textContent='';
+    const k=v('suPick'), p=r.packages.find(x=>x.k===k), where=r.key==='kr'?'국내':'해외';
+    const data={ form:'startup', status:'신규', created_at:new Date().toISOString(),
+      region:where, package:p?p.k+' '+p.name:'미정', name:v('suName'), phone, email, location:v('suLoc'), message:v('suMsg'), privacy_agree:true,
+      course_code:'STARTUP-'+r.key.toUpperCase()+(p?'-'+p.k:''), course_name:'창업패키지 상담 · '+where+(p?' · '+p.k+' '+p.name:'') };
+    const btn=document.getElementById('suSubmit'); btn.disabled=true; btn.textContent='신청 중…';
+    try{ await fetch(S.startup.sheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}); }
+    catch(x){ btn.disabled=false; btn.innerHTML='창업 상담 신청하기 <span aria-hidden="true">↗</span>'; err.textContent='신청 저장 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.'; return; }
+    const done=document.createElement('div'); done.className='su-done'; done.setAttribute('role','status');
+    done.innerHTML=`<b>${esc(data.name)}님, 상담 신청이 접수됐어요.</b><p>남겨 주신 연락처와 이메일로 담당 원장이 연락드립니다. 감사합니다.</p>`;
+    f.replaceWith(done); done.scrollIntoView({behavior:'smooth',block:'center'});
+  });
   function render() {
     navHTML();
     const t=state.track? getTrack(state.track):null;

@@ -164,6 +164,7 @@
     [/^(.+) 게재 지면$/, function (m, t) { return 'As published in ' + t(m[1]); }],
     [/^(\d{4}(?:\.\d{2})?) · (.+?)( · 글 김수진)?$/, function (m, t) { return m[1] + ' · ' + t(m[2]) + (m[3] ? ' · By Sujin Kim' : ''); }],
     [/^(BEFORE|AFTER) 사진 (\d+)$/, function (m) { return m[1] + ' photo ' + m[2]; }],
+    [/^(.+)님, 상담 신청이 접수됐어요\.$/, function (m) { return 'Thank you, ' + m[1] + '. Your request has been received.'; }],
     [/^교육현장 (\d+)$/, function (m) { return 'Training scene ' + m[1]; }],
     [/^교육현장 사진 (\d+)$/, function (m) { return 'Training photo ' + m[1]; }],
     [/^(\d+)개 과정$/, function (m) { return m[1] + (m[1] === '1' ? ' course' : ' courses'); }],
