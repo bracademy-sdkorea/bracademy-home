@@ -1088,6 +1088,22 @@ window.BR_I18N_EN = {
 "베트남 현지 클리닉 시연 교육 현장": "On-site demonstration training at a clinic in Vietnam",
 "파크비알 산전·산후 관리 필름": "PARC.BR prenatal & postnatal care film",
 "BR ACADEMY 세미나 강의 현장": "BR ACADEMY seminar lecture",
-"브랜드 제품으로 진행하는 페이셜 프로토콜 장면": "Facial protocol performed with brand products"
+"브랜드 제품으로 진행하는 페이셜 프로토콜 장면": "Facial protocol performed with brand products",
+"창업패키지 바로가기": "Startup package sections",
+"패키지": "Packages",
+"맞춤 추천": "Find yours",
+"시그니처 메뉴": "Signature menus",
+"필름": "Films",
+"사례": "Case study",
+"원장·매장": "Directors & salons",
+"상담하기 ↓": "Contact ↓",
+"이 패키지로 상담하기 →": "Ask about this package →",
+"추천 패키지로 바로 상담하기 →": "Ask about the recommended package →",
+"빠른 상담": "Quick contact",
+"카카오톡": "KakaoTalk",
+"에스테틱·스파 창업을": "Planning to open",
+"준비하고 계신가요?": "an esthetic clinic or spa?",
+"교육, 오픈 컨설팅, 운영관리 앱, 브랜드 프로토콜까지 현직 원장들이 매장이 문을 여는 데 필요한 것을 함께 만듭니다.": "Training, opening consulting, an operations app and brand protocols — practicing directors build everything your salon needs to open.",
+"국내 창업 알아보기": "Start in Korea"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
