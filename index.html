@@ -176,6 +176,9 @@ body{background:var(--bg);color:var(--ink);line-height:1.75}
 .site-header .brand{width:166px}
 .site-header .brand img{width:163px;max-height:66px}
 .site-header .gnb{gap:19px}
+@media(min-width:761px){.gnb>a:not(.mobile-apply){white-space:nowrap}}
+@media(min-width:761px) and (max-width:1000px){.site-header .gnb{gap:10px}.site-header .gnb>a:not(.mobile-apply){letter-spacing:.04em;font-size:11px}.header-inner{gap:12px}.brand{width:112px}.brand img{width:110px}.btn-apply{padding:11px 11px;font-size:11px;letter-spacing:.04em}}
+@media(min-width:761px) and (max-width:840px){.site-header .wrap{padding:0 18px}.site-header .gnb{gap:8px}.site-header .gnb>a:not(.mobile-apply){letter-spacing:0}.header-inner{gap:8px}.brand{width:88px}.brand img{width:86px}.site-header .lang-btn{padding:0 6px;letter-spacing:.02em}.site-header .gnb{gap:5px}}
 .site-header .gnb>a:not(.mobile-apply){font-weight:400;letter-spacing:.16em}
 .site-header .btn-apply{padding:13px 21px;background:var(--ink);color:#f9f7f2}
 .eyebrow{font-weight:400;letter-spacing:.38em;font-size:11px;color:#886D5C}
