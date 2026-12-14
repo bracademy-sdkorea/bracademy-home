@@ -605,6 +605,29 @@ body.jv-open{overflow:hidden}
 .su-did{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding:0;margin:0;list-style:none;font-size:14px;color:var(--su-body)}
 .su-did li{padding:12px 0;border-bottom:1px solid var(--su-line);display:flex;gap:14px}
 .su-did li b{flex:none;width:4.6em;color:var(--ink);font-weight:500}
+.su-films{background:#352e2a;color:#f7f4ef;padding:96px 0}
+.su-films .eyebrow{color:#c9b6a6}
+.su-filmgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.su-filmtxt .su-h2{color:#f7f4ef;font-weight:300}
+.su-filmtxt p{color:#cfc4b8;margin-top:16px;font-size:15px;line-height:1.9}
+.su-film{margin:0}
+.su-film video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#1d1916}
+.su-film figcaption{margin-top:10px;font-size:13px;color:#cfc4b8}
+@media(max-width:900px){.su-filmgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.su-filmtxt{grid-column:1/-1}}
+@media(max-width:600px){.su-films{padding:64px 0}.su-filmgrid{gap:14px}}
+.su-team{background:#e7e1d8;padding:96px 0;overflow:hidden}
+.su-team.alt{background:var(--bg)}
+.su-teamhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.su-teamhead .sub{margin-top:14px;color:var(--su-body);font-size:15px}
+.su-arrows{display:flex;gap:8px}
+.su-arr{width:48px;height:48px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 18px var(--en);cursor:pointer}
+.su-arr:hover{background:var(--ink);color:#f7f4ef}
+.su-arr:focus-visible,.su-rail:focus-visible{outline:2px solid var(--su-acc);outline-offset:2px}
+.su-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px;scrollbar-width:thin}
+.su-rail figure{margin:0;scroll-snap-align:start;background:#efece7}
+.su-rail img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:900px){.su-rail{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:600px){.su-team{padding:64px 0}.su-rail{grid-auto-columns:82%}.su-arrows{display:none}}
 .su-flow{background:var(--su-card);padding:96px 0}
 .su-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:40px 0 0}
 .su-steps li{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:6px}
@@ -1481,6 +1504,9 @@ window.SITE = {
   "company": "(주)에스디코리아 · BR ACADEMY",
   "startup": {
     "email": "inc.sdkorea@gmail.com",
+    "menus": [{"src": "images/startup/menu-headspa-1.jpg", "alt": "헤드스파"}, {"src": "images/startup/menu-headspa-2.jpg", "alt": "두피 고민: 예민·탈모·지루성·열감"}, {"src": "images/startup/menu-headspa-3.jpg", "alt": "두피 관리"}, {"src": "images/startup/menu-sculpt-1.jpg", "alt": "얼굴 윤곽 고민"}, {"src": "images/startup/menu-sculpt-2.jpg", "alt": "윤곽 관리"}, {"src": "images/startup/menu-sculpt-3.jpg", "alt": "바디·수기 관리"}, {"src": "images/startup/menu-skin-1.jpg", "alt": "피부 개선"}, {"src": "images/startup/menu-skin-2.jpg", "alt": "피부 고민: 트러블·예민·모공"}, {"src": "images/startup/menu-skin-3.jpg", "alt": "페이셜 프로그램"}],
+    "menusEn": [{"src": "images/startup/menu-headspa-1-en.jpg", "alt": "헤드스파"}, {"src": "images/startup/menu-headspa-2-en.jpg", "alt": "두피 고민: 예민·탈모·지루성·열감"}, {"src": "images/startup/menu-headspa-3-en.jpg", "alt": "두피 관리"}, {"src": "images/startup/menu-sculpt-1-en.jpg", "alt": "얼굴 윤곽 고민"}, {"src": "images/startup/menu-sculpt-2-en.jpg", "alt": "윤곽 관리"}, {"src": "images/startup/menu-sculpt-3-en.jpg", "alt": "바디·수기 관리"}, {"src": "images/startup/menu-skin-1-en.jpg", "alt": "피부 개선"}, {"src": "images/startup/menu-skin-2-en.jpg", "alt": "피부 고민: 트러블·예민·모공"}, {"src": "images/startup/menu-skin-3-en.jpg", "alt": "페이셜 프로그램"}],
+    "films": [{"src": "video/startup-headspa.mp4", "poster": "images/startup/film-headspa.jpg", "title": "코리안 헤드스파 브랜드 필름", "sound": true}, {"src": "video/startup-decollete.mp4", "poster": "images/startup/film-decollete.jpg", "title": "데콜테 테라피", "sound": false}],
     "messengers": { "whatsapp": "821054319782", "line": "@125uwzpo", "instagram": "spabr_global" },
     "sheetUrl": "https://script.google.com/macros/s/AKfycbzHTXOIxItD_mFk_7Ddkeu4gRIv2DvdKM4JTgEt_-0FtdsVpgCJWoVdufH8fwCxkhiivQ/exec",
     "terms": ["수집 항목: 성함 또는 업체명, 휴대폰 번호, 이메일, 국가·도시, 문의 내용", "이용 목적: 창업 상담 연락과 제안서 안내", "보유 기간: 상담 신청일로부터 1년"],
@@ -1518,6 +1544,7 @@ window.SITE = {
           "nums": [["3", "운영 지점 (청담·정자·영등포)"], ["10년+", "에스테틱 현장 경력"], ["2022.10", "리브랜딩 오픈"], ["3", "교육 트랙"]],
           "did": [["프로토콜", "스파비알 프로토콜을 메뉴 전반에 적용"], ["메뉴", "피부, 헤드스파 메뉴 구성"], ["기술", "피부개선 및 두피개선 관리"], ["교육", "지점 원장이 BR ACADEMY 강사로 직접 교육"], ["지점", "청담·정자·영등포 3개 지점 운영"], ["컨설팅", "다른 매장에 운영 컨설팅과 SOP 제공"]]
         },
+        "team": [{"src": "images/startup/kim-sujin-ko-1.jpg", "alt": "김수진 대표원장"}, {"src": "images/startup/kim-sujin-ko-2.jpg", "alt": "김수진 대표원장 경력"}, {"src": "images/startup/lee-jeonghwa-ko-1.jpg", "alt": "이정화 원장 · 스파비알 영등포점"}, {"src": "images/startup/lee-jeonghwa-ko-2.jpg", "alt": "이정화 원장 · 스파비알 영등포점 경력"}, {"src": "images/startup/chung-jinju-ko-1.jpg", "alt": "정진주 원장 · 스파비알 분당 정자점"}, {"src": "images/startup/chung-jinju-ko-2.jpg", "alt": "정진주 원장 · 스파비알 분당 정자점 경력"}, {"src": "images/startup/branch-cheongdam.jpg", "alt": "파크비알 청담"}, {"src": "images/startup/branch-jeongja.jpg", "alt": "스파비알 분당 정자점"}, {"src": "images/startup/branch-yeongdeungpo.jpg", "alt": "스파비알 영등포점"}],
         "meetStep": "매장 방문 또는 화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
         "contactText": "첫 진단 미팅은 무료입니다. 카카오톡으로 편하게 물어보시거나, 연락처를 남겨 주시면 담당 원장이 직접 연락드립니다."
       },
@@ -1551,6 +1578,7 @@ window.SITE = {
           "nums": [["120㎡", "스파 공간"], ["6", "관리 룸"], ["7개월", "2026년 6월~12월"], ["5", "현지 교육생"]],
           "did": [["공간", "도면·동선 검토, 3D 디자인안 피드백"], ["인력", "테라피스트 3명과 운영 1명 구성, 채용 기준"], ["메뉴·가격", "한국 산후 스파 메뉴 기반 메뉴·가격·원가 설계"], ["장비", "장비 4종 제안, 현지 수입 요건에 맞춰 조정"], ["SOP", "산전·산후, 헤드스파 SOP와 산모 상담차트"], ["교육", "산전·산후, 헤드스파 3일 현장교육"]]
         },
+        "team": [{"src": "images/startup/kim-sujin-en-1.jpg", "alt": "김수진 대표원장"}, {"src": "images/startup/kim-sujin-en-2.jpg", "alt": "김수진 대표원장 경력"}, {"src": "images/startup/lee-jeonghwa-en-1.jpg", "alt": "이정화 원장 · 스파비알 영등포점"}, {"src": "images/startup/lee-jeonghwa-en-2.jpg", "alt": "이정화 원장 · 스파비알 영등포점 경력"}, {"src": "images/startup/chung-jinju-en-1.jpg", "alt": "정진주 원장 · 스파비알 분당 정자점"}, {"src": "images/startup/chung-jinju-en-2.jpg", "alt": "정진주 원장 · 스파비알 분당 정자점 경력"}, {"src": "images/startup/branch-cheongdam.jpg", "alt": "파크비알 청담"}, {"src": "images/startup/branch-jeongja.jpg", "alt": "스파비알 분당 정자점"}, {"src": "images/startup/branch-yeongdeungpo.jpg", "alt": "스파비알 영등포점"}],
         "meetStep": "화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
         "contactText": "첫 진단 미팅은 무료입니다. 왓츠앱, 라인, 인스타그램 DM 중 편한 곳으로 메시지를 보내 주세요. 담당 원장이 직접 답장드립니다."
       }
@@ -2499,6 +2527,14 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     if(M.instagram) out.push(`<a class="su-msg ig" href="https://ig.me/m/${esc(M.instagram)}" target="_blank" rel="noopener">Instagram DM <span aria-hidden="true">↗</span></a>`);
     return out.join('');
   }
+  function suFilms(){
+    const F=S.startup.films||[]; if(!F.length) return '';
+    return `<section class="su-films"><div class="wrap su-filmgrid"><div class="su-filmtxt"><div class="eyebrow">BRAND FILM</div><h2 class="su-h2">매장에서 실제로<br>이렇게 관리합니다</h2><p>영상 속 관리 순서와 손기술, 공간 연출까지 교육과 오픈 컨설팅에서 그대로 전해 드립니다.</p></div>${F.map(f=>`<figure class="su-film"><video src="${esc(f.src)}" poster="${esc(f.poster)}" muted loop playsinline preload="none" ${f.sound?'controls':''} aria-label="${esc(f.title)}"></video><figcaption>${esc(f.title)}</figcaption></figure>`).join('')}</div></section>`;
+  }
+  function suRail(id,eb,title,sub,items,tone){
+    if(!(items||[]).length) return '';
+    return `<section class="su-team${tone?' '+tone:''}"><div class="wrap"><div class="su-teamhead"><div><div class="eyebrow">${esc(eb)}</div><h2 class="su-h2">${esc(title)}</h2><p class="sub">${esc(sub)}</p></div><div class="su-arrows"><button type="button" class="su-arr" data-su-scroll="-1" data-rail="${id}" aria-label="이전">←</button><button type="button" class="su-arr" data-su-scroll="1" data-rail="${id}" aria-label="다음">→</button></div></div><div class="su-rail" id="${id}" tabindex="0" aria-label="${esc(title)}">${items.map(t=>`<figure><img src="${esc(t.src)}" alt="${esc(t.alt)}" loading="lazy" width="1080" height="1350"></figure>`).join('')}</div></div></section>`;
+  }
   function startupHTML(key) {
     const r=startupRegion(key); if(!r) return '';
     const R=S.startup.regions;
@@ -2510,7 +2546,10 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     return `<div class="su-page" data-region="${esc(r.key)}">
     <section class="su-hero" id="startup"><div class="wrap">${tabs}<div class="su-head"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${r.title.map(esc).join('<br>')}</h1>${(r.menus||[]).length?`<ul class="su-menus" lang="en">${r.menus.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}<div class="su-rule"></div><p class="su-lead">${esc(r.lead)} <strong>${esc(r.leadStrong)}</strong></p></div>${route}<p class="su-note">${esc(r.note)}</p></div></section>
     <section class="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p></div></div></section>
+    ${suRail('suMenus','SIGNATURE PROGRAMS','교육하는 시그니처 메뉴','스파비알·파크비알에서 실제로 운영하는 메뉴를 그대로 가르쳐 드립니다.',(r.key==='kr'?S.startup.menus:(S.startup.menusEn||S.startup.menus)),'alt')}
+    ${suFilms()}
     <section class="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
+    ${suRail('suTeam','WHO GUIDES YOU','함께하는 원장과 매장','매장을 직접 운영하는 원장들이 교육부터 오픈까지 함께합니다.',r.team)}
     <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
     <section class="su-cta" id="startup-contact"><div class="wrap su-ctagrid"><div><div class="eyebrow">CONTACT</div><h2 class="su-h2">창업, 어디서부터 시작할지<br>함께 정리해 드립니다</h2><p>${esc(r.contactText)}</p></div><div class="su-contact">
       <p class="su-qt">메신저로 바로 물어보기</p>
@@ -2529,6 +2568,12 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     </form></div></div></div></section>
     </div>`;
   }
+  function suWatchFilms(){
+    const vids=document.querySelectorAll('.su-film video'); if(!vids.length||!('IntersectionObserver' in window)) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ vids.forEach(v=>v.setAttribute('controls','')); return; }
+    const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){v.preload='auto'; v.play().catch(()=>{});} else v.pause();}),{threshold:.35});
+    vids.forEach(v=>io.observe(v));
+  }
   function startupPick(k) {
     const page=document.querySelector('.su-page'); if(!page) return;
     const r=startupRegion(page.dataset.region), route=document.getElementById('suRoute'), ans=document.getElementById('suAnswer');
@@ -2546,6 +2591,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     if(!was) b.setAttribute('aria-pressed','true');
     startupPick(was?'':b.dataset.suK);
   });
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-su-scroll]'); if(!b) return; const rail=document.getElementById(b.dataset.rail); if(!rail) return; const f=rail.querySelector('figure'); rail.scrollBy({left:(+b.dataset.suScroll)*((f?f.getBoundingClientRect().width:300)+16)*2,behavior:'smooth'}); });
   document.addEventListener('change',e=>{ if(e.target.id!=='suPick') return; document.querySelectorAll('.su-opt').forEach(o=>o.setAttribute('aria-pressed','false')); startupPick(e.target.value); });
   document.addEventListener('submit',async e=>{
     const f=e.target; if(f.id!=='suForm') return; e.preventDefault();
@@ -2571,7 +2617,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     navHTML();
     const t=state.track? getTrack(state.track):null;
     const person=state.person?getPerson(state.person):null;
-    if(state.startup){app.innerHTML=startupHTML(state.startup)+leadModalHTML();footer.innerHTML=footerHTML();document.title='창업패키지 · BR ACADEMY 비알아카데미';return;}
+    if(state.startup){app.innerHTML=startupHTML(state.startup)+leadModalHTML();setTimeout(suWatchFilms,0);footer.innerHTML=footerHTML();document.title='창업패키지 · BR ACADEMY 비알아카데미';return;}
     app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
     footer.innerHTML=footerHTML();
     document.title=person?person.name+' · BR ACADEMY 비알아카데미':t?t.name+(t.displayKr?' '+t.displayKr:'')+' 교육과정 · BR ACADEMY 비알아카데미':(window.BR_HOME_TITLE||(window.BR_HOME_TITLE=document.title));
