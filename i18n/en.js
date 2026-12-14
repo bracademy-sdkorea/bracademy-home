@@ -5,6 +5,18 @@
  */
 window.BR_I18N_EN = {
 /* ── 메뉴 · 공통 ── */
+/* ── 글로벌 파트너십 (홈 섹션) ── */
+"운영 및 성장 파트너십": "Operation & Growth Partnership",
+"오픈 이후에도, 전문가의 경험이 함께합니다.": "Beyond the opening, expert experience stays with you.",
+"BR ACADEMY와 스파 오픈 또는 전문 교육을 함께한 파트너사를 위한 연간 협력 프로그램입니다.": "An annual partnership program for spas that opened with BR ACADEMY or completed our professional training.",
+"직원의 변화에도 일관된 서비스 품질을 유지하고, 변화하는 고객의 요구에 맞춰 새로운 프로그램을 도입하며, 안정적으로 사업을 확장할 수 있도록 지원합니다.": "We help you keep service quality consistent through staff changes, introduce new programs as client needs evolve, and expand your business with confidence.",
+"신규 직원 교육 및 보수교육": "New staff and refresher training",
+"정기 운영 및 경영 자문": "Regular operation & business advisory",
+"디지털 스파 운영 시스템": "Digital spa operation system",
+"신규 프로그램 개발": "New program development",
+"신규 지점 확장 지원": "New branch expansion support",
+"Explore Partnership · 파트너십 자세히 보기": "Explore Partnership",
+"글로벌 파트너십": "Global Partnership",
 "교육과정": "Programs",
 "교육성과": "Results",
 "교육강사": "Faculty",

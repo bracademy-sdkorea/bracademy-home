@@ -27,7 +27,8 @@ const SITE_NAME = 'BR ACADEMY 비알아카데미';
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
-const SKIP = new Set(['dist', 'scripts', 'node_modules', '.git', '.vercel', '.github']);
+// api/ (서버 함수)와 private/ (파트너 전용 가격·계약 정보)는 공개 파일로 내보내지 않음
+const SKIP = new Set(['dist', 'scripts', 'node_modules', '.git', '.vercel', '.github', 'api', 'private']);
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const abs = u => !u ? '' : /^https?:/.test(u) ? u : ORIGIN + '/' + String(u).replace(/^\/+/, '').replace(/\?.*$/, '');
@@ -233,8 +234,8 @@ for (const pg of pages) {
 
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [...pages.map(p => p.url), ORIGIN + '/apply'].map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n') +
+  [...pages.map(p => p.url), ORIGIN + '/global-partnership', ORIGIN + '/apply'].map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /partners/\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
 console.log(`SEO build: ${pages.length} pages → dist/ (${pages.map(p => '/' + p.file.replace(/(index)?\.html$/, '')).join(', ')})`);

@@ -1,0 +1,175 @@
+/* MOMORA SPA VIETNAM 전용 제안 (비공개)
+ * - 이 파일은 공개 홈페이지에 올라가지 않습니다. 서버(api/partner.js)가 비밀번호 확인 후에만 화면으로 만들어 보냅니다.
+ * - 주소: https://www.bracademy.co.kr/partners/momora   (접속 코드: Vercel 환경변수 PARTNER_PASS_MOMORA)
+ * - 아래 가격은 MOMORA에 제안하기 위한 내부 검토 가격입니다. 계약 체결·합의 완료로 표시하지 않습니다.
+ * - 기존 계약의 무상지원 내역과 추정 참고가치는 여기에 넣지 않습니다.
+ * - 가격·조건을 바꾸려면 이 파일의 숫자·문장만 고치면 됩니다. (3개 언어 모두)
+ */
+module.exports = {
+  slug: 'momora',
+  partner: 'MOMORA SPA VIETNAM',
+  langs: ['en', 'vi', 'ko'],      // 영어 · 베트남어 우선
+  defaultLang: 'en',
+  year: '2027',
+  recommend: 2,                    // INTEGRATED 에 Recommended 표시
+  prices: [                        // ADVISORY · DIGITAL · INTEGRATED (연간, USD)
+    { amount: 'USD 6,000', monthly: '' },
+    { amount: 'USD 4,800', monthly: 'USD 400' },
+    { amount: 'USD 9,600', monthly: 'USD 800' }
+  ],
+  addOns: [                        // 추가 전문 서비스 가격 (언어 공통 숫자는 여기, 이름은 text.*.addOnNames)
+    { price: { en: 'From USD 2,000', vi: 'Từ USD 2,000', ko: 'USD 2,000부터' } },
+    { price: { en: 'From USD 2,000', vi: 'Từ USD 2,000', ko: 'USD 2,000부터' } },
+    { price: { en: 'USD 300 / Hour', vi: 'USD 300 / giờ', ko: '시간당 USD 300' } },
+    { price: { en: 'From USD 3,000', vi: 'Từ USD 3,000', ko: 'USD 3,000부터' } },
+    { price: { en: 'Upon Quotation', vi: 'Báo giá theo yêu cầu', ko: '별도 견적' } },
+    { price: { en: 'From USD 15,000', vi: 'Từ USD 15,000', ko: 'USD 15,000부터' } },
+    { price: { en: 'USD 2,000 / 2 Nights & 3 Days', vi: 'USD 2,000 / 3 ngày 2 đêm', ko: 'USD 2,000 / 2박 3일' } }
+  ],
+
+  text: {
+    en: {
+      topline: 'PRIVATE PROPOSAL · MOMORA SPA VIETNAM',
+      title: '2027 ANNUAL PARTNERSHIP PROPOSAL',
+      local: '',
+      prepared: 'Prepared for MOMORA SPA VIETNAM',
+      meta: 'BR ACADEMY · December 2026',
+      intro: 'Thank you for opening and growing together with BR ACADEMY. This proposal outlines how we can continue to support MOMORA in 2027 — keeping service quality consistent, adding new programs and preparing for the next stage of growth.',
+      status: 'This is a proposal for review and discussion. Final scope, schedule and terms will be confirmed in a separate written agreement.',
+      plansEyebrow: 'ANNUAL PARTNERSHIP PLANS',
+      plansTitle: 'Plans proposed for MOMORA',
+      perYear: '/ Year',
+      monthly: 'Equivalent to {x} per month',
+      rec: 'Recommended',
+      planBullets: [
+        ['Monthly online consulting, 2 hours per session', '12 sessions · 24 hours per year', 'Annual prepayment', 'Saves USD 1,200 a year compared with on-demand consulting'],
+        ['License to use the Digital Spa Operation System', 'Client and treatment data management', 'Detailed scope and localization terms agreed separately'],
+        ['ADVISORY + DIGITAL together', 'Regular advisory and the digital operation system in one', 'Saves USD 1,200 a year compared with separate contracts']
+      ],
+      compareTitle: 'What each plan includes',
+      feeLabel: 'Annual fee',
+      addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
+      addTitle: 'Additional professional services',
+      addDesc: 'Arranged separately at MOMORA’s request, in addition to the annual plan.',
+      addOnNames: ['New Therapist Training', 'Refresher Training', 'On-demand Consulting', 'New Treatment Program Development', 'Customized Software Implementation', 'New Branch Opening Consulting', 'Additional On-site Consulting'],
+      condTitle: 'Conditions',
+      conditions: [
+        'Travel expenses for on-site work are charged separately at cost.',
+        'Final quotes depend on training duration, number of trainees and scope.',
+        'New branch opening consulting is based on applying your current operating model. New concepts or separate program development are quoted additionally.',
+        'How on-site training fees and on-site consulting fees apply together is agreed in advance.',
+        'The digital system’s standard license fee is separate from any custom development costs.'
+      ],
+      termsEyebrow: 'CONTRACT & SERVICE TERMS',
+      termsTitle: 'Contract and service terms',
+      terms: [
+        'Regular consulting applies to pre-scheduled online sessions.',
+        'Additional research, document preparation, product sourcing, protocol development and support outside the regular sessions are quoted and agreed in advance.',
+        'Work already included in our current agreement that has not yet been completed will be delivered under that agreement and will not be charged again.',
+        'The paper consultation chart and web form provided under the current agreement are separate from the ongoing Digital Spa Operation System license proposed here.'
+      ],
+      nextEyebrow: 'NEXT STEP',
+      nextTitle: 'Let’s review it together',
+      next: 'We would be glad to walk through this proposal with you during our visit in December 2026 and tailor the scope to MOMORA’s plans for 2027.',
+      details: 'View service details',
+      logout: 'Sign out',
+      privateNote: 'Private page for MOMORA SPA VIETNAM. Please do not share this link or access code.'
+    },
+
+    vi: {
+      topline: 'ĐỀ XUẤT RIÊNG · MOMORA SPA VIETNAM',
+      title: '2027 ANNUAL PARTNERSHIP PROPOSAL',
+      local: 'Đề xuất hợp tác thường niên 2027',
+      prepared: 'Dành riêng cho MOMORA SPA VIETNAM',
+      meta: 'BR ACADEMY · Tháng 12/2026',
+      intro: 'Cảm ơn MOMORA đã cùng BR ACADEMY khai trương và phát triển. Đề xuất này trình bày cách chúng tôi tiếp tục đồng hành cùng MOMORA trong năm 2027: duy trì chất lượng dịch vụ ổn định, bổ sung chương trình mới và chuẩn bị cho giai đoạn tăng trưởng tiếp theo.',
+      status: 'Đây là đề xuất để xem xét và trao đổi. Phạm vi, lịch trình và điều khoản cuối cùng sẽ được xác nhận trong hợp đồng bằng văn bản riêng.',
+      plansEyebrow: 'ANNUAL PARTNERSHIP PLANS',
+      plansTitle: 'Các gói đề xuất cho MOMORA',
+      perYear: '/ năm',
+      monthly: 'Tương đương {x}/tháng',
+      rec: 'Khuyến nghị',
+      planBullets: [
+        ['Tư vấn trực tuyến mỗi tháng 1 lần, 2 giờ/buổi', '12 buổi · tổng 24 giờ/năm', 'Thanh toán trước theo năm', 'Tiết kiệm USD 1,200/năm so với tư vấn theo giờ'],
+        ['Quyền sử dụng Hệ thống vận hành spa kỹ thuật số', 'Quản lý dữ liệu khách hàng và liệu trình', 'Phạm vi chi tiết và điều kiện bản địa hóa được thỏa thuận riêng'],
+        ['Kết hợp ADVISORY + DIGITAL', 'Tư vấn định kỳ và hệ thống vận hành số trong một gói', 'Tiết kiệm USD 1,200/năm so với ký riêng từng gói']
+      ],
+      compareTitle: 'Nội dung từng gói',
+      feeLabel: 'Phí hằng năm',
+      addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
+      addTitle: 'Dịch vụ chuyên môn bổ sung',
+      addDesc: 'Được sắp xếp riêng theo yêu cầu của MOMORA, ngoài gói hợp tác thường niên.',
+      addOnNames: ['Đào tạo chuyên viên trị liệu mới', 'Đào tạo nâng cao', 'Tư vấn theo yêu cầu', 'Phát triển chương trình trị liệu mới', 'Triển khai phần mềm theo yêu cầu riêng', 'Tư vấn khai trương chi nhánh mới', 'Tư vấn tại chỗ bổ sung'],
+      condTitle: 'Điều kiện',
+      conditions: [
+        'Chi phí đi lại cho công việc tại chỗ được tính riêng theo thực tế.',
+        'Báo giá cuối cùng tùy theo thời gian đào tạo, số học viên và phạm vi đào tạo.',
+        'Tư vấn khai trương chi nhánh mới dựa trên việc áp dụng mô hình vận hành hiện tại. Ý tưởng mới hoặc phát triển chương trình riêng được báo giá bổ sung.',
+        'Cách áp dụng phí đào tạo tại chỗ và phí tư vấn tại chỗ khi diễn ra cùng lúc sẽ được thỏa thuận trước.',
+        'Phí sử dụng cơ bản của hệ thống số được tách riêng với chi phí phát triển theo yêu cầu.'
+      ],
+      termsEyebrow: 'CONTRACT & SERVICE TERMS',
+      termsTitle: 'Điều khoản hợp đồng và dịch vụ',
+      terms: [
+        'Tư vấn định kỳ áp dụng cho các buổi tư vấn trực tuyến đã được đặt lịch trước.',
+        'Các công việc bổ sung như nghiên cứu, soạn thảo tài liệu, tìm nguồn sản phẩm, phát triển quy trình (protocol) và hỗ trợ ngoài các buổi định kỳ sẽ được báo giá và thống nhất trước.',
+        'Các hạng mục đã có trong hợp đồng hiện tại nhưng chưa hoàn thành sẽ được thực hiện theo hợp đồng đó và không tính phí lại.',
+        'Phiếu tư vấn giấy và biểu mẫu web trong hợp đồng hiện tại được tách biệt với quyền sử dụng lâu dài Hệ thống vận hành spa kỹ thuật số trong đề xuất này.'
+      ],
+      nextEyebrow: 'NEXT STEP',
+      nextTitle: 'Cùng trao đổi',
+      next: 'Chúng tôi rất mong được trực tiếp trình bày đề xuất này trong chuyến thăm vào tháng 12/2026 và điều chỉnh phạm vi phù hợp với kế hoạch năm 2027 của MOMORA.',
+      details: 'Xem chi tiết dịch vụ',
+      logout: 'Đăng xuất',
+      privateNote: 'Trang riêng dành cho MOMORA SPA VIETNAM. Vui lòng không chia sẻ đường dẫn hoặc mã truy cập.'
+    },
+
+    ko: {
+      topline: '비공개 제안 · MOMORA SPA VIETNAM',
+      title: '2027 ANNUAL PARTNERSHIP PROPOSAL',
+      local: '2027 연간 파트너십 제안',
+      prepared: 'MOMORA SPA VIETNAM 전용',
+      meta: 'BR ACADEMY · 2026년 12월',
+      intro: 'BR ACADEMY와 함께 오픈하고 성장해 온 MOMORA에 감사드립니다. 이 제안서는 2027년에도 서비스 품질을 일관되게 유지하고, 새로운 프로그램을 더하며, 다음 성장 단계를 준비할 수 있도록 BR ACADEMY가 지원하는 방식을 정리한 것입니다.',
+      status: '검토와 협의를 위한 제안입니다. 최종 범위, 일정과 조건은 별도 서면 계약으로 확정합니다.',
+      plansEyebrow: 'ANNUAL PARTNERSHIP PLANS',
+      plansTitle: 'MOMORA 제안 플랜',
+      perYear: '/ 연',
+      monthly: '월 환산 {x}',
+      rec: '추천',
+      planBullets: [
+        ['월 1회, 회당 2시간 온라인 컨설팅', '연간 12회, 총 24시간', '연간 선결제', '개별 자문 대비 연간 USD 1,200 절감'],
+        ['디지털 스파 운영 시스템 사용권', '고객 및 관리 데이터 관리', '세부 제공 범위와 현지화 조건은 별도 협의'],
+        ['ADVISORY + DIGITAL 통합 제공', '정기 운영 자문과 디지털 운영 시스템을 함께 운영', '개별 계약 대비 연간 USD 1,200 절감']
+      ],
+      compareTitle: '플랜별 포함 내용',
+      feeLabel: '연간 비용',
+      addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
+      addTitle: '추가 전문 서비스',
+      addDesc: '연간 플랜과 별도로, MOMORA의 요청에 따라 구성합니다.',
+      addOnNames: ['신규 테라피스트 교육', '기존 직원 보수교육', '수시 컨설팅', '신규 테라피 프로그램 개발', '맞춤 소프트웨어 도입', '신규 지점 오픈 컨설팅', '추가 현장 컨설팅'],
+      condTitle: '추가 조건',
+      conditions: [
+        '현장 출장 실비는 별도입니다.',
+        '교육 기간, 인원 및 교육 범위에 따라 최종 견적을 산정합니다.',
+        '신규 지점 오픈 컨설팅은 기존 운영 모델 적용 기준입니다. 신규 콘셉트 및 별도 프로그램 개발은 추가 견적입니다.',
+        '현장 교육비와 방문 자문료의 적용 관계는 사전에 협의합니다.',
+        '디지털 시스템 기본 사용료와 별도 맞춤 개발 비용은 구분합니다.'
+      ],
+      termsEyebrow: 'CONTRACT & SERVICE TERMS',
+      termsTitle: '계약 및 서비스 제공 조건',
+      terms: [
+        '정기 컨설팅은 사전에 예약된 온라인 컨설팅 시간에 한하여 적용합니다.',
+        '별도의 조사, 문서 제작, 제품 소싱, 프로토콜 개발 및 정기 미팅 외 추가 지원 업무는 별도 견적 및 사전 합의에 따라 진행합니다.',
+        '기존 계약에 포함된 미완료 업무는 기존 계약에 따라 진행하며 중복 청구하지 않습니다.',
+        '기존 계약에서 제공하기로 한 종이 상담차트 및 웹폼은 이 제안의 디지털 스파 운영 시스템 사용권과 별개입니다.'
+      ],
+      nextEyebrow: 'NEXT STEP',
+      nextTitle: '함께 검토하겠습니다',
+      next: '2026년 12월 방문 때 이 제안을 함께 살펴보고, MOMORA의 2027년 계획에 맞춰 범위를 조정하겠습니다.',
+      details: '서비스 상세 보기',
+      logout: '로그아웃',
+      privateNote: 'MOMORA SPA VIETNAM 전용 비공개 페이지입니다. 링크와 접속 코드를 외부에 공유하지 말아 주세요.'
+    }
+  }
+};

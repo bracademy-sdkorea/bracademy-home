@@ -553,6 +553,19 @@ body.jv-open{overflow:hidden}
 @media(max-width:900px){.social-dream{margin-top:44px;padding-top:40px}.social-dream h3{font-size:22px}.social-photos.two{gap:8px}.social-photos figcaption{font-size:11px}}
 .jc-author{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--line);font-size:11px;color:var(--accent);border-radius:20px;line-height:1.6}
 .fm-journal{display:inline-block;margin-top:8px;font-size:12.5px}.journal-author-note{display:flex;align-items:center;gap:14px;margin:-6px 0 22px;font-size:13.5px;color:var(--sub)}.journal-author-note b{color:var(--ink);font-weight:500}.journal-author-note button{border:1px solid var(--line);background:transparent;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+/* ── 글로벌 파트너십 홈 섹션 (상세: /global-partnership) ── */
+.gp-home{background:#e9e2d8;padding:96px 0}
+.gp-home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center}
+.gp-home h2{font:400 clamp(27px,3vw,40px)/1.45 var(--serif);letter-spacing:-.05em;margin:14px 0 6px}
+.gp-home .gp-home-tag{font:400 clamp(17px,1.6vw,21px)/1.6 var(--serif);color:var(--accent)}
+.gp-home p.gp-home-p{color:var(--sub);font-size:15px;line-height:1.95;margin:20px 0 0;max-width:600px}
+.gp-home ul{list-style:none;padding:0;margin:26px 0 30px;border-top:1px solid #cfc2b5;max-width:600px}
+.gp-home li{padding:12px 0;border-bottom:1px solid #cfc2b5;font-size:14.5px}
+.gp-home li:before{content:"—";color:var(--gold);margin-right:12px}
+.gp-home .btn{border:1px solid var(--ink)}
+.gp-home .btn small{font-size:12px;opacity:.75;font-weight:400}
+.gp-home-arch .photo-frame{aspect-ratio:4/5;border-radius:220px 220px 3px 3px;max-width:420px;margin:0 auto}
+@media(max-width:900px){.gp-home{padding:72px 0}.gp-home-grid{grid-template-columns:1fr;gap:36px}.gp-home-arch{order:-1}.gp-home-arch .photo-frame{max-width:300px}}
 /* ── 창업패키지 (#/startup) ── */
 .su-page{--su-acc:#98513e;--su-card:#f7f4ef;--su-line:#e1d8cc;--su-mute:#766a5e;--su-body:#5a5148}
 .su-hero{padding:72px 0 96px;background:var(--bg)}
@@ -2499,6 +2512,11 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     if(!S.startup) return '';
     return `<section class="su-teaser-home"><div class="wrap su-th-grid"><div class="su-th-img"><img src="images/startup/pkg-b-parcbr.jpg" alt="파크비알 청담 매장 외관" loading="lazy"></div><div class="su-th-txt"><div class="eyebrow">SPA STARTUP PACKAGE</div><h2>에스테틱·스파 창업을<br>준비하고 계신가요?</h2><p>교육, 오픈 컨설팅, 운영관리 앱, 브랜드 프로토콜까지 현직 원장들이 매장이 문을 여는 데 필요한 것을 함께 만듭니다.</p><div class="su-th-btns"><a class="btn" href="#/startup">국내 창업 알아보기 <span aria-hidden="true">↗</span></a><a class="btn light" href="#/startup/global">Overseas startup <span aria-hidden="true">↗</span></a></div></div></div></section>`;
   }
+  function partnershipHomeHTML(){
+    // 04 GLOBAL PARTNERSHIP — 스파 오픈·교육을 함께한 파트너사의 연간 운영 파트너십. 상세 페이지: /global-partnership
+    const items=['신규 직원 교육 및 보수교육','정기 운영 및 경영 자문','디지털 스파 운영 시스템','신규 프로그램 개발','신규 지점 확장 지원'];
+    return `<section class="gp-home" id="global-partnership"><div class="wrap gp-home-grid"><div><div class="eyebrow">GLOBAL PARTNERSHIP</div><h2>운영 및 성장 파트너십</h2><p class="gp-home-tag">오픈 이후에도, 전문가의 경험이 함께합니다.</p><p class="gp-home-p">BR ACADEMY와 스파 오픈 또는 전문 교육을 함께한 파트너사를 위한 연간 협력 프로그램입니다.</p><p class="gp-home-p">직원의 변화에도 일관된 서비스 품질을 유지하고, 변화하는 고객의 요구에 맞춰 새로운 프로그램을 도입하며, 안정적으로 사업을 확장할 수 있도록 지원합니다.</p><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn light" href="/global-partnership">Explore Partnership · 파트너십 자세히 보기 <span aria-hidden="true">↗</span></a></div><div class="gp-home-arch">${shot('images/practice-5.jpg','BR ACADEMY 실습 교육 현장')}</div></div></section>`;
+  }
   function finalCTA() {
     return `<section class="final-cta"><div class="wrap cta-inner"><span class="eyebrow">YOUR NEXT PROFESSIONAL STEP</span><h2>지금 모집 중인 수업부터,<br><em>현장의 변화를 시작하세요.</em></h2><p>궁금한 점은 카카오톡 ‘비알아카데미’로 편하게 물어보세요. 신청은 신청 페이지에서 1분이면 끝납니다.</p><div class="action-row">${kakaoLink('카카오톡 상담하기','btn light')}${applyLink('교육 신청하기','text-link gold-link')}${next('교육 일정 확인하기','#/schedule','text-link gold-link')}</div></div></section>`;
   }
@@ -2532,7 +2550,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     </div></section></div>`;
   }
   function footerHTML() {
-    return `<div class="wrap footer-grid"><div class="footer-brand"><img src="${esc(S.logoVertical)}" alt="BR Academy 로고"><p>PROFESSIONAL AESTHETIC EDUCATION</p></div><div><h4>바로가기</h4><a href="#/education">교육과정</a><a href="#/startup">창업패키지</a><a href="#/results">교육성과</a><a href="#/people">교육강사</a><a href="#/journal">칼럼</a></div><div><h4>교육 트랙</h4>${primaryTracks().map(t=>`<a href="#/education/${esc(t.key)}">${esc(t.name)}</a>`).join('')}</div><div><h4>문의 · 신청</h4>${C.kakaoChat?`<a href="${esc(C.kakaoChat)}" target="_blank" rel="noopener">카카오톡 상담 · '${esc(C.kakaoName)}' ↗</a>`:''}<a href="${esc(S.applyUrl)}">교육 신청 페이지 ↗</a>${(C.instagram||[]).map(i=>`<a href="${esc(igUrl(i.handle))}" target="_blank" rel="noopener">Instagram @${esc(i.handle)} <small style="opacity:.7">· ${esc(i.label)}</small></a>`).join('')}<a href="mailto:${esc(S.partnership.email)}">${esc(S.partnership.email)}</a></div></div><div class="wrap copyright"><span>${esc(S.company)} · © ${new Date().getFullYear()}</span><span>EDUCATION THAT STAYS WITH YOU.</span></div>`;
+    return `<div class="wrap footer-grid"><div class="footer-brand"><img src="${esc(S.logoVertical)}" alt="BR Academy 로고"><p>PROFESSIONAL AESTHETIC EDUCATION</p></div><div><h4>바로가기</h4><a href="#/education">교육과정</a><a href="#/startup">창업패키지</a><a href="/global-partnership">글로벌 파트너십</a><a href="#/results">교육성과</a><a href="#/people">교육강사</a><a href="#/journal">칼럼</a></div><div><h4>교육 트랙</h4>${primaryTracks().map(t=>`<a href="#/education/${esc(t.key)}">${esc(t.name)}</a>`).join('')}</div><div><h4>문의 · 신청</h4>${C.kakaoChat?`<a href="${esc(C.kakaoChat)}" target="_blank" rel="noopener">카카오톡 상담 · '${esc(C.kakaoName)}' ↗</a>`:''}<a href="${esc(S.applyUrl)}">교육 신청 페이지 ↗</a>${(C.instagram||[]).map(i=>`<a href="${esc(igUrl(i.handle))}" target="_blank" rel="noopener">Instagram @${esc(i.handle)} <small style="opacity:.7">· ${esc(i.label)}</small></a>`).join('')}<a href="mailto:${esc(S.partnership.email)}">${esc(S.partnership.email)}</a></div></div><div class="wrap copyright"><span>${esc(S.company)} · © ${new Date().getFullYear()}</span><span>EDUCATION THAT STAYS WITH YOU.</span></div>`;
   }
 
   function leadModalHTML() {
@@ -2692,7 +2710,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const person=state.person?getPerson(state.person):null;
     document.body.classList.toggle('on-startup',!!state.startup);
     if(state.startup){app.innerHTML=startupHTML(state.startup)+leadModalHTML();setTimeout(suWatchFilms,0);footer.innerHTML=footerHTML();document.title='창업패키지 · BR ACADEMY 비알아카데미';return;}
-    app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+startupTeaserHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
+    app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+startupTeaserHTML()+partnershipHomeHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
     footer.innerHTML=footerHTML();
     document.title=person?person.name+' · BR ACADEMY 비알아카데미':t?t.name+(t.displayKr?' '+t.displayKr:'')+' 교육과정 · BR ACADEMY 비알아카데미':(window.BR_HOME_TITLE||(window.BR_HOME_TITLE=document.title));
     document.querySelectorAll('img.photo').forEach(im=>{if(im.complete && !im.naturalWidth) { im.classList.add('missing'); im.parentElement.classList.add('empty-photo'); }});

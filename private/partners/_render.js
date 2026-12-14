@@ -1,0 +1,161 @@
+/* 파트너 전용 페이지 화면 만들기 (서버에서만 실행) */
+const GP = require('../../partnership/content.js');
+const esc = GP.esc;
+
+const LOGIN = {
+  en: { eyebrow: 'PARTNER ACCESS', title: 'Partner Access', p: 'This page is prepared privately for BR ACADEMY partners. Please enter the access code you received.', field: 'Access code', btn: 'Enter', wrong: 'The access code is incorrect.', notSet: 'Access for this page has not been set up yet. Please contact BR ACADEMY.', home: 'BR ACADEMY Home' },
+  vi: { eyebrow: 'PARTNER ACCESS', title: 'Truy cập dành cho đối tác', p: 'Trang này được chuẩn bị riêng cho đối tác của BR ACADEMY. Vui lòng nhập mã truy cập bạn đã nhận.', field: 'Mã truy cập', btn: 'Vào trang', wrong: 'Mã truy cập không đúng.', notSet: 'Trang này chưa được thiết lập quyền truy cập. Vui lòng liên hệ BR ACADEMY.', home: 'Trang chủ BR ACADEMY' },
+  ko: { eyebrow: 'PARTNER ACCESS', title: '파트너 전용 페이지', p: 'BR ACADEMY 파트너사를 위해 따로 준비한 페이지입니다. 전달받은 접속 코드를 입력해 주세요.', field: '접속 코드', btn: '들어가기', wrong: '접속 코드가 맞지 않습니다.', notSet: '아직 접속 설정이 되지 않은 페이지입니다. BR ACADEMY로 문의해 주세요.', home: 'BR ACADEMY 홈' }
+};
+const LANG_LABEL = { en: 'EN', vi: 'VI', ko: 'KO' };
+
+const PAGE_CSS = `
+.pp-top{font:500 10.5px/1.5 var(--en);letter-spacing:.2em;color:var(--muted);display:flex;gap:10px;align-items:center}
+.pp-top:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pp-cover{padding:70px 0 80px;border-bottom:1px solid var(--line)}
+.pp-cover h1{font:300 clamp(34px,5vw,64px)/1.12 var(--disp);letter-spacing:.05em;margin:26px 0 12px;color:var(--deep)}
+.pp-cover .local{font:400 clamp(18px,1.8vw,22px)/1.6 var(--serif);color:var(--sub)}
+.pp-prep{display:flex;flex-wrap:wrap;gap:8px 28px;margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.pp-prep b{font:400 clamp(18px,1.8vw,22px)/1.4 var(--disp);font-style:italic;color:var(--accent);font-weight:400}
+.pp-prep span{color:var(--muted);align-self:flex-end}
+.pp-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;margin-top:44px}
+.pp-intro p{font-size:16px;line-height:2;color:var(--sub)}
+.pp-status{font-size:13px;line-height:1.85;color:var(--muted);border-left:2px solid var(--gold);padding:4px 0 4px 18px;align-self:start}
+.pp-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--paper)}
+.pp-plan{padding:34px 30px 32px;display:flex;flex-direction:column}
+.pp-plan+.pp-plan{border-left:1px solid var(--line)}
+.pp-plan.rec{background:#faf6f0;box-shadow:inset 0 2px 0 var(--accent)}
+.pp-plan .pn{font:500 11px var(--en);letter-spacing:.2em;color:var(--accent)}
+.pp-plan .pt{font:400 20px/1.45 var(--serif);margin:10px 0 22px;min-height:58px}
+.pp-plan .amt{font:300 clamp(30px,3.2vw,42px)/1 var(--disp);color:var(--deep);letter-spacing:.01em}
+.pp-plan .amt small{font:400 14px var(--sans);color:var(--muted);margin-left:6px;letter-spacing:0}
+.pp-plan .mo{font-size:13px;color:var(--muted);margin-top:10px;min-height:22px}
+.pp-plan ul{margin-top:22px;border-top:1px solid var(--line)}
+.pp-plan li{font-size:14px;line-height:1.7;padding:11px 0;border-bottom:1px solid var(--line)}
+.pp-plan li:before{content:"—";color:var(--gold);margin-right:10px}
+.pp-rec{font:500 10px var(--en);letter-spacing:.18em;color:var(--accent);margin-left:10px;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.pp-h3{font:400 clamp(20px,2vw,25px)/1.5 var(--serif);margin:64px 0 22px}
+.pp-add{border-top:1px solid var(--ink)}
+.pp-add li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.pp-add li span{font-size:15px}
+.pp-add li b{font:400 clamp(16px,1.6vw,19px)/1.4 var(--disp);color:var(--deep);text-align:right;white-space:nowrap}
+.pp-cond li,.pp-terms li{font-size:14px;line-height:1.85;color:var(--sub);padding:10px 0 10px 22px;position:relative}
+.pp-cond li:before,.pp-terms li:before{content:"";position:absolute;left:2px;top:21px;width:8px;height:1px;background:var(--gold)}
+.pp-terms{counter-reset:t;border-top:1px solid var(--line)}
+.pp-terms li{border-bottom:1px solid var(--line);padding:16px 0 16px 40px;font-size:14.5px}
+.pp-terms li:before{counter-increment:t;content:"0" counter(t);background:none;width:auto;height:auto;top:16px;font:400 12px/1.85 var(--en);color:var(--gold)}
+.pp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.pp-next .gp-actions{margin-top:28px}
+.pp-private{font-size:12px;color:var(--muted);margin-top:22px}
+.pp-out{font:500 11px/1 var(--en);letter-spacing:.12em;color:var(--muted);padding:11px 4px;white-space:nowrap}
+.pp-out:hover{color:var(--accent)}
+/* login */
+.pp-login{min-height:calc(100vh - var(--header-h) - 120px);display:flex;align-items:center;padding:60px 0}
+.pp-login-box{max-width:460px;width:100%;margin:0 auto;background:var(--paper);border:1px solid var(--line);padding:46px 42px}
+.pp-login-box h1{font:400 28px/1.4 var(--serif);margin:14px 0 12px}
+.pp-login-box p{font-size:14px;color:var(--sub);line-height:1.85}
+.pp-login-box label{display:block;font-size:12px;color:var(--muted);margin:26px 0 8px}
+.pp-login-box input{width:100%;height:52px;border:1px solid var(--line);background:#fff;padding:0 14px;font:400 17px var(--sans);letter-spacing:.06em;border-radius:0;-webkit-appearance:none}
+.pp-login-box input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pp-login-box button{width:100%;margin-top:14px;justify-content:center}
+.pp-err{color:#b2483a;font-size:13px;margin-top:12px}
+@media(max-width:900px){.pp-plans{grid-template-columns:1fr}.pp-plan+.pp-plan{border-left:0;border-top:1px solid var(--line)}.pp-plan .pt{min-height:0}.pp-intro,.pp-two{grid-template-columns:1fr;gap:28px}}
+@media(max-width:640px){.pp-cover{padding:44px 0 56px}.pp-add li{flex-direction:column;gap:4px}.pp-add li b{text-align:left;white-space:normal}.pp-login-box{padding:34px 24px}}
+`;
+
+function shell({ lang, title, body, langs, base, extraNav = '' }) {
+  const L = GP.T[lang];
+  const sw = langs.map(l => `<a href="${base}?lang=${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_LABEL[l]}</a>`).join('');
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>${esc(title)}</title>
+<link rel="icon" href="/images/logo-vertical.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261214">
+<style>${PAGE_CSS}</style>
+</head>
+<body>
+<header class="gp-header"><div class="wrap">
+  <a class="gp-brand" href="/global-partnership?lang=${lang}"><img src="/images/logo-horizontal.png" alt="BR ACADEMY"></a>
+  <nav class="gp-nav" aria-label="menu"><a href="/global-partnership?lang=${lang}">GLOBAL PARTNERSHIP</a></nav>
+  <div class="gp-lang" role="group" aria-label="Language"${extraNav ? '' : ' style="margin-left:auto"'}>${sw}</div>
+  ${extraNav}
+</div></header>
+${body}
+<footer class="gp-footer"><div class="wrap"><span>BR ACADEMY · PROFESSIONAL AESTHETIC EDUCATION · © ${new Date().getFullYear()}</span><nav><a href="/global-partnership?lang=${lang}">Global Partnership</a></nav></div></footer>
+</body>
+</html>`;
+}
+
+function loginPage({ lang, langs, base, error, notSet }) {
+  const T = LOGIN[lang] || LOGIN.en;
+  const body = `<main class="pp-login"><div class="wrap"><form class="pp-login-box" method="post" action="${base}?lang=${lang}" autocomplete="off">
+<div class="eyebrow">${esc(T.eyebrow)}</div><h1>${esc(T.title)}</h1><p>${esc(notSet ? T.notSet : T.p)}</p>
+${notSet ? '' : `<label for="code">${esc(T.field)}</label><input id="code" name="code" type="password" required autofocus autocapitalize="off" autocorrect="off" spellcheck="false">
+${error ? `<p class="pp-err" role="alert">${esc(T.wrong)}</p>` : ''}
+<button class="gp-btn solid" type="submit">${esc(T.btn)}</button>`}
+</form></div></main>`;
+  return shell({ lang, title: 'Partner Access · BR ACADEMY', body, langs, base });
+}
+
+function partnerPage({ lang, partner: D, base }) {
+  const L = GP.T[lang];
+  const X = D.text[lang];
+  const names = L.plans.names;
+  const plans = names.map((n, i) => {
+    const p = D.prices[i];
+    const rec = D.recommend === i;
+    return `<article class="pp-plan${rec ? ' rec' : ''}"><div class="pn">PLAN 0${i + 1} · ${esc(n[0])}${rec ? `<span class="pp-rec">${esc(X.rec)}</span>` : ''}</div><div class="pt">${esc(n[1])}</div>
+<div class="amt">${esc(p.amount)}<small>${esc(X.perYear)}</small></div><div class="mo">${p.monthly ? esc(X.monthly.replace('{x}', p.monthly)) : ''}</div>
+<ul>${X.planBullets[i].map(b => `<li>${esc(b)}</li>`).join('')}</ul></article>`;
+  }).join('');
+  const table = GP.planTable(L, { prices: D.prices.map(p => [p.amount, X.perYear.replace(/^\/\s*/, '/ ')]), priceLabel: X.feeLabel });
+  const addOns = D.addOns.map((a, i) => `<li><span>${esc(X.addOnNames[i])}</span><b>${esc(a.price[lang] || a.price.en)}</b></li>`).join('');
+  const C = GP.CONTACT;
+  const msg = encodeURIComponent(`[BR ACADEMY × ${D.partner}] ${X.title}`);
+  const body = `<main>
+<section class="pp-cover"><div class="wrap">
+  <div class="pp-top">${esc(X.topline)}</div>
+  <h1 lang="en">${esc(X.title)}</h1>${X.local ? `<p class="local">${esc(X.local)}</p>` : ''}
+  <div class="pp-prep"><b>${esc(X.prepared)}</b><span>${esc(X.meta)}</span></div>
+  <div class="pp-intro"><p>${esc(X.intro)}</p><p class="pp-status">${esc(X.status)}</p></div>
+</div></section>
+<section class="gp-sec stone" id="plans"><div class="wrap">
+  <div class="gp-head"><div><div class="eyebrow">${esc(X.plansEyebrow)}</div><h2>${esc(X.plansTitle)}</h2></div><p>${esc(L.plans.note)}</p></div>
+  <div class="pp-plans">${plans}</div>
+  <h3 class="pp-h3">${esc(X.compareTitle)}</h3>
+  ${table}
+</div></section>
+<section class="gp-sec paper" id="services"><div class="wrap">
+  <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc)}</p></div>
+  <ul class="pp-add">${addOns}</ul>
+  <h3 class="pp-h3">${esc(X.condTitle)}</h3>
+  <ul class="pp-cond">${X.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+</div></section>
+<section class="gp-sec" id="terms"><div class="wrap pp-two">
+  <div><div class="eyebrow">${esc(X.termsEyebrow)}</div><h2 class="pp-h3" style="margin-top:14px">${esc(X.termsTitle)}</h2></div>
+  <ol class="pp-terms">${X.terms.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+</div></section>
+<section class="gp-sec linen pp-next" id="next"><div class="wrap pp-two">
+  <div><div class="eyebrow">${esc(X.nextEyebrow)}</div><h2 class="pp-h3" style="margin-top:14px;font-size:clamp(26px,3vw,38px)">${esc(X.nextTitle)}</h2><p style="color:var(--sub);line-height:1.95">${esc(X.next)}</p>
+  <div class="gp-actions"><a class="gp-btn line" href="/global-partnership?lang=${lang}#services">${esc(X.details)} <span aria-hidden="true">↗</span></a></div>
+  <p class="pp-private">${esc(X.privateNote)}</p></div>
+  <div class="gp-msgs">
+    <a href="https://wa.me/${C.whatsapp}?text=${msg}" target="_blank" rel="noopener"><b>WhatsApp</b><small>+82 10-5431-9782 ↗</small></a>
+    <a href="https://line.me/R/oaMessage/${encodeURIComponent(C.line)}/?${msg}" target="_blank" rel="noopener"><b>LINE</b><small>${esc(C.line)} ↗</small></a>
+    <a href="mailto:${C.email}?subject=${msg}"><b>Email</b><small>${esc(C.email)} ↗</small></a>
+  </div>
+</div></section>
+</main>`;
+  const out = `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`;
+  return shell({ lang, title: `${X.title} · ${D.partner} · BR ACADEMY`, body, langs: D.langs, base, extraNav: out });
+}
+
+module.exports = { loginPage, partnerPage, LOGIN };

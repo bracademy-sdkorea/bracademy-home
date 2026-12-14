@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Partnership · 운영 및 성장 파트너십 | BR ACADEMY</title>
+<meta name="description" content="스파 오픈과 전문 교육 이후에도 BR ACADEMY가 함께합니다. 전문 인력 교육, 정기 운영 자문, 디지털 스파 운영 시스템, 신규 프로그램 개발과 지점 확장을 지원하는 연간 파트너십.">
+<meta property="og:title" content="BR ACADEMY · Global Partnership">
+<meta property="og:description" content="Beyond Opening, Towards Sustainable Growth. 오픈을 넘어, 지속 가능한 성장으로.">
+<meta property="og:image" content="https://www.bracademy.co.kr/images/hero.jpg">
+<meta property="og:url" content="https://www.bracademy.co.kr/global-partnership">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.bracademy.co.kr/global-partnership">
+<meta name="theme-color" content="#EFECE7">
+<link rel="icon" href="/images/logo-vertical.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261214">
+<script src="/partnership/content.js?v=20261214"></script>
+</head>
+<body>
+<header class="gp-header"><div class="wrap">
+  <a class="gp-brand" href="/" id="gpHome"><img src="/images/logo-horizontal.png" alt="BR ACADEMY"></a>
+  <nav class="gp-nav" id="gpNav" aria-label="menu"></nav>
+  <div class="gp-lang" id="gpLang" role="group" aria-label="Language"></div>
+  <a class="gp-cta-s" href="#contact" id="gpCtaS"></a>
+</div></header>
+<main id="gp"></main>
+<footer class="gp-footer"><div class="wrap" id="gpFoot"></div></footer>
+<script>
+(function () {
+  'use strict';
+  var G = window.BR_GP, esc = G.esc;
+  // 언어: ?lang= → 홈페이지에서 고른 언어(br_lang) → 브라우저 언어. 한국어·영어·베트남어만 직접 번역, 나머지 언어는 영어로.
+  var pick = function (l) { l = String(l || '').toLowerCase(); return l.indexOf('ko') === 0 ? 'ko' : l.indexOf('vi') === 0 ? 'vi' : l ? 'en' : ''; };
+  var q = new URLSearchParams(location.search).get('lang'), stored = null;
+  try { stored = localStorage.getItem('br_lang'); } catch (e) {}
+  var lang = pick(q) || pick(stored) || pick(navigator.language) || 'ko';
+  if (q) { try { localStorage.setItem('br_lang', lang); } catch (e) {} }
+  var L = G.T[lang];
+  document.documentElement.lang = L.htmlLang;
+  document.title = L.title;
+  var md = document.querySelector('meta[name=description]'); if (md) md.content = L.desc;
+
+  var withLang = function (href) {
+    if (lang === 'ko') return href;
+    var h = href.indexOf('#'), base = h < 0 ? href : href.slice(0, h), hash = h < 0 ? '' : href.slice(h);
+    return base + (base.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + hash;
+  };
+  var startupHref = withLang(lang === 'ko' ? '/startup' : '/startup/global');
+  document.getElementById('gpHome').href = withLang('/');
+  document.getElementById('gpNav').innerHTML = '<a href="' + withLang('/') + '">' + esc(L.nav.home) + '</a><a href="' + startupHref + '">' + esc(L.nav.startup) + '</a><a href="#plans">' + esc(L.nav.plans) + '</a>';
+  document.getElementById('gpCtaS').textContent = L.nav.contact;
+  document.getElementById('gpLang').innerHTML = [['ko', 'KO'], ['en', 'EN'], ['vi', 'VI']].map(function (x) {
+    return '<a href="?lang=' + x[0] + '" lang="' + x[0] + '"' + (x[0] === lang ? ' aria-current="true"' : '') + '>' + x[1] + '</a>';
+  }).join('');
+
+  var H = L.hero, A = L.about, S = L.services, P = L.plans, R = L.process, C = L.contact;
+  var svc = S.list.map(function (s, i) {
+    var media;
+    if (s.tablet) media = '<div class="gp-svc-media"><div class="gp-tablet"><div class="scr"><img src="' + G.IMG[s.img] + '" alt="' + esc(s.alt) + '" loading="lazy"></div></div><div class="gp-tablet-cap">' + esc(S.tabletCap) + '</div></div>';
+    else media = '<div class="gp-svc-media' + (s.arch ? ' arch' : '') + '"><div class="ph"><img src="' + G.IMG[s.img] + '" alt="' + esc(s.alt) + '" loading="lazy"></div></div>';
+    var items = s.items.map(function (it, k) {
+      var st = s.tablet ? G.DIGITAL_STATUS[k] : '';
+      return '<li><span>' + esc(it) + '</span>' + (st ? '<span class="gp-st ' + st + '">' + esc(S.status[st]) + '</span>' : '') + '</li>';
+    }).join('');
+    return '<article class="gp-svc' + (i % 2 ? ' flip' : '') + '" id="svc-' + s.no + '">' + media +
+      '<div><div class="no">' + s.no + '</div><h3 lang="en">' + esc(s.en) + '</h3><div class="kr">' + esc(s.kr) + '</div><p class="d">' + esc(s.d) + '</p><ul class="gp-list">' + items + '</ul>' +
+      (s.tablet ? '<p class="gp-note">' + esc(S.digitalNote) + '</p>' : '') + '</div></article>';
+  }).join('');
+
+  document.getElementById('gp').innerHTML =
+    '<section class="gp-hero"><div class="wrap"><div class="gp-hero-grid"><div>' +
+      '<div class="eyebrow">' + esc(H.eyebrow) + '</div>' +
+      '<h1 lang="en">GLOBAL<br>PARTNERSHIP</h1>' +
+      '<p class="tag" lang="en">' + esc(H.tag) + '</p>' + (H.tagLocal ? '<p class="tag-local">' + esc(H.tagLocal) + '</p>' : '') +
+      '<div class="gp-rule"></div><p class="lead">' + esc(H.p1) + '</p><p class="lead">' + esc(H.p2) + '</p>' +
+      '<div class="gp-actions"><a class="gp-btn solid" href="#contact">' + esc(H.btn1) + ' <span aria-hidden="true">↓</span></a><a class="gp-btn line" href="#plans">' + esc(H.btn2) + ' <span aria-hidden="true">↓</span></a></div>' +
+    '</div><figure class="gp-arch"><div class="ph"><img src="' + G.IMG.hero + '" alt="' + esc(H.imgAlt) + '"></div><figcaption>' + esc(H.caption) + '</figcaption></figure></div>' +
+    '<div class="gp-facts">' + H.facts.map(function (f) { return '<div><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'; }).join('') + '</div></div></section>' +
+
+    '<section class="gp-sec paper" id="about"><div class="wrap gp-about"><div><div class="eyebrow">' + esc(A.eyebrow) + '</div><h2>' + esc(A.title) + '</h2></div>' +
+      '<div><p>' + esc(A.p1) + '</p><p>' + esc(A.p2) + '</p><ol class="gp-journey">' + A.journey.map(function (j, i) { return '<li' + (i === 2 ? ' class="on"' : '') + '><span>' + j[0] + '</span><b lang="en">' + j[1] + '</b><em>' + esc(j[2]) + '</em></li>'; }).join('') + '</ol><p class="gp-journey-note">' + esc(A.journeyNote) + '</p></div></div></section>' +
+
+    '<section class="gp-sec" id="services"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(S.eyebrow) + '</div><h2>' + esc(S.title) + '</h2></div><p>' + esc(S.desc) + '</p></div>' + svc + '</div></section>' +
+
+    '<section class="gp-sec stone" id="plans"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(P.eyebrow) + '</div><h2>' + esc(P.title) + '</h2></div><p>' + esc(P.desc) + '</p></div>' +
+      G.planTable(L) +
+      '<div class="gp-plans-foot"><p>' + esc(P.note) + '</p><a class="gp-btn solid" href="#contact">' + esc(P.btn) + (P.btnEn ? ' · <span lang="en" style="font-size:13px">' + esc(P.btnEn) + '</span>' : '') + ' <span aria-hidden="true">↓</span></a></div></div></section>' +
+
+    '<section class="gp-sec paper" id="process"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2>' + esc(R.title) + '</h2></div></div><ol class="gp-steps">' +
+      R.steps.map(function (s, i) { return '<li><span>0' + (i + 1) + '</span><b>' + esc(s[0]) + '</b><p>' + esc(s[1]) + '</p></li>'; }).join('') + '</ol></div></section>' +
+
+    '<section class="gp-sec linen" id="contact"><div class="wrap gp-contact"><div><div class="eyebrow">' + esc(C.eyebrow) + '</div><h2>' + esc(C.title) + '</h2><p>' + esc(C.p) + '</p></div>' + G.msgLinks(L) + '</div></section>';
+
+  document.getElementById('gpFoot').innerHTML = '<span>BR ACADEMY · PROFESSIONAL AESTHETIC EDUCATION · © ' + new Date().getFullYear() + '</span><nav><a href="' + withLang('/') + '">' + esc(L.footer.home) + '</a><a href="' + withLang('/#/education') + '">' + esc(L.footer.education) + '</a><a href="' + startupHref + '">' + esc(L.footer.startup) + '</a></nav>';
+})();
+</script>
+<noscript><p style="padding:40px">BR ACADEMY Global Partnership — inc.sdkorea@gmail.com · WhatsApp +82 10-5431-9782</p></noscript>
+</body>
+</html>

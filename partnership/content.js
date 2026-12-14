@@ -1,0 +1,315 @@
+/* BR ACADEMY · Global Partnership 공개 문구 (한국어 · English · Tiếng Việt)
+ * - 공개 페이지(/global-partnership)와 파트너 전용 페이지(/partners/*)가 함께 씁니다.
+ * - 이 파일은 공개됩니다. 가격·고객사별 계약 정보는 절대 넣지 마세요. (그런 정보는 private/partners/ 에만)
+ * - 공개 문구에는 '마사지' 대신 케어·관리·테라피·릴렉싱을 씁니다.
+ * - 디지털 기능 상태: avail = 제공 중, dev = 준비 중, talk = 도입 협의 (실제 개발 상황이 바뀌면 여기만 고치면 됨)
+ */
+(function (root) {
+  var IMG = {
+    hero: '/images/hero.jpg',
+    training: '/images/practice-6.jpg',
+    advisory: '/images/practice-3.jpg',
+    digital: '/images/startup/pkg-c-app.jpg',
+    development: '/images/startup/pkg-d-protocol.jpg'
+  };
+
+  // 플랜 비교표: [그룹, 항목키, ADVISORY, DIGITAL, INTEGRATED]
+  var MATRIX = [
+    ['adv', 'r1', 1, 0, 1],
+    ['adv', 'r2', 1, 0, 1],
+    ['adv', 'r3', 1, 0, 1],
+    ['dig', 'r4', 0, 1, 1],
+    ['dig', 'r5', 0, 1, 1],
+    ['dig', 'r6', 0, 1, 1],
+    ['dig', 'r7', 0, 1, 1],
+    ['dig', 'r8', 0, 1, 1]
+  ];
+  // 디지털 기능별 상태 (services.s3.items 순서와 같음)
+  var DIGITAL_STATUS = ['dev', 'avail', 'avail', 'avail', 'talk'];
+
+  var T = {
+    ko: {
+      htmlLang: 'ko',
+      title: 'Global Partnership · 운영 및 성장 파트너십 | BR ACADEMY',
+      desc: '스파 오픈과 전문 교육 이후에도 BR ACADEMY가 함께합니다. 전문 인력 교육, 정기 운영 자문, 디지털 스파 운영 시스템, 신규 프로그램 개발과 지점 확장을 지원하는 연간 파트너십.',
+      nav: { home: 'BR ACADEMY 홈', startup: '창업패키지', plans: '플랜 비교', contact: '파트너십 문의' },
+      hero: {
+        eyebrow: 'GLOBAL PARTNERSHIP · 운영 및 성장 파트너십',
+        tag: 'Beyond Opening, Towards Sustainable Growth.',
+        tagLocal: '오픈을 넘어, 지속 가능한 성장으로.',
+        p1: 'BR ACADEMY는 스파의 성공적인 오픈부터 안정적인 운영과 지속적인 성장까지 함께합니다.',
+        p2: '2014년부터 한국에서 직접 스파를 운영하며 축적한 실무 경험을 바탕으로 전문 인력 교육, 운영 자문, 디지털 시스템 및 사업 확장을 지원합니다.',
+        btn1: '파트너십 문의하기', btn2: '플랜 비교 보기',
+        caption: 'PARC BR · CHEONGDAM, SEOUL',
+        imgAlt: '파크비알 청담 매장 외관',
+        facts: [['2014', '한국에서 직접 스파 운영을 시작한 해'], ['3', '서울·분당의 스파비알·파크비알 매장'], ['4', '교육 · 자문 · 디지털 · 사업 확장 지원 영역']]
+      },
+      about: {
+        eyebrow: 'WHY PARTNERSHIP',
+        title: '오픈 이후에도,\n전문가의 경험이 함께합니다.',
+        p1: 'BR ACADEMY와 스파 오픈 또는 전문 교육을 함께한 파트너사를 위한 연간 협력 프로그램입니다.',
+        p2: '직원의 변화에도 일관된 서비스 품질을 유지하고, 변화하는 고객의 요구에 맞춰 새로운 프로그램을 도입하며, 안정적으로 사업을 확장할 수 있도록 지원합니다.',
+        journey: [['01', 'OPENING', '스파 오픈 컨설팅'], ['02', 'TRAINING', '전문 테라피스트 교육'], ['03', 'PARTNERSHIP', '연간 운영 · 성장 파트너십']],
+        journeyNote: '스파 오픈 또는 전문 교육을 BR ACADEMY와 함께한 파트너사가 대상입니다.'
+      },
+      services: {
+        eyebrow: 'WHAT WE SUPPORT',
+        title: '파트너십 서비스 영역',
+        desc: '실제 매장을 운영하는 원장들이 교육부터 운영, 시스템, 확장까지 단계별로 함께합니다.',
+        list: [
+          { no: '01', en: 'PROFESSIONAL TRAINING', kr: '전문 인력 교육 및 역량 관리', d: '직원의 변화에도 일관된 서비스 품질을 유지할 수 있도록 체계적인 전문 교육을 제공합니다.', items: ['신규 테라피스트 교육', '기존 직원 보수교육', '테크닉 숙련도 평가 및 피드백', '전문 제품 및 장비 활용 교육'], img: 'training', alt: 'BR ACADEMY 1:1 실습 교육 현장' },
+          { no: '02', en: 'BUSINESS ADVISORY', kr: '정기 운영 및 경영 자문', d: '실제 스파 운영 경험을 바탕으로 현장에서 발생하는 다양한 운영 과제를 함께 해결합니다.', items: ['정기 온라인 컨설팅', '서비스 품질 및 고객 경험 개선', '프로그램 구성 및 매출 전략 자문', '직원 운영 및 고객관리 자문'], img: 'advisory', alt: 'BR ACADEMY 김수진 대표원장 강의 현장' },
+          { no: '03', en: 'DIGITAL SOLUTIONS', kr: '디지털 스파 운영 시스템', d: '고객의 첫 상담부터 관리 이력과 테라피스트의 업무 기록까지 체계적으로 관리할 수 있는 디지털 운영 환경을 제공합니다.', items: ['디지털 고객 등록 및 상담차트', '고객별 관리 이력', '프로그램 및 관리 기록', '테라피스트별 업무 기록', '운영 데이터 관리 및 분석'], img: 'digital', alt: '실제 매장에서 쓰는 운영 시스템 예약 화면', tablet: true },
+          { no: '04', en: 'BUSINESS DEVELOPMENT', kr: '신규 프로그램 개발 및 사업 확장', d: '파트너사의 시장 환경과 사업 성장 단계에 따라 새로운 서비스와 확장 전략을 제안합니다.', items: ['신규 테라피 프로그램 도입', '전문 제품 및 장비 선정 자문', '신규 지점 오픈 컨설팅', '서비스 및 운영 표준화 지원'], img: 'development', alt: '스파비알 페이셜 케어 장면', arch: true }
+        ],
+        status: { avail: '제공 중', dev: '준비 중', talk: '도입 협의' },
+        tabletCap: 'SPA BR 실제 운영 화면',
+        digitalNote: '실제 매장에서 사용 중인 기능을 기준으로 표시했습니다. 다국어 화면과 현지화 범위는 도입 시 협의합니다.'
+      },
+      plans: {
+        eyebrow: 'PARTNERSHIP PLANS',
+        title: '사업의 성장 단계에 맞는 파트너십',
+        desc: '세 가지 연간 파트너십을 비교해 보세요. 파트너사의 운영 상황에 맞춰 범위를 함께 정합니다.',
+        corner: 'INCLUDED',
+        names: [['ADVISORY', '정기 운영 자문', '정기 온라인 자문으로 운영 과제를 함께 풀어 갑니다.'], ['DIGITAL', '디지털 운영 시스템', '고객과 관리 기록을 디지털로 관리합니다.'], ['INTEGRATED', '통합 파트너십', '정기 자문과 디지털 시스템을 함께 운영합니다.']],
+        groups: { adv: 'ADVISORY', dig: 'DIGITAL' },
+        rows: {
+          r1: ['월 1회 온라인 정기 컨설팅', '회당 2시간 · 연간 총 24시간'],
+          r2: ['서비스 및 운영 자문'],
+          r3: ['프로그램 구성 및 매출 전략 자문'],
+          r4: ['디지털 고객 상담차트'],
+          r5: ['고객 관리 이력'],
+          r6: ['테라피스트 업무 기록'],
+          r7: ['프로그램 관리'],
+          r8: ['운영 데이터 분석']
+        },
+        yes: '포함', no: '미포함',
+        term: ['계약 단위', '연간'],
+        fee: ['비용', '상담 후 제안'],
+        integratedNote: '정기 운영 자문과 디지털 운영 시스템 통합 제공',
+        note: '신규 직원 교육, 보수교육, 신규 프로그램 개발 및 신규 지점 확장 컨설팅은 파트너사의 요청에 따라 별도로 구성됩니다.',
+        btn: '파트너십 문의하기', btnEn: ''
+      },
+      process: {
+        eyebrow: 'HOW IT STARTS',
+        title: '파트너십 진행 절차',
+        steps: [['상담 신청', '메신저나 이메일로 현재 매장 상황을 알려주세요.'], ['운영 진단', '직원 구성, 메뉴, 고객 관리 방식을 함께 확인합니다.'], ['맞춤 제안', '플랜과 추가 서비스 범위를 파트너사별로 제안합니다.'], ['연간 협력 시작', '정해진 일정에 맞춰 자문과 시스템 지원을 시작합니다.']]
+      },
+      contact: {
+        eyebrow: 'PARTNERSHIP INQUIRY',
+        title: '파트너십 문의하기',
+        p: '현재 매장 상황과 관심 있는 플랜을 알려주시면, 파트너사에 맞는 범위를 제안해 드립니다.',
+        msg: '[BR ACADEMY Global Partnership] 안녕하세요, 파트너십에 대해 문의드립니다.',
+        kakao: '카카오톡 문의', whatsapp: 'WhatsApp 문의', line: 'LINE 문의', ig: 'Instagram DM', email: '이메일 문의',
+        showKakao: true
+      },
+      footer: { home: '홈', startup: '창업패키지', education: '교육과정' }
+    },
+
+    en: {
+      htmlLang: 'en',
+      title: 'Global Partnership · Operation & Growth Partnership | BR ACADEMY',
+      desc: 'BR ACADEMY stays with you after opening and training — professional staff training, regular operation advisory, a digital spa operation system, new program development and branch expansion in one annual partnership.',
+      nav: { home: 'BR ACADEMY Home', startup: 'Startup Package', plans: 'Plans', contact: 'Inquire' },
+      hero: {
+        eyebrow: 'GLOBAL PARTNERSHIP · Operation & Growth',
+        tag: 'Beyond Opening, Towards Sustainable Growth.',
+        tagLocal: '',
+        p1: 'BR ACADEMY stays with you from a successful spa opening to stable operation and continued growth.',
+        p2: 'Drawing on hands-on experience from running our own spas in Korea since 2014, we support professional training, operational advisory, digital systems and business expansion.',
+        btn1: 'Partnership Inquiry', btn2: 'Compare Plans',
+        caption: 'PARC BR · CHEONGDAM, SEOUL',
+        imgAlt: 'PARC BR Cheongdam spa exterior',
+        facts: [['2014', 'The year we began running our own spas in Korea'], ['3', 'SPA BR and PARC BR locations in Seoul and Bundang'], ['4', 'Areas of support: training, advisory, digital and expansion']]
+      },
+      about: {
+        eyebrow: 'WHY PARTNERSHIP',
+        title: 'Beyond the opening,\nexpert experience stays with you.',
+        p1: 'An annual partnership program for spas that opened with BR ACADEMY or completed our professional training.',
+        p2: 'We help you keep service quality consistent through staff changes, introduce new programs as client needs evolve, and expand your business with confidence.',
+        journey: [['01', 'OPENING', 'Spa opening consulting'], ['02', 'TRAINING', 'Professional therapist training'], ['03', 'PARTNERSHIP', 'Annual operation & growth partnership']],
+        journeyNote: 'Available to partners who opened their spa or trained with BR ACADEMY.'
+      },
+      services: {
+        eyebrow: 'WHAT WE SUPPORT',
+        title: 'Partnership Services',
+        desc: 'Directors who run real spas every day work with you step by step — from training and operation to systems and expansion.',
+        list: [
+          { no: '01', en: 'PROFESSIONAL TRAINING', kr: 'Professional training & skill management', d: 'Structured professional training that keeps service quality consistent, even as your team changes.', items: ['Training for new therapists', 'Refresher training for current staff', 'Technique assessment and feedback', 'Training on professional products and devices'], img: 'training', alt: 'Hands-on 1:1 training at BR ACADEMY' },
+          { no: '02', en: 'BUSINESS ADVISORY', kr: 'Regular operation & business advisory', d: 'Based on real spa operating experience, we work through the operational challenges that arise on site, together.', items: ['Regular online consulting', 'Service quality and client experience improvement', 'Program structure and sales strategy advice', 'Staff management and client care advice'], img: 'advisory', alt: 'Director Sujin Kim lecturing at BR ACADEMY' },
+          { no: '03', en: 'DIGITAL SOLUTIONS', kr: 'Digital spa operation system', d: 'A digital operating environment that organizes everything from a client’s first consultation to treatment history and therapist work records.', items: ['Digital client registration & consultation chart', 'Treatment history by client', 'Program and treatment records', 'Work records by therapist', 'Operating data management & analysis'], img: 'digital', alt: 'Booking screen of the operation system used in our spas', tablet: true },
+          { no: '04', en: 'BUSINESS DEVELOPMENT', kr: 'New program development & business expansion', d: 'We propose new services and expansion strategies suited to your market and your stage of growth.', items: ['Introducing new therapy programs', 'Advice on selecting professional products and devices', 'New branch opening consulting', 'Service and operation standardization'], img: 'development', alt: 'Facial care at SPA BR', arch: true }
+        ],
+        status: { avail: 'Available', dev: 'In development', talk: 'On request' },
+        tabletCap: 'LIVE SCREEN FROM SPA BR',
+        digitalNote: 'Status reflects the features in use at our own spas today. Multilingual screens and localization scope are agreed at implementation.'
+      },
+      plans: {
+        eyebrow: 'PARTNERSHIP PLANS',
+        title: 'A partnership for every stage of growth',
+        desc: 'Compare our three annual partnership plans. We set the scope together based on how your spa operates.',
+        corner: 'INCLUDED',
+        names: [['ADVISORY', 'Regular Operation Advisory', 'Regular online advisory to solve operational challenges together.'], ['DIGITAL', 'Digital Operation System', 'Manage clients and treatment records digitally.'], ['INTEGRATED', 'Integrated Partnership', 'Regular advisory and the digital system, together.']],
+        groups: { adv: 'ADVISORY', dig: 'DIGITAL' },
+        rows: {
+          r1: ['Monthly online consulting', '2 hours per session · 24 hours per year'],
+          r2: ['Service and operation advice'],
+          r3: ['Program structure and sales strategy advice'],
+          r4: ['Digital client consultation chart'],
+          r5: ['Client treatment history'],
+          r6: ['Therapist work records'],
+          r7: ['Program management'],
+          r8: ['Operating data analysis']
+        },
+        yes: 'Included', no: 'Not included',
+        term: ['Term', 'Annual'],
+        fee: ['Fee', 'Proposed after consultation'],
+        integratedNote: 'Regular advisory and the digital operation system in one',
+        note: 'New staff training, refresher training, new program development and new branch opening consulting are arranged separately at the partner’s request.',
+        btn: 'Partnership Inquiry', btnEn: ''
+      },
+      process: {
+        eyebrow: 'HOW IT STARTS',
+        title: 'How the partnership begins',
+        steps: [['Inquiry', 'Tell us about your spa by messenger or email.'], ['Operation review', 'We look at your team, menu and client care together.'], ['Tailored proposal', 'We propose a plan and any additional services for your spa.'], ['Annual partnership', 'Advisory and system support begin on an agreed schedule.']]
+      },
+      contact: {
+        eyebrow: 'PARTNERSHIP INQUIRY',
+        title: 'Partnership Inquiry',
+        p: 'Tell us about your spa and the plan you are interested in, and we will propose a scope that fits.',
+        msg: "[BR ACADEMY Global Partnership] Hello, I'd like to ask about the partnership program.",
+        kakao: 'KakaoTalk', whatsapp: 'WhatsApp', line: 'LINE', ig: 'Instagram DM', email: 'Email',
+        showKakao: false
+      },
+      footer: { home: 'Home', startup: 'Startup Package', education: 'Programs' }
+    },
+
+    vi: {
+      htmlLang: 'vi',
+      title: 'Global Partnership · Hợp tác vận hành & phát triển | BR ACADEMY',
+      desc: 'BR ACADEMY tiếp tục đồng hành sau khai trương và đào tạo: đào tạo nhân sự chuyên môn, tư vấn vận hành định kỳ, hệ thống vận hành spa kỹ thuật số, phát triển chương trình mới và mở rộng chi nhánh.',
+      nav: { home: 'Trang chủ BR ACADEMY', startup: 'Gói khởi nghiệp', plans: 'Các gói', contact: 'Liên hệ' },
+      hero: {
+        eyebrow: 'GLOBAL PARTNERSHIP · Hợp tác vận hành & phát triển',
+        tag: 'Beyond Opening, Towards Sustainable Growth.',
+        tagLocal: 'Vượt qua ngày khai trương, hướng tới tăng trưởng bền vững.',
+        p1: 'BR ACADEMY đồng hành cùng spa của bạn từ ngày khai trương thành công đến vận hành ổn định và phát triển lâu dài.',
+        p2: 'Dựa trên kinh nghiệm thực tế tự vận hành spa tại Hàn Quốc từ năm 2014, chúng tôi hỗ trợ đào tạo nhân sự chuyên môn, tư vấn vận hành, hệ thống số và mở rộng kinh doanh.',
+        btn1: 'Liên hệ hợp tác', btn2: 'So sánh các gói',
+        caption: 'PARC BR · CHEONGDAM, SEOUL',
+        imgAlt: 'Mặt tiền PARC BR Cheongdam',
+        facts: [['2014', 'Năm chúng tôi bắt đầu tự vận hành spa tại Hàn Quốc'], ['3', 'Cơ sở SPA BR và PARC BR tại Seoul và Bundang'], ['4', 'Lĩnh vực hỗ trợ: đào tạo, tư vấn, số hóa và mở rộng']]
+      },
+      about: {
+        eyebrow: 'WHY PARTNERSHIP',
+        title: 'Sau ngày khai trương,\nkinh nghiệm chuyên gia vẫn luôn đồng hành.',
+        p1: 'Chương trình hợp tác thường niên dành cho các đối tác đã khai trương spa hoặc tham gia đào tạo chuyên môn cùng BR ACADEMY.',
+        p2: 'Chúng tôi giúp bạn duy trì chất lượng dịch vụ ổn định ngay cả khi nhân sự thay đổi, đưa vào chương trình mới theo nhu cầu khách hàng và mở rộng kinh doanh một cách vững chắc.',
+        journey: [['01', 'OPENING', 'Tư vấn khai trương spa'], ['02', 'TRAINING', 'Đào tạo chuyên viên trị liệu'], ['03', 'PARTNERSHIP', 'Hợp tác vận hành & phát triển hằng năm']],
+        journeyNote: 'Dành cho đối tác đã khai trương spa hoặc tham gia đào tạo cùng BR ACADEMY.'
+      },
+      services: {
+        eyebrow: 'WHAT WE SUPPORT',
+        title: 'Các lĩnh vực hợp tác',
+        desc: 'Những giám đốc đang trực tiếp vận hành spa đồng hành cùng bạn theo từng bước: từ đào tạo, vận hành đến hệ thống và mở rộng.',
+        list: [
+          { no: '01', en: 'PROFESSIONAL TRAINING', kr: 'Đào tạo & quản lý năng lực nhân sự', d: 'Đào tạo chuyên môn bài bản giúp duy trì chất lượng dịch vụ ổn định, kể cả khi đội ngũ thay đổi.', items: ['Đào tạo chuyên viên trị liệu mới', 'Đào tạo nâng cao cho nhân viên hiện tại', 'Đánh giá tay nghề và góp ý', 'Đào tạo sử dụng sản phẩm và thiết bị chuyên dụng'], img: 'training', alt: 'Buổi thực hành 1:1 tại BR ACADEMY' },
+          { no: '02', en: 'BUSINESS ADVISORY', kr: 'Tư vấn vận hành & kinh doanh định kỳ', d: 'Dựa trên kinh nghiệm vận hành spa thực tế, chúng tôi cùng bạn giải quyết các vấn đề phát sinh tại cơ sở.', items: ['Tư vấn trực tuyến định kỳ', 'Nâng cao chất lượng dịch vụ và trải nghiệm khách hàng', 'Tư vấn cấu trúc chương trình và chiến lược doanh thu', 'Tư vấn quản lý nhân sự và chăm sóc khách hàng'], img: 'advisory', alt: 'Giám đốc Kim Sujin giảng dạy tại BR ACADEMY' },
+          { no: '03', en: 'DIGITAL SOLUTIONS', kr: 'Hệ thống vận hành spa kỹ thuật số', d: 'Môi trường vận hành số giúp quản lý có hệ thống từ buổi tư vấn đầu tiên, lịch sử chăm sóc đến hồ sơ công việc của chuyên viên.', items: ['Đăng ký khách hàng & phiếu tư vấn điện tử', 'Lịch sử chăm sóc theo từng khách hàng', 'Hồ sơ chương trình và liệu trình', 'Hồ sơ công việc theo từng chuyên viên', 'Quản lý và phân tích dữ liệu vận hành'], img: 'digital', alt: 'Màn hình đặt lịch của hệ thống đang dùng tại spa', tablet: true },
+          { no: '04', en: 'BUSINESS DEVELOPMENT', kr: 'Phát triển chương trình mới & mở rộng kinh doanh', d: 'Chúng tôi đề xuất dịch vụ mới và chiến lược mở rộng phù hợp với thị trường và giai đoạn phát triển của đối tác.', items: ['Đưa vào chương trình trị liệu mới', 'Tư vấn lựa chọn sản phẩm và thiết bị chuyên dụng', 'Tư vấn khai trương chi nhánh mới', 'Hỗ trợ chuẩn hóa dịch vụ và vận hành'], img: 'development', alt: 'Chăm sóc da mặt tại SPA BR', arch: true }
+        ],
+        status: { avail: 'Đang cung cấp', dev: 'Đang phát triển', talk: 'Theo thỏa thuận' },
+        tabletCap: 'MÀN HÌNH THỰC TẾ TẠI SPA BR',
+        digitalNote: 'Trạng thái dựa trên các chức năng đang được sử dụng tại spa của chúng tôi. Giao diện đa ngôn ngữ và phạm vi bản địa hóa được thỏa thuận khi triển khai.'
+      },
+      plans: {
+        eyebrow: 'PARTNERSHIP PLANS',
+        title: 'Hình thức hợp tác theo từng giai đoạn phát triển',
+        desc: 'So sánh ba gói hợp tác thường niên. Phạm vi được xác định cùng đối tác dựa trên tình hình vận hành thực tế.',
+        corner: 'BAO GỒM',
+        names: [['ADVISORY', 'Tư vấn vận hành định kỳ', 'Tư vấn trực tuyến định kỳ để cùng giải quyết các vấn đề vận hành.'], ['DIGITAL', 'Hệ thống vận hành số', 'Quản lý khách hàng và hồ sơ chăm sóc bằng kỹ thuật số.'], ['INTEGRATED', 'Hợp tác toàn diện', 'Kết hợp tư vấn định kỳ và hệ thống số.']],
+        groups: { adv: 'ADVISORY', dig: 'DIGITAL' },
+        rows: {
+          r1: ['Tư vấn trực tuyến mỗi tháng 1 lần', '2 giờ/buổi · 24 giờ/năm'],
+          r2: ['Tư vấn dịch vụ và vận hành'],
+          r3: ['Tư vấn cấu trúc chương trình và chiến lược doanh thu'],
+          r4: ['Phiếu tư vấn khách hàng điện tử'],
+          r5: ['Lịch sử chăm sóc khách hàng'],
+          r6: ['Hồ sơ công việc của chuyên viên'],
+          r7: ['Quản lý chương trình'],
+          r8: ['Phân tích dữ liệu vận hành']
+        },
+        yes: 'Bao gồm', no: 'Không bao gồm',
+        term: ['Thời hạn', 'Hằng năm'],
+        fee: ['Chi phí', 'Đề xuất sau khi tư vấn'],
+        integratedNote: 'Tư vấn vận hành định kỳ và hệ thống vận hành số trong một gói',
+        note: 'Đào tạo nhân viên mới, đào tạo nâng cao, phát triển chương trình mới và tư vấn khai trương chi nhánh mới được thiết kế riêng theo yêu cầu của đối tác.',
+        btn: 'Liên hệ hợp tác', btnEn: ''
+      },
+      process: {
+        eyebrow: 'HOW IT STARTS',
+        title: 'Quy trình bắt đầu hợp tác',
+        steps: [['Gửi yêu cầu', 'Cho chúng tôi biết về spa của bạn qua tin nhắn hoặc email.'], ['Đánh giá vận hành', 'Cùng xem xét đội ngũ, thực đơn dịch vụ và cách chăm sóc khách hàng.'], ['Đề xuất riêng', 'Đề xuất gói hợp tác và dịch vụ bổ sung phù hợp với spa của bạn.'], ['Bắt đầu hợp tác', 'Bắt đầu tư vấn và hỗ trợ hệ thống theo lịch đã thống nhất.']]
+      },
+      contact: {
+        eyebrow: 'PARTNERSHIP INQUIRY',
+        title: 'Liên hệ hợp tác',
+        p: 'Hãy cho chúng tôi biết tình hình spa và gói bạn quan tâm, chúng tôi sẽ đề xuất phạm vi phù hợp.',
+        msg: '[BR ACADEMY Global Partnership] Xin chào, tôi muốn tìm hiểu về chương trình hợp tác.',
+        kakao: 'KakaoTalk', whatsapp: 'WhatsApp', line: 'LINE', ig: 'Instagram DM', email: 'Email',
+        showKakao: false
+      },
+      footer: { home: 'Trang chủ', startup: 'Gói khởi nghiệp', education: 'Chương trình đào tạo' }
+    }
+  };
+
+  var CONTACT = {
+    whatsapp: '821054319782',
+    line: '@125uwzpo',
+    instagram: 'spabr_global',
+    kakao: 'https://pf.kakao.com/_xdExdgxj/chat',
+    email: 'inc.sdkorea@gmail.com'
+  };
+
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  /* ── 공용 조각 (공개 페이지 · 파트너 페이지에서 함께 사용) ── */
+  function planTable(L, opt) {
+    opt = opt || {};
+    var P = L.plans;
+    var mark = function (v) { return v ? '<span class="gp-dot" aria-hidden="true"></span><span class="sr">' + esc(P.yes) + '</span>' : '<span class="gp-dash" aria-hidden="true"></span><span class="sr">' + esc(P.no) + '</span>'; };
+    var head = '<thead><tr><th scope="col">' + esc(P.corner) + '</th>' + P.names.map(function (n, i) {
+      var rec = (opt.recommend === i) ? '<span class="rec">' + esc(opt.recLabel || 'RECOMMENDED') + '</span><br>' : '';
+      return '<th scope="col"' + (i === 2 ? ' class="col-i"' : '') + '>' + rec + '<span class="pn"><span class="pnum">PLAN 0' + (i + 1) + ' · </span>' + esc(n[0]) + '</span><span class="pt">' + esc(n[1]) + '</span><span class="ps">' + esc(n[2]) + '</span></th>';
+    }).join('') + '</tr></thead>';
+    var body = '', grp = '';
+    MATRIX.forEach(function (m) {
+      if (m[0] !== grp) { grp = m[0]; body += '<tr class="grp"><td>' + esc(P.groups[grp]) + '</td><td></td><td></td><td class="col-i"></td></tr>'; }
+      var r = P.rows[m[1]];
+      body += '<tr><td>' + esc(r[0]) + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</td><td>' + mark(m[2]) + '</td><td>' + mark(m[3]) + '</td><td class="col-i">' + mark(m[4]) + '</td></tr>';
+    });
+    var foot = '<tfoot>';
+    if (opt.prices) {
+      foot += '<tr><td>' + esc(opt.priceLabel) + '</td>' + opt.prices.map(function (p, i) { return '<td' + (i === 2 ? ' class="col-i"' : '') + '><span class="price">' + esc(p[0]) + '<small>' + esc(p[1] || '') + '</small></span></td>'; }).join('') + '</tr>';
+    } else {
+      // 세 플랜 모두 같은 값이라 한 칸으로 합침 (휴대폰에서 글자가 세로로 쪼개지지 않게)
+      foot += '<tr><td>' + esc(P.term[0]) + '</td><td colspan="3" class="all">' + esc(P.term[1]) + '</td></tr>';
+      foot += '<tr><td>' + esc(P.fee[0]) + '</td><td colspan="3" class="all">' + esc(P.fee[1]) + '</td></tr>';
+    }
+    foot += '</tfoot>';
+    return '<div class="gp-plans"><table class="gp-table">' + head + '<tbody>' + body + '</tbody>' + foot + '</table></div>';
+  }
+
+  function msgLinks(L) {
+    var C = L.contact, m = encodeURIComponent(C.msg), out = [];
+    out.push('<a href="https://wa.me/' + CONTACT.whatsapp + '?text=' + m + '" target="_blank" rel="noopener"><b>' + esc(C.whatsapp) + '</b><small>+82 10-5431-9782 ↗</small></a>');
+    if (C.showKakao) out.unshift('<a href="' + CONTACT.kakao + '" target="_blank" rel="noopener"><b>' + esc(C.kakao) + '</b><small>비알아카데미 ↗</small></a>');
+    out.push('<a href="https://line.me/R/oaMessage/' + encodeURIComponent(CONTACT.line) + '/?' + m + '" target="_blank" rel="noopener"><b>' + esc(C.line) + '</b><small>' + esc(CONTACT.line) + ' ↗</small></a>');
+    out.push('<a href="https://ig.me/m/' + CONTACT.instagram + '" target="_blank" rel="noopener"><b>' + esc(C.ig) + '</b><small>@' + esc(CONTACT.instagram) + ' ↗</small></a>');
+    out.push('<a href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('BR ACADEMY Global Partnership') + '"><b>' + esc(C.email) + '</b><small>' + esc(CONTACT.email) + ' ↗</small></a>');
+    return '<div class="gp-msgs">' + out.join('') + '</div>';
+  }
+
+  var API = { T: T, IMG: IMG, MATRIX: MATRIX, DIGITAL_STATUS: DIGITAL_STATUS, CONTACT: CONTACT, esc: esc, planTable: planTable, msgLinks: msgLinks, LANGS: ['ko', 'en', 'vi'] };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.BR_GP = API;
+})(this);

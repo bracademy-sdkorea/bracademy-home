@@ -11,6 +11,34 @@
     {
       "source": "/parc",
       "destination": "/apply"
+    },
+    {
+      "source": "/partners/:slug",
+      "destination": "/api/partner?slug=:slug"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/partners/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
