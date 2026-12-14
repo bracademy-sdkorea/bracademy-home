@@ -645,6 +645,17 @@ body.jv-open{overflow:hidden}
 .su-film figcaption{margin-top:10px;font-size:13px;color:#cfc4b8}
 @media(max-width:900px){.su-filmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.su-filmtxt{grid-column:1/-1}}
 @media(max-width:600px){.su-films{padding:64px 0}.su-filmgrid{gap:10px}.su-film figcaption{font-size:11px}}
+.up-list{margin-top:34px}
+.up-head{font:500 12px var(--en);letter-spacing:.18em;color:var(--muted,#71645b);margin:0 0 12px}
+.up-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.up-item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:20px 22px;background:#fffdfa;border:1px dashed #cdbfb0;text-decoration:none;color:var(--ink)}
+.up-item:hover{border-style:solid;border-color:var(--ink)}
+.up-item .up-tag{grid-column:1/-1;font:500 11px var(--en);letter-spacing:.14em;color:#98513e}
+.up-item b{font:500 18px var(--sans)}
+.up-item em{font-style:normal;font-size:12px;padding:4px 10px;background:#efe6dc;color:#6b4f3f;justify-self:end}
+.up-item small{font-size:13px;color:var(--muted,#71645b)}
+.up-item .up-cta{font:500 13px var(--sans);justify-self:end}
+@media(max-width:760px){.up-grid{grid-template-columns:minmax(0,1fr)}}
 .su-teaser-home{background:#352e2a;color:#f7f4ef;padding:80px 0}
 .su-th-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .su-th-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -1455,6 +1466,7 @@ window.SITE = {
     ]
    }
   ],
+  "upcoming": [{"tag": "PARC BODY · 산전산후", "title": "산전산후 교육", "status": "오픈 예정", "desc": "교육 일정이 열리면 가장 먼저 알려드려요.", "cta": "오픈 소식 받기", "href": "/parc"}, {"tag": "BETA APP", "title": "에스테틱 운영 베타앱", "status": "사전예약 중", "desc": "오픈 시 무료로 먼저 체험할 수 있어요.", "cta": "사전예약 하기", "href": "/apply?course=APP01"}],
   "schedule": [
     {
       "id": "preview-skin-acne-20261115",
@@ -2410,6 +2422,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
         const title=item.courseTitle||cr?.kr||item.course||'교육 과정', isOpen=item.status==='모집 중';
         return `<article class="date-item ${isOpen?'is-recruiting':''}"><time datetime="${esc(item.date)}">${when(item.date)}<small>${esc(item.time||'시간 확인 중')}</small></time><div class="date-course"><div class="dc-text"><span>${esc(t?.name||'BR ACADEMY')} · ${esc(cr?.lv||'')}</span><h3>${esc(title)}${item.badge?`<em class="date-badge">🔥 ${esc(item.badge)}</em>`:''}</h3><p>${esc(item.instructor||'현직 원장 직강')} · ${esc(item.place||'장소 추후 안내')}</p></div>${instPhoto(item.instructor)}</div><span class="date-status ${isOpen?'open':''}">${esc(item.status||'일정 안내')}</span>${isOpen?applyLink('신청하기','date-apply',title,item.id):`<a class="date-more" href="#/education/${esc(item.track)}/${esc(item.course)}">과정 보기 ↗</a>`}</article>`;
       }).join('')}</div>${list.length>3?`<button type="button" class="schedule-more${list.length<=4?' pc-hide':''}" onclick="const s=this.closest('.schedule-featured');s.classList.toggle('show-all');this.textContent=s.classList.contains('show-all')?'접기 ↑':'모집 중인 수업 전체 보기 (${list.length}) ↓'">모집 중인 수업 전체 보기 (${list.length}) ↓</button>`:''}` : `<div class="schedule-empty"><div class="empty-left"><span class="eyebrow">NEXT CLASS</span><h3>${state.sessionsError?'일정 연결을 확인해 주세요.':'현재 모집 중인 교육이 없습니다.'}</h3><p>새로운 교육 모집이 시작되면 이곳에서 안내합니다.</p></div><div class="empty-right">${applyLink('교육 상담 신청')}</div></div>`}
+      ${(S.upcoming||[]).length?`<div class="up-list"><p class="up-head">오픈 예정 · 사전예약</p><div class="up-grid">${S.upcoming.map(u=>`<a class="up-item" href="${esc(u.href)}"><span class="up-tag">${esc(u.tag)}</span><b>${esc(u.title)}</b><em>${esc(u.status)}</em><small>${esc(u.desc)}</small><span class="up-cta">${esc(u.cta)} ↗</span></a>`).join('')}</div></div>`:''}
     </div></section>`;
   }
 

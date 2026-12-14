@@ -1104,6 +1104,16 @@ window.BR_I18N_EN = {
 "에스테틱·스파 창업을": "Planning to open",
 "준비하고 계신가요?": "an esthetic clinic or spa?",
 "교육, 오픈 컨설팅, 운영관리 앱, 브랜드 프로토콜까지 현직 원장들이 매장이 문을 여는 데 필요한 것을 함께 만듭니다.": "Training, opening consulting, an operations app and brand protocols — practicing directors build everything your salon needs to open.",
-"국내 창업 알아보기": "Start in Korea"
+"국내 창업 알아보기": "Start in Korea",
+"오픈 예정 · 사전예약": "Coming soon · Pre-registration",
+"PARC BODY · 산전산후": "PARC BODY · Pre & postnatal",
+"산전산후 교육": "Pre & postnatal training",
+"오픈 예정": "Coming soon",
+"교육 일정이 열리면 가장 먼저 알려드려요.": "We'll let you know first when dates open.",
+"오픈 소식 받기": "Get notified",
+"에스테틱 운영 베타앱": "Esthetic operations beta app",
+"사전예약 중": "Pre-registration open",
+"오픈 시 무료로 먼저 체험할 수 있어요.": "Try it free first when it launches.",
+"사전예약 하기": "Pre-register"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
