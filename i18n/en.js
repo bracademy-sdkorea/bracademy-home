@@ -996,6 +996,11 @@ window.BR_I18N_EN = {
 "추천: 패키지 C 운영 앱 차티. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Charti Operations App. See the highlighted card above.",
 "운영관리 앱": "Operation Management App",
 "C 운영관리 앱": "C Operation Management App",
-"추천: 패키지 C 운영관리 앱. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Operation Management App. See the highlighted card above."
+"추천: 패키지 C 운영관리 앱. 위 패키지 안내에서 표시된 카드를 확인하세요.": "Recommended: Package C, Operation Management App. See the highlighted card above.",
+"현직 원장의 노하우를 담은 에스테틱 운영 시스템": "An esthetic operations system built on our directors' know-how",
+"관리사가 편한 담당자별 예약표, 끌어서 시간·담당자 변경": "Therapist-friendly booking board; drag to change time or therapist",
+"고객별 보유 패키지 확인과 판매 기록": "Each client's remaining packages and sales records",
+"지점·직원별 권한 관리": "Permissions by branch and staff",
+"예약, 고객 차트, 관리 기록을 한곳에서 편하게 관리하고 싶어요": "I want bookings, client charts and treatment records easy to manage in one place"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
