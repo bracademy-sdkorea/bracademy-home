@@ -1119,6 +1119,8 @@ window.BR_I18N_EN = {
 "운영 중인 샵에 헤드스파·산전산후 메뉴를 넣고 싶어요": "I want to add head spa or pre/postnatal menus to my shop",
 "직원 관리 실력을 키우고 싶어요 (자격증이 없는 대표님도)": "I want to build my staff's skills (even if I'm not licensed myself)",
 "반영구·왁싱샵인데 에스테틱을 제대로 시작하고 싶어요": "I run a semi-permanent makeup or waxing shop and want to start esthetics properly",
-"예약, 고객 차트, 관리 기록을 편하게 관리하고 싶어요": "I want bookings, client charts and treatment records easy to manage"
+"예약, 고객 차트, 관리 기록을 편하게 관리하고 싶어요": "I want bookings, client charts and treatment records easy to manage",
+"스킨케어·산전산후·헤드스파 메뉴별 SOP": "SOPs for each skin care, pre/postnatal and head spa menu",
+"운영 중인 스파에 한국식 스킨케어, 산전·산후, 헤드스파 메뉴를 넣고 싶어요": "I want to add Korean skin care, pre/postnatal or head spa menus to my spa"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
