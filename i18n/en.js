@@ -1069,6 +1069,20 @@ window.BR_I18N_EN = {
 "이렇게 관리합니다": "treat in our salons",
 "영상 속 관리 순서와 손기술, 공간 연출까지 교육과 오픈 컨설팅에서 그대로 전해 드립니다.": "The treatment flow, hands-on technique and space styling you see here are exactly what we pass on in training and opening consulting.",
 "코리안 헤드스파 브랜드 필름": "Korean Head Spa brand film",
-"데콜테 테라피": "Décolleté therapy"
+"데콜테 테라피": "Décolleté therapy",
+"BR ACADEMY 실습 교육 현장": "Hands-on training at BR ACADEMY",
+"파크비알 청담 매장 외관": "PARC.BR Cheongdam salon",
+"엑소코바이오와 함께한 프로토콜 세미나": "Protocol seminar with ExoCoBio",
+"운영관리 앱 예약표 화면 예시": "Operation Management App booking board (illustration)",
+"엑소코바이오 ASCE+ 엑소좀 관리 장면": "ExoCoBio ASCE+ exosome treatment",
+"엑소코바이오 ASCE+ 엑소좀 관리 필름 · 스파비알 × 엑소코바이오": "ExoCoBio ASCE+ exosome treatment film · SPA.BR × ExoCoBio",
+"방송과 현장에서 쌓아 온 경험": "Proven on air and on site",
+"방송 출연, 브랜드 촬영, 해외 라이브 시연까지 현장에서 직접 보여 드려 온 기술입니다.": "From TV appearances and brand shoots to live demonstrations abroad — techniques we've shown in person.",
+"방송 출연 장면": "TV appearance",
+"관리 장면 촬영 현장": "Filming a treatment",
+"브랜드 촬영 현장": "Brand shoot",
+"해외 라이브 시연 현장": "Live demonstration abroad",
+"BR ACADEMY 장비 실습 세미나 현장": "Hands-on device seminar at BR ACADEMY",
+"장비 실습 세미나 현장": "Hands-on device seminar"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
