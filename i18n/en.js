@@ -1061,6 +1061,9 @@ window.BR_I18N_EN = {
 "브랜드 촬영 현장": "Brand shoot",
 "해외 라이브 시연 현장": "Live demonstration abroad",
 "BR ACADEMY 장비 실습 세미나 현장": "Hands-on device seminar at BR ACADEMY",
-"장비 실습 세미나 현장": "Hands-on device seminar"
+"장비 실습 세미나 현장": "Hands-on device seminar",
+"파크비알 산전·산후 관리 장면": "PARC.BR prenatal & postnatal care",
+"베트남 현지 클리닉 시연 교육 현장": "On-site demonstration training at a clinic in Vietnam",
+"파크비알 산전·산후 관리 필름": "PARC.BR prenatal & postnatal care film"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
