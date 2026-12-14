@@ -1065,6 +1065,7 @@ window.BR_I18N_EN = {
 "파크비알 산전·산후 관리 장면": "PARC.BR prenatal & postnatal care",
 "베트남 현지 클리닉 시연 교육 현장": "On-site demonstration training at a clinic in Vietnam",
 "파크비알 산전·산후 관리 필름": "PARC.BR prenatal & postnatal care film",
-"BR ACADEMY 세미나 강의 현장": "BR ACADEMY seminar lecture"
+"BR ACADEMY 세미나 강의 현장": "BR ACADEMY seminar lecture",
+"브랜드 제품으로 진행하는 페이셜 프로토콜 장면": "Facial protocol performed with brand products"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
