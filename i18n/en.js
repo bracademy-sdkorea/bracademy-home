@@ -1115,6 +1115,10 @@ window.BR_I18N_EN = {
 "사전예약 중": "Pre-registration open",
 "오픈 시 무료로 먼저 체험할 수 있어요.": "Try it free first when it launches.",
 "사전예약 하기": "Pre-register",
-"운영관리 앱 차티 예약 화면": "Charti operation app booking screen"
+"운영관리 앱 차티 예약 화면": "Charti operation app booking screen",
+"운영 중인 샵에 헤드스파·산전산후 메뉴를 넣고 싶어요": "I want to add head spa or pre/postnatal menus to my shop",
+"직원 관리 실력을 키우고 싶어요 (자격증이 없는 대표님도)": "I want to build my staff's skills (even if I'm not licensed myself)",
+"반영구·왁싱샵인데 에스테틱을 제대로 시작하고 싶어요": "I run a semi-permanent makeup or waxing shop and want to start esthetics properly",
+"예약, 고객 차트, 관리 기록을 편하게 관리하고 싶어요": "I want bookings, client charts and treatment records easy to manage"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
