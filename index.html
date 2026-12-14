@@ -594,6 +594,18 @@ body.jv-open{overflow:hidden}
 .su-route.pick .su-st{opacity:.45}
 .su-route.pick .su-st.hit{opacity:1;border-color:var(--su-acc);transform:translateY(-6px)}
 .su-note{margin-top:20px;font-size:13px;color:var(--su-mute)}
+.su-sub{position:sticky;top:var(--header-h);z-index:50;background:rgba(239,236,231,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--su-line)}
+.su-sub .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.su-sub .wrap::-webkit-scrollbar{display:none}
+.su-sub button{flex:none;border:0;background:transparent;font:400 13px var(--sans);color:var(--su-body);padding:14px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.su-sub button:hover{color:var(--ink)}
+.su-sub button.go{margin-left:auto;background:var(--ink);color:#f7f4ef;padding:10px 18px;min-height:38px}
+.su-sub button:focus-visible,.su-ask:focus-visible,.su-bar button:focus-visible{outline:2px solid var(--su-acc);outline-offset:2px}
+.su-ask{margin-top:14px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 13px var(--sans);padding:12px 14px;min-height:44px;cursor:pointer;text-align:left}
+.su-ask:hover,.su-st.hit .su-ask{background:var(--ink);color:#f7f4ef}
+.su-ask2{margin-top:10px}
+.su-bar{display:none}
+@media(max-width:760px){.su-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(42,36,32,.97)}.su-bar>*{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;font:500 15px var(--sans);border:0;text-decoration:none}.su-bar .b1{background:#f7f4ef;color:#2a2420}.su-bar .kakao{background:#fee500;color:#191600}.su-bar .wa{background:#25d366;color:#0b2e17}body.on-startup .kakao-float{display:none}body.on-startup #footer{padding-bottom:84px}.su-sub button.go{display:none}}
 .su-choose{background:#e7e1d8;padding:96px 0}
 .su-chgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:28px 64px;align-items:start}
 .su-h2{font:400 clamp(24px,2.8vw,31px)/1.45 var(--serif);letter-spacing:-.04em;margin-top:14px}
@@ -633,6 +645,16 @@ body.jv-open{overflow:hidden}
 .su-film figcaption{margin-top:10px;font-size:13px;color:#cfc4b8}
 @media(max-width:900px){.su-filmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.su-filmtxt{grid-column:1/-1}}
 @media(max-width:600px){.su-films{padding:64px 0}.su-filmgrid{gap:10px}.su-film figcaption{font-size:11px}}
+.su-teaser-home{background:#352e2a;color:#f7f4ef;padding:80px 0}
+.su-th-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.su-th-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.su-th-txt .eyebrow{color:#c9b6a6}
+.su-th-txt h2{font:300 clamp(26px,3vw,36px)/1.45 var(--serif);letter-spacing:-.04em;margin:14px 0 0;color:#f7f4ef}
+.su-th-txt p{color:#cfc4b8;margin:18px 0 0;font-size:15px;line-height:1.9}
+.su-th-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.su-th-btns .btn{background:#f7f4ef;color:#2a2420}
+.su-th-btns .btn.light{background:transparent;color:#f7f4ef;border:1px solid #8d7a6c}
+@media(max-width:760px){.su-teaser-home{padding:60px 0}.su-th-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
 .su-team{background:#e7e1d8;padding:96px 0;overflow:hidden}
 .su-team.alt{background:var(--bg)}
 .su-team.wide .su-rail{grid-auto-columns:calc((100% - 32px)/3)}
@@ -2464,6 +2486,10 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     return `<section class="section faq-section"><div class="wrap">${sectionHead('07','FREQUENTLY ASKED QUESTIONS','신청 전 자주 묻는 질문')}
     <div class="faq-list">${q.map((v,i)=>`<details><summary><span>${pad(i+1)}</span>${esc(v[0])}<b>+</b></summary><p>${esc(v[1])}</p></details>`).join('')}</div></div></section>`;
   }
+  function startupTeaserHTML(){
+    if(!S.startup) return '';
+    return `<section class="su-teaser-home"><div class="wrap su-th-grid"><div class="su-th-img"><img src="images/startup/pkg-b-parcbr.jpg" alt="파크비알 청담 매장 외관" loading="lazy"></div><div class="su-th-txt"><div class="eyebrow">SPA STARTUP PACKAGE</div><h2>에스테틱·스파 창업을<br>준비하고 계신가요?</h2><p>교육, 오픈 컨설팅, 운영관리 앱, 브랜드 프로토콜까지 현직 원장들이 매장이 문을 여는 데 필요한 것을 함께 만듭니다.</p><div class="su-th-btns"><a class="btn" href="#/startup">국내 창업 알아보기 <span aria-hidden="true">↗</span></a><a class="btn light" href="#/startup/global">Overseas startup <span aria-hidden="true">↗</span></a></div></div></div></section>`;
+  }
   function finalCTA() {
     return `<section class="final-cta"><div class="wrap cta-inner"><span class="eyebrow">YOUR NEXT PROFESSIONAL STEP</span><h2>지금 모집 중인 수업부터,<br><em>현장의 변화를 시작하세요.</em></h2><p>궁금한 점은 카카오톡 ‘비알아카데미’로 편하게 물어보세요. 신청은 신청 페이지에서 1분이면 끝납니다.</p><div class="action-row">${kakaoLink('카카오톡 상담하기','btn light')}${applyLink('교육 신청하기','text-link gold-link')}${next('교육 일정 확인하기','#/schedule','text-link gold-link')}</div></div></section>`;
   }
@@ -2558,26 +2584,27 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   function suFilms(){
     const F=S.startup.films||[]; if(!F.length) return '';
     const fig=f=>`<figure class="su-film${f.wide?' wide':''}"><video src="${esc(f.src)}" poster="${esc(f.poster)}" muted loop playsinline preload="none" ${f.sound?'controls':''} aria-label="${esc(f.title)}"></video><figcaption>${esc(f.title)}</figcaption></figure>`;
-    return `<section class="su-films"><div class="wrap su-filmgrid"><div class="su-filmtxt"><div class="eyebrow">BRAND FILM</div><h2 class="su-h2">매장에서 실제로<br>이렇게 관리합니다</h2><p>영상 속 관리 순서와 손기술, 공간 연출까지 교육과 오픈 컨설팅에서 그대로 전해 드립니다.</p></div>${F.filter(f=>!f.wide).map(fig).join('')}</div>${F.some(f=>f.wide)?`<div class="wrap su-widegrid${F.filter(f=>f.wide).length===1?' one':''}">${F.filter(f=>f.wide).map(fig).join('')}</div>`:''}</section>`;
+    return `<section class="su-films" id="su-films"><div class="wrap su-filmgrid"><div class="su-filmtxt"><div class="eyebrow">BRAND FILM</div><h2 class="su-h2">매장에서 실제로<br>이렇게 관리합니다</h2><p>영상 속 관리 순서와 손기술, 공간 연출까지 교육과 오픈 컨설팅에서 그대로 전해 드립니다.</p></div>${F.filter(f=>!f.wide).map(fig).join('')}</div>${F.some(f=>f.wide)?`<div class="wrap su-widegrid${F.filter(f=>f.wide).length===1?' one':''}">${F.filter(f=>f.wide).map(fig).join('')}</div>`:''}</section>`;
   }
   function suRail(id,eb,title,sub,items,tone){
     if(!(items||[]).length) return '';
-    return `<section class="su-team${tone?' '+tone:''}"><div class="wrap"><div class="su-teamhead"><div><div class="eyebrow">${esc(eb)}</div><h2 class="su-h2">${esc(title)}</h2><p class="sub">${esc(sub)}</p></div><div class="su-arrows"><button type="button" class="su-arr" data-su-scroll="-1" data-rail="${id}" aria-label="이전">←</button><button type="button" class="su-arr" data-su-scroll="1" data-rail="${id}" aria-label="다음">→</button></div></div><div class="su-rail" id="${id}" tabindex="0" aria-label="${esc(title)}">${items.map(t=>`<figure><img src="${esc(t.src)}" alt="${esc(t.alt)}" loading="lazy"></figure>`).join('')}</div></div></section>`;
+    return `<section class="su-team${tone?' '+tone:''}" id="sec-${id}"><div class="wrap"><div class="su-teamhead"><div><div class="eyebrow">${esc(eb)}</div><h2 class="su-h2">${esc(title)}</h2><p class="sub">${esc(sub)}</p></div><div class="su-arrows"><button type="button" class="su-arr" data-su-scroll="-1" data-rail="${id}" aria-label="이전">←</button><button type="button" class="su-arr" data-su-scroll="1" data-rail="${id}" aria-label="다음">→</button></div></div><div class="su-rail" id="${id}" tabindex="0" aria-label="${esc(title)}">${items.map(t=>`<figure><img src="${esc(t.src)}" alt="${esc(t.alt)}" loading="lazy"></figure>`).join('')}</div></div></section>`;
   }
   function startupHTML(key) {
     const r=startupRegion(key); if(!r) return '';
     const R=S.startup.regions;
     const tabs=`<nav class="su-tabs" aria-label="국내 · 해외 선택">${R.map(x=>`<a href="#/startup${x.key==='kr'?'':'/'+esc(x.key)}"${x.key===r.key?' class="on" aria-current="page"':''}>${esc(x.tab)}<small>${esc(x.tabEn)}</small></a>`).join('')}</nav>`;
-    const route=`<div class="su-route" id="suRoute">${r.packages.map(p=>`<article class="su-st" data-k="${esc(p.k)}"><div class="dot">${esc(p.k)}</div>${p.img?`<div class="su-ph">${p.vid?`<video src="${esc(p.vid)}" poster="${esc(p.img)}" muted loop playsinline preload="none" aria-label="${esc(p.imgAlt||p.name)}"></video>`:`<img src="${esc(p.img)}" alt="${esc(p.imgAlt||p.name)}" loading="lazy">`}</div>`:(p.k==='C'?suAppMock():'')}<span class="kind">${esc(p.en)}</span><h3>${esc(((window.BR_I18N&&BR_I18N.lang)||'ko')!=='ko'&&p.nameEn?p.nameEn:p.name)}</h3><span class="who">${esc(p.who)}</span><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="su-price"><b>${esc(p.price)}</b><small>${esc(p.sub)}</small></div></article>`).join('')}</div>`;
+    const route=`<div class="su-route" id="suRoute">${r.packages.map(p=>`<article class="su-st" data-k="${esc(p.k)}"><div class="dot">${esc(p.k)}</div>${p.img?`<div class="su-ph">${p.vid?`<video src="${esc(p.vid)}" poster="${esc(p.img)}" muted loop playsinline preload="none" aria-label="${esc(p.imgAlt||p.name)}"></video>`:`<img src="${esc(p.img)}" alt="${esc(p.imgAlt||p.name)}" loading="lazy">`}</div>`:(p.k==='C'?suAppMock():'')}<span class="kind">${esc(p.en)}</span><h3>${esc(((window.BR_I18N&&BR_I18N.lang)||'ko')!=='ko'&&p.nameEn?p.nameEn:p.name)}</h3><span class="who">${esc(p.who)}</span><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="su-price"><b>${esc(p.price)}</b><small>${esc(p.sub)}</small></div><button type="button" class="su-ask" data-su-ask="${esc(p.k)}">이 패키지로 상담하기 →</button></article>`).join('')}</div>`;
     const c=r.case;
     const steps=[['문의','매장 현황과 원하시는 내용을 남겨 주세요.'],['무료 진단 미팅',r.meetStep],['제안서와 계약','범위, 일정, 산출물, 비용을 문서로 확정합니다.'],['진행과 공유','단계별로 진행하고 업무 이력표로 매번 공유합니다.']];
     const alt=r.key==='kr'?kakaoLink('카카오톡 상담하기',''):`<a href="mailto:${esc(S.startup.email)}?subject=${encodeURIComponent('BR ACADEMY Spa Startup Package')}">이메일 문의 · ${esc(S.startup.email)} <span aria-hidden="true">↗</span></a>`;
     return `<div class="su-page" data-region="${esc(r.key)}">
     <section class="su-hero" id="startup"><div class="wrap">${tabs}<div class="su-head"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${r.title.map(esc).join('<br>')}</h1>${(r.menus||[]).length?`<ul class="su-menus" lang="en">${r.menus.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}<div class="su-rule"></div><p class="su-lead">${esc(r.lead)} <strong>${esc(r.leadStrong)}</strong></p></div>${route}<p class="su-note">${esc(r.note)}</p></div></section>
-    <section class="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p></div></div></section>
+    <nav class="su-sub" aria-label="창업패키지 바로가기"><div class="wrap"><button type="button" data-su-jump="startup">패키지</button><button type="button" data-su-jump="su-choose">맞춤 추천</button><button type="button" data-su-jump="sec-suMenus">시그니처 메뉴</button><button type="button" data-su-jump="su-films">필름</button><button type="button" data-su-jump="su-case">사례</button><button type="button" data-su-jump="sec-suTeam">원장·매장</button><button type="button" class="go" data-su-jump="startup-contact">상담하기 ↓</button></div></nav>
+    <section class="su-choose" id="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p><button type="button" class="su-ask su-ask2" id="suAskRec" hidden>추천 패키지로 바로 상담하기 →</button></div></div></section>
     ${suRail('suMenus','SIGNATURE PROGRAMS','교육하는 시그니처 메뉴','스파비알·파크비알에서 실제로 운영하는 메뉴를 그대로 가르쳐 드립니다.',(r.key==='kr'?S.startup.menus:(S.startup.menusEn||S.startup.menus)),'alt')}
     ${suFilms()}
-    <section class="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
+    <section class="su-case" id="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
     ${suRail('suTeam','WHO GUIDES YOU','함께하는 원장과 매장','매장을 직접 운영하는 원장들이 교육부터 오픈까지 함께합니다.',r.team)}
     ${suRail('suMedia','ON AIR & ON SITE','방송과 현장에서 쌓아 온 경험','방송 출연, 브랜드 촬영, 해외 라이브 시연까지 현장에서 직접 보여 드려 온 기술입니다.',S.startup.media,'alt wide')}
     <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
@@ -2596,6 +2623,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
       <button class="btn" type="submit" id="suSubmit">상담 연락 받기 <span aria-hidden="true">↗</span></button>
       ${r.key==='kr'?'':`<div class="su-alt">${alt}</div>`}
     </form></div></div></div></section>
+    <div class="su-bar" role="region" aria-label="빠른 상담"><button type="button" class="b1" data-su-jump="startup-contact">상담 연락 받기</button>${r.key==='kr'?(C.kakaoChat?`<a class="b2 kakao" href="${esc(C.kakaoChat)}" target="_blank" rel="noopener">카카오톡</a>`:''):`<a class="b2 wa" href="https://wa.me/${esc((S.startup.messengers||{}).whatsapp||'')}?text=${encodeURIComponent("[BR ACADEMY Startup] Hi! I'd like to ask about the Spa Startup Package.")}" target="_blank" rel="noopener">WhatsApp</a>`}</div>
     </div>`;
   }
   function suWatchFilms(){
@@ -2611,6 +2639,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     route.querySelectorAll('.su-st').forEach(s=>s.classList.toggle('hit',!!k&&s.dataset.k===k));
     const p=r.packages.find(x=>x.k===k);
     ans.textContent=p?`추천: 패키지 ${p.k} ${p.name}. 위 패키지 안내에서 표시된 카드를 확인하세요.`:'';
+    const rb=document.getElementById('suAskRec'); if(rb){ rb.hidden=!p; rb.dataset.suAsk=k||''; }
     const sel=document.getElementById('suPick'); if(sel) sel.value=k||'';
     const mb=document.getElementById('suMsgs'); if(mb&&r.key!=='kr'){ mb.innerHTML=startupMsgButtons(r,k||''); if(window.BR_I18N&&BR_I18N.apply) try{BR_I18N.apply(mb)}catch(x){} }
   }
@@ -2622,6 +2651,11 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     startupPick(was?'':b.dataset.suK);
   });
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-su-scroll]'); if(!b) return; const rail=document.getElementById(b.dataset.rail); if(!rail) return; const f=rail.querySelector('figure'); rail.scrollBy({left:(+b.dataset.suScroll)*((f?f.getBoundingClientRect().width:300)+16)*2,behavior:'smooth'}); });
+  const suJump=id=>{const el=document.getElementById(id); if(!el) return; const sub=document.querySelector('.su-sub'); const off=header.offsetHeight+(sub&&id!=='startup'?sub.offsetHeight:0)+8; window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'});};
+  document.addEventListener('click',e=>{
+    const j=e.target.closest('[data-su-jump]'); if(j){ suJump(j.dataset.suJump); return; }
+    const a=e.target.closest('[data-su-ask]'); if(a&&a.dataset.suAsk){ startupPick(a.dataset.suAsk); suJump('startup-contact'); setTimeout(()=>{const n=document.getElementById('suName'); if(n) n.focus({preventScroll:true});},700); }
+  });
   document.addEventListener('change',e=>{ if(e.target.id!=='suPick') return; document.querySelectorAll('.su-opt').forEach(o=>o.setAttribute('aria-pressed','false')); startupPick(e.target.value); });
   document.addEventListener('submit',async e=>{
     const f=e.target; if(f.id!=='suForm') return; e.preventDefault();
@@ -2647,8 +2681,9 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     navHTML();
     const t=state.track? getTrack(state.track):null;
     const person=state.person?getPerson(state.person):null;
+    document.body.classList.toggle('on-startup',!!state.startup);
     if(state.startup){app.innerHTML=startupHTML(state.startup)+leadModalHTML();setTimeout(suWatchFilms,0);footer.innerHTML=footerHTML();document.title='창업패키지 · BR ACADEMY 비알아카데미';return;}
-    app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
+    app.innerHTML=person?personHTML(person)+finalCTA()+leadModalHTML():(t?trackHTML(t)+educationHTML(t.key):heroHTML()+scheduleHTML()+educationHTML()+startupTeaserHTML()+philosophyHTML()+resultsHTML()+proofHTML()+practiceHTML()+peopleHTML()+socialHTML()+journalHTML()+faqHTML()+finalCTA())+leadModalHTML();
     footer.innerHTML=footerHTML();
     document.title=person?person.name+' · BR ACADEMY 비알아카데미':t?t.name+(t.displayKr?' '+t.displayKr:'')+' 교육과정 · BR ACADEMY 비알아카데미':(window.BR_HOME_TITLE||(window.BR_HOME_TITLE=document.title));
     document.querySelectorAll('img.photo').forEach(im=>{if(im.complete && !im.naturalWidth) { im.classList.add('missing'); im.parentElement.classList.add('empty-photo'); }});
