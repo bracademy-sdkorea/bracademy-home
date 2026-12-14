@@ -613,6 +613,20 @@ body.jv-open{overflow:hidden}
 .su-ctagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
 .su-cta .su-h2{color:#f7f4ef;font-weight:300}
 .su-cta p{color:#cfc4b8;margin-top:16px;font-size:15px}
+.su-contact{display:grid;gap:18px}
+.su-qt{margin:0;font-size:13px;letter-spacing:.04em;color:#cfc4b8}
+.su-msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.su-msg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:14px 18px;font-size:15px;font-weight:500;text-decoration:none;color:#2a2420;background:#f7f4ef;border:1px solid #f7f4ef}
+.su-msg.kakao{background:#fee500;border-color:#fee500;color:#191600;grid-column:1/-1;font-size:16px;min-height:60px}
+.su-msg.wa{background:#25d366;border-color:#25d366;color:#0b2e17}
+.su-msg.ln{background:#06c755;border-color:#06c755;color:#04240f}
+.su-msg:hover{filter:brightness(.95)}
+.su-msg:focus-visible{outline:2px solid #e0a48f;outline-offset:2px}
+.su-or{display:flex;align-items:center;gap:12px;margin:6px 0 0;font-size:13px;color:#b9a99b}
+.su-or:before,.su-or:after{content:"";flex:1;height:1px;background:#5a5048}
+.su-more summary{cursor:pointer;font-size:13px;color:#f2e6da;min-height:32px;display:flex;align-items:center}
+.su-more textarea{margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .su-form{display:grid;gap:14px;border:1px solid #5a5048;padding:26px}
 .su-form label{font-size:13px;display:grid;gap:6px;color:#cfc4b8}
 .su-form select{font:300 16px var(--sans);padding:11px 12px;border:1px solid #6f6458;border-radius:0;background:#f7f4ef;color:#2a2420;min-height:46px}
@@ -1464,6 +1478,7 @@ window.SITE = {
   "company": "(주)에스디코리아 · BR ACADEMY",
   "startup": {
     "email": "inc.sdkorea@gmail.com",
+    "messengers": { "whatsapp": "821054319782", "line": "@125uwzpo", "instagram": "spabr_global" },
     "sheetUrl": "https://script.google.com/macros/s/AKfycbzHTXOIxItD_mFk_7Ddkeu4gRIv2DvdKM4JTgEt_-0FtdsVpgCJWoVdufH8fwCxkhiivQ/exec",
     "terms": ["수집 항목: 성함 또는 업체명, 휴대폰 번호, 이메일, 국가·도시, 문의 내용", "이용 목적: 창업 상담 연락과 제안서 안내", "보유 기간: 상담 신청일로부터 1년"],
     "regions": [
@@ -1478,9 +1493,9 @@ window.SITE = {
         "note": "패키지 비용은 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
         "packages": [
           { "k": "A", "en": "TRAINING", "name": "교육", "nameEn": "Technique Training", "who": "운영 중인 피부관리실·스파", "items": ["피부·헤드스파·산전산후 메뉴별 SOP", "현직 원장의 매장 방문 실습 교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "상담 후 견적", "sub": "일정 협의" },
-          { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "창업을 준비하는 원장님", "items": ["상권 진단과 공간·동선·룸 구성 검토", "인력 구성, 메뉴와 가격·원가 설계", "장비·제품 제안과 매장용 프로토콜·SOP", "오픈 전 직원 교육 포함"], "price": "상담 후 견적", "sub": "일정 협의" },
+          { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "nameEn": "Opening Consulting", "who": "창업을 준비하는 원장님", "items": ["상권 진단과 공간·동선·룸 구성 검토", "인력 구성, 메뉴와 가격·원가 설계", "장비·제품 제안과 매장용 프로토콜·SOP", "오픈 전 직원 교육 포함"], "price": "상담 후 견적", "sub": "일정 협의" },
           { "k": "C", "en": "OPERATION APP", "name": "운영관리 앱", "nameEn": "Operation Management App", "who": "현직 원장의 노하우를 담은 에스테틱 운영 시스템", "items": ["관리사가 편한 담당자별 예약표, 끌어서 시간·담당자 변경", "고객 차트 데이터화, 관리 기록", "고객별 보유 패키지 확인과 판매 기록", "지점·직원별 권한 관리"], "price": "도입 문의", "sub": "베타 운영 중" },
-          { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
+          { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "nameEn": "Brand Protocol", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
         ],
         "situations": [
           ["운영 중인 샵에 헤드스파나 산전·산후 메뉴를 넣고 싶어요", "A"],
@@ -1501,7 +1516,7 @@ window.SITE = {
           "did": [["프로토콜", "스파비알 프로토콜을 메뉴 전반에 적용"], ["메뉴", "피부, 헤드스파 메뉴 구성"], ["기술", "피부개선 및 두피개선 관리"], ["교육", "지점 원장이 BR ACADEMY 강사로 직접 교육"], ["지점", "청담·정자·영등포 3개 지점 운영"], ["컨설팅", "다른 매장에 운영 컨설팅과 SOP 제공"]]
         },
         "meetStep": "매장 방문 또는 화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
-        "contactText": "첫 진단 미팅은 무료입니다. 상담 신청을 남기시거나 카카오톡 '비알아카데미'로 편하게 물어보세요."
+        "contactText": "첫 진단 미팅은 무료입니다. 카카오톡으로 편하게 물어보시거나, 연락처를 남겨 주시면 담당 원장이 직접 연락드립니다."
       },
       {
         "key": "global",
@@ -1515,9 +1530,9 @@ window.SITE = {
         "note": "표시 비용에 항공·숙박 등 출장 경비는 포함되지 않습니다. 나머지 패키지는 매장 규모와 메뉴 수에 따라 상담 후 안내합니다.",
         "packages": [
           { "k": "A", "en": "TRAINING", "name": "교육", "nameEn": "Technique Training", "who": "운영 중인 스파", "items": ["스킨케어·산전산후·바디·헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 최대 5명" },
-          { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "who": "오픈 준비 중인 스파", "items": ["상권 진단과 공간·동선 검토", "인력 구성, 메뉴와 가격 설계", "장비 제안과 매장용 프로토콜·SOP", "현장 방문 2회, 교육 패키지 포함"], "price": "상담 후 견적", "sub": "1~2개월" },
+          { "k": "B", "en": "OPENING", "name": "오픈 컨설팅", "nameEn": "Opening Consulting", "who": "오픈 준비 중인 스파", "items": ["상권 진단과 공간·동선 검토", "인력 구성, 메뉴와 가격 설계", "장비 제안과 매장용 프로토콜·SOP", "현장 방문 2회, 교육 패키지 포함"], "price": "상담 후 견적", "sub": "1~2개월" },
           { "k": "C", "en": "OPERATION APP", "name": "운영관리 앱", "nameEn": "Operation Management App", "who": "오픈한 스파", "items": ["담당자별 예약표, 끌어서 시간·담당자 변경", "고객 차트 데이터화, 관리 기록", "왓츠앱·라인 메시지를 앱 한곳에서 확인", "지점·직원별 권한과 판매·패키지 기록"], "price": "도입 문의", "sub": "베타 운영 중" },
-          { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
+          { "k": "D", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "nameEn": "Brand Protocol", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
         ],
         "situations": [
           ["운영 중인 스파에 한국식 스킨케어, 산전·산후, 바디, 헤드스파 메뉴를 넣고 싶어요", "A"],
@@ -1534,7 +1549,7 @@ window.SITE = {
           "did": [["공간", "도면·동선 검토, 3D 디자인안 피드백"], ["인력", "테라피스트 3명과 운영 1명 구성, 채용 기준"], ["메뉴·가격", "한국 산후 스파 메뉴 기반 메뉴·가격·원가 설계"], ["장비", "장비 4종 제안, 현지 수입 요건에 맞춰 조정"], ["SOP", "산전·산후, 헤드스파 SOP와 산모 상담차트"], ["교육", "산전·산후, 헤드스파 3일 현장교육"]]
         },
         "meetStep": "화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
-        "contactText": "첫 진단 미팅은 무료입니다. 상담 신청을 남기시거나 이메일로 문의해 주세요. 담당 원장이 연락드립니다."
+        "contactText": "첫 진단 미팅은 무료입니다. 왓츠앱, 라인, 인스타그램 DM 중 편한 곳으로 메시지를 보내 주세요. 담당 원장이 직접 답장드립니다."
       }
     ]
   },
@@ -2471,6 +2486,16 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   }
   // ── 창업패키지 (#/startup = 국내, #/startup/global = 해외) ──
   const startupRegion = key => { const R=(S.startup&&S.startup.regions)||[]; return R.find(r=>r.key===key)||R[0]; };
+  function startupMsgButtons(r,k){
+    if(r.key==='kr') return kakaoLink('카카오톡으로 바로 물어보기','su-msg kakao');
+    const M=S.startup.messengers||{}, p=r.packages.find(x=>x.k===k);
+    const msg=`[BR ACADEMY Startup${p?' · '+p.k+' '+(p.nameEn||p.name):''}] Hi! I'd like to ask about the Spa Startup Package.`;
+    const out=[];
+    if(M.whatsapp) out.push(`<a class="su-msg wa" href="https://wa.me/${esc(M.whatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp으로 문의 <span aria-hidden="true">↗</span></a>`);
+    if(M.line) out.push(`<a class="su-msg ln" href="https://line.me/R/oaMessage/${encodeURIComponent(M.line)}/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINE으로 문의 <span aria-hidden="true">↗</span></a>`);
+    if(M.instagram) out.push(`<a class="su-msg ig" href="https://ig.me/m/${esc(M.instagram)}" target="_blank" rel="noopener">Instagram DM <span aria-hidden="true">↗</span></a>`);
+    return out.join('');
+  }
   function startupHTML(key) {
     const r=startupRegion(key); if(!r) return '';
     const R=S.startup.regions;
@@ -2484,18 +2509,21 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     <section class="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p></div></div></section>
     <section class="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
     <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
-    <section class="su-cta" id="startup-contact"><div class="wrap su-ctagrid"><div><div class="eyebrow">CONTACT</div><h2 class="su-h2">창업, 어디서부터 시작할지<br>함께 정리해 드립니다</h2><p>${esc(r.contactText)}</p></div><form class="su-form" id="suForm" novalidate data-region="${esc(r.key)}">
+    <section class="su-cta" id="startup-contact"><div class="wrap su-ctagrid"><div><div class="eyebrow">CONTACT</div><h2 class="su-h2">창업, 어디서부터 시작할지<br>함께 정리해 드립니다</h2><p>${esc(r.contactText)}</p></div><div class="su-contact">
+      <p class="su-qt">메신저로 바로 물어보기</p>
+      <div class="su-msgs" id="suMsgs">${startupMsgButtons(r,'')}</div>
+      <p class="su-or"><span>또는 연락처를 남겨 주시면 연락드려요</span></p>
+      <form class="su-form" id="suForm" novalidate data-region="${esc(r.key)}">
       <label for="suName"><span>성함 또는 업체명 <em>필수</em></span><input id="suName" autocomplete="name" required></label>
       <label for="suPhone"><span>휴대폰 번호 <em>필수</em></span><input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${r.key==='kr'?'010-0000-0000':'+971 50 123 4567'}" required></label>
       <label for="suEmail"><span>이메일 <em>필수</em></span><input id="suEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required></label>
-      ${r.key==='kr'?'':'<label for="suLoc">국가 · 도시<input id="suLoc" autocomplete="country-name" placeholder="Dubai, UAE"></label>'}
       <label for="suPick">관심 패키지<select id="suPick"><option value="">아직 잘 모르겠어요</option>${r.packages.map(p=>`<option value="${esc(p.k)}">${esc(p.k)} ${esc(p.name)}</option>`).join('')}</select></label>
-      <label for="suMsg">문의 내용<textarea id="suMsg" rows="3" placeholder="${esc((window.BR_I18N&&BR_I18N.t)?BR_I18N.t('매장 현황이나 궁금한 점을 적어 주세요.'):'매장 현황이나 궁금한 점을 적어 주세요.')}"></textarea></label>
+      <details class="su-more"><summary>+ 문의 내용 남기기</summary><label for="suMsg" class="sr">문의 내용</label><textarea id="suMsg" rows="3" placeholder="${esc((window.BR_I18N&&BR_I18N.t)?BR_I18N.t('매장 현황이나 궁금한 점을 적어 주세요.'):'매장 현황이나 궁금한 점을 적어 주세요.')}"></textarea></details>
       <div class="su-agree"><label class="su-check"><input type="checkbox" id="suAgree"> [필수] 개인정보 수집 및 이용에 동의합니다.</label><details><summary>내용 보기</summary><ul>${(S.startup.terms||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details></div>
       <p class="su-err" id="suErr" role="alert"></p>
-      <button class="btn" type="submit" id="suSubmit">창업 상담 신청하기 <span aria-hidden="true">↗</span></button>
-      <div class="su-alt">${alt}</div>
-    </form></div></div></section>
+      <button class="btn" type="submit" id="suSubmit">상담 연락 받기 <span aria-hidden="true">↗</span></button>
+      ${r.key==='kr'?'':`<div class="su-alt">${alt}</div>`}
+    </form></div></div></div></section>
     </div>`;
   }
   function startupPick(k) {
@@ -2506,6 +2534,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const p=r.packages.find(x=>x.k===k);
     ans.textContent=p?`추천: 패키지 ${p.k} ${p.name}. 위 패키지 안내에서 표시된 카드를 확인하세요.`:'';
     const sel=document.getElementById('suPick'); if(sel) sel.value=k||'';
+    const mb=document.getElementById('suMsgs'); if(mb&&r.key!=='kr'){ mb.innerHTML=startupMsgButtons(r,k||''); if(window.BR_I18N&&BR_I18N.apply) try{BR_I18N.apply(mb)}catch(x){} }
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-su-k]'); if(!b) return;

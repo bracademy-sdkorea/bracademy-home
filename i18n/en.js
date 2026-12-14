@@ -1034,6 +1034,15 @@ window.BR_I18N_EN = {
 "이용 목적: 창업 상담 연락과 제안서 안내": "Purpose: contacting you about your startup consultation and sending a proposal",
 "보유 기간: 상담 신청일로부터 1년": "Retention: 1 year from the date of your request",
 "필수 항목을 확인해 주세요. (성함·휴대폰 번호·이메일·개인정보 동의)": "Please check the required fields (name, mobile number, email, privacy consent).",
-"남겨 주신 연락처와 이메일로 담당 원장이 연락드립니다. 감사합니다.": "A director will contact you by phone or email. Thank you."
+"남겨 주신 연락처와 이메일로 담당 원장이 연락드립니다. 감사합니다.": "A director will contact you by phone or email. Thank you.",
+"메신저로 바로 물어보기": "Message us directly",
+"또는 연락처를 남겨 주시면 연락드려요": "Or leave your details and we'll contact you",
+"카카오톡으로 바로 물어보기": "Ask on KakaoTalk",
+"WhatsApp으로 문의": "Chat on WhatsApp",
+"LINE으로 문의": "Chat on LINE",
+"+ 문의 내용 남기기": "+ Add a message",
+"상담 연락 받기": "Request a call back",
+"첫 진단 미팅은 무료입니다. 카카오톡으로 편하게 물어보시거나, 연락처를 남겨 주시면 담당 원장이 직접 연락드립니다.": "The first diagnostic meeting is free. Ask us on KakaoTalk, or leave your details and a director will contact you personally.",
+"첫 진단 미팅은 무료입니다. 왓츠앱, 라인, 인스타그램 DM 중 편한 곳으로 메시지를 보내 주세요. 담당 원장이 직접 답장드립니다.": "The first diagnostic meeting is free. Message us on WhatsApp, LINE or Instagram — whichever you prefer. A director will reply personally."
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
