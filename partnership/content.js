@@ -64,7 +64,7 @@
         map: { open: '오픈 지원', train: '교육', krTitle: '대한민국 · 오픈 지원 9곳', krNote: '서울: 청담 2곳 · 영등포 · 노원 · 한남 · 잠실(오픈·교육)',
           names: { korea: ['대한민국', '오픈 9곳'], tokyo: ['도쿄', ''], shanghai: ['상하이', ''], romania: ['루마니아', ''], hanoi: ['하노이', '오픈 · 교육'], hcmc: ['호찌민', ''], bangkok: ['방콕', ''], dubai: ['두바이', ''],
             seoul: ['서울 6곳', ''], bundang: ['분당 정자', ''], songdo: ['인천 송도', ''], yangyang: ['강원 양양', '교육'], jeju: ['제주', ''], busan: ['부산', '교육'] } },
-        cases: [{ title: '파크비알 청담', sub: '서울 청담 · 오픈 지원', imgs: 'parcbr', caps: ['헤드스파 룸', '케어 룸'] }, { title: '메디스킨 라운지', sub: '오픈 지원', imgs: 'msl', caps: ['제품 진열', '입구'] }, { title: '면역공방 더 시그니처 · 웰니스 더 한남', sub: '서울 한남 · 오픈 지원', imgs: 'hannam', caps: ['매장 사인', '입구 라운지'] }, { title: '설해원 면역공방', sub: '강원 양양 · 교육', imgs: 'seolhaewon', caps: ['스파 부스', '스파 부스 복도'] }] },
+        cases: [{ title: '파크비알 청담', sub: '서울 청담 · 오픈 지원', imgs: 'parcbr', caps: ['헤드스파 룸', '케어 룸'] }, { title: '메디스킨 라운지', sub: '오픈 지원', imgs: 'msl', caps: ['제품 진열', '입구'] }, { title: '웰니스 더 한남', sub: '서울 한남 · 오픈 지원', imgs: 'hannam', caps: ['매장 사인', '입구 라운지'] }, { title: '설해원 면역공방', sub: '강원 양양 · 교육', imgs: 'seolhaewon', caps: ['스파 부스', '스파 부스 복도'] }] },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
         title: '오픈 이후에도,\n전문가의 경험이 함께합니다.',
@@ -152,7 +152,7 @@
         map: { open: 'Opening support', train: 'Training', krTitle: 'Korea · 9 openings', krNote: 'Seoul: Cheongdam (2) · Yeongdeungpo · Nowon · Hannam · Jamsil (opening & training)',
           names: { korea: ['Korea', '9 openings'], tokyo: ['Tokyo', ''], shanghai: ['Shanghai', ''], romania: ['Romania', ''], hanoi: ['Hanoi', 'Opening · training'], hcmc: ['Ho Chi Minh City', ''], bangkok: ['Bangkok', ''], dubai: ['Dubai', ''],
             seoul: ['Seoul · 6', ''], bundang: ['Jeongja, Bundang', ''], songdo: ['Songdo, Incheon', ''], yangyang: ['Yangyang', 'Training'], jeju: ['Jeju', ''], busan: ['Busan', 'Training'] } },
-        cases: [{ title: 'PARC BR Cheongdam', sub: 'Cheongdam, Seoul · Opening support', imgs: 'parcbr', caps: ['Head spa room', 'Treatment room'] }, { title: 'MEDI SKIN LOUNGE', sub: 'Opening support', imgs: 'msl', caps: ['Product display', 'Entrance'] }, { title: 'Myeonyeok Gongbang The Signature · Wellness, the Hannam', sub: 'Hannam, Seoul · Opening support', imgs: 'hannam', caps: ['Signage', 'Entrance lounge'] }, { title: 'Myeonyeok Gongbang at Seolhaewon', sub: 'Yangyang, Gangwon · Training', imgs: 'seolhaewon', caps: ['Spa booths', 'Spa booth corridor'] }] },
+        cases: [{ title: 'PARC BR Cheongdam', sub: 'Cheongdam, Seoul · Opening support', imgs: 'parcbr', caps: ['Head spa room', 'Treatment room'] }, { title: 'MEDI SKIN LOUNGE', sub: 'Opening support', imgs: 'msl', caps: ['Product display', 'Entrance'] }, { title: 'Wellness, the Hannam', sub: 'Hannam, Seoul · Opening support', imgs: 'hannam', caps: ['Signage', 'Entrance lounge'] }, { title: 'Myeonyeok Gongbang at Seolhaewon', sub: 'Yangyang, Gangwon · Training', imgs: 'seolhaewon', caps: ['Spa booths', 'Spa booth corridor'] }] },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
         title: 'Beyond the opening,\nexpert experience stays with you.',
@@ -240,7 +240,7 @@
         map: { open: 'Hỗ trợ khai trương', train: 'Đào tạo', krTitle: 'Hàn Quốc · 9 spa khai trương', krNote: 'Seoul: Cheongdam (2) · Yeongdeungpo · Nowon · Hannam · Jamsil (khai trương & đào tạo)',
           names: { korea: ['Hàn Quốc', '9 spa khai trương'], tokyo: ['Tokyo', ''], shanghai: ['Thượng Hải', ''], romania: ['Romania', ''], hanoi: ['Hà Nội', 'Khai trương · đào tạo'], hcmc: ['TP. Hồ Chí Minh', ''], bangkok: ['Bangkok', ''], dubai: ['Dubai', ''],
             seoul: ['Seoul · 6', ''], bundang: ['Jeongja, Bundang', ''], songdo: ['Songdo, Incheon', ''], yangyang: ['Yangyang', 'Đào tạo'], jeju: ['Jeju', ''], busan: ['Busan', 'Đào tạo'] } },
-        cases: [{ title: 'PARC BR Cheongdam', sub: 'Cheongdam, Seoul · Hỗ trợ khai trương', imgs: 'parcbr', caps: ['Phòng gội đầu dưỡng sinh', 'Phòng chăm sóc'] }, { title: 'MEDI SKIN LOUNGE', sub: 'Hỗ trợ khai trương', imgs: 'msl', caps: ['Kệ sản phẩm', 'Lối vào'] }, { title: 'Myeonyeok Gongbang The Signature · Wellness, the Hannam', sub: 'Hannam, Seoul · Hỗ trợ khai trương', imgs: 'hannam', caps: ['Biển hiệu', 'Sảnh lối vào'] }, { title: 'Myeonyeok Gongbang tại Seolhaewon', sub: 'Yangyang, Gangwon · Đào tạo', imgs: 'seolhaewon', caps: ['Khu spa riêng', 'Hành lang khu spa'] }] },
+        cases: [{ title: 'PARC BR Cheongdam', sub: 'Cheongdam, Seoul · Hỗ trợ khai trương', imgs: 'parcbr', caps: ['Phòng gội đầu dưỡng sinh', 'Phòng chăm sóc'] }, { title: 'MEDI SKIN LOUNGE', sub: 'Hỗ trợ khai trương', imgs: 'msl', caps: ['Kệ sản phẩm', 'Lối vào'] }, { title: 'Wellness, the Hannam', sub: 'Hannam, Seoul · Hỗ trợ khai trương', imgs: 'hannam', caps: ['Biển hiệu', 'Sảnh lối vào'] }, { title: 'Myeonyeok Gongbang tại Seolhaewon', sub: 'Yangyang, Gangwon · Đào tạo', imgs: 'seolhaewon', caps: ['Khu spa riêng', 'Hành lang khu spa'] }] },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
         title: 'Sau ngày khai trương,\nkinh nghiệm chuyên gia vẫn luôn đồng hành.',
