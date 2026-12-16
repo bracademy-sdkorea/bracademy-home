@@ -4,6 +4,23 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+/* ── 창업패키지 · 운영관리 앱 화면 (#su-app) ── */
+"운영관리 앱 Chart B 베트남어 예약 화면": "Chart B operation app booking screen in Vietnamese",
+"운영 앱": "Operation App",
+"베트남어로 바로 쓰는": "Ready to use in Vietnamese,",
+"스파 운영 앱": "a spa operations app",
+"한국 매장에서 매일 쓰는 예약·고객 차트·계산 앱을 베트남어로 옮겼습니다. 직원은 베트남어로, 원장은 한국어로 같은 화면을 봅니다.": "The booking, client chart and checkout app we use every day in our Korean salons, now in Vietnamese. Your staff work in Vietnamese while the director sees the same screens in Korean.",
+"한국어 · 베트남어를 기기마다 골라 쓰기": "Choose Korean or Vietnamese on each device",
+"금액은 동(₫), 시간은 24시간 표기": "Prices in VND (₫), 24-hour time",
+"고객 설문·관리 기록도 베트남어로 고객 휴대폰에": "Client surveys and care records sent to clients' phones in Vietnamese",
+"예약표 · 고객 차트 · 계산 · 재고 · 매출 분석": "Booking board · client charts · checkout · inventory · sales reports",
+"담당자별 예약표 · 예약을 누르면 바로 계산·차트·설문": "Booking board by therapist · tap a booking for checkout, chart and survey",
+"계산 화면 · 동(₫) 금액, 횟수권·정액권 차감": "Checkout · VND pricing with session and prepaid package deductions",
+"고객 카드 · 결제·차트·예약 기록을 한곳에": "Client card · payments, charts and bookings in one place",
+"휴대폰 예약표": "Booking board on mobile",
+"고객 휴대폰으로 보내는 방문 전 설문": "Pre-visit survey sent to the client's phone",
+"화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다.": "Screens show sample data. Each salon's client data is stored separately.",
+"앱 도입 상담하기 →": "Ask about the app →",
 /* ── 메뉴 · 공통 ── */
 "교육과정": "Programs",
 "교육성과": "Results",

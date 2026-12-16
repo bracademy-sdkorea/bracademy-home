@@ -667,6 +667,21 @@ body.jv-open{overflow:hidden}
 .su-th-btns .btn.light{background:transparent;color:#f7f4ef;border:1px solid #8d7a6c}
 @media(max-width:760px){.su-teaser-home{padding:60px 0}.su-th-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
 .su-team{background:#e7e1d8;padding:96px 0;overflow:hidden}
+/* 운영관리 앱 화면 소개 (#su-app) */
+.su-appsec{background:#f3efe9;padding:96px 0}
+.su-apphead{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.su-apppts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.su-apppts li{background:#fff;border:1px solid var(--line);padding:12px 16px;font-size:14px;word-break:keep-all}
+.su-apppts li::before{content:"✓";color:var(--su-acc,#825c49);font-weight:700;margin-right:10px}
+.su-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;align-items:start}
+.su-shot{margin:0;background:#fff;border:1px solid var(--line);padding:10px}
+.su-shot img{display:block;width:100%;height:auto;border:1px solid #eee}
+.su-shot figcaption{font-size:13px;line-height:1.5;color:var(--muted,#6e655e);padding:10px 4px 2px;word-break:keep-all}
+.su-shot.wide{grid-column:span 4}
+.su-shot:not(.wide):not(.phone){grid-column:span 2}
+.su-shot.phone{grid-column:span 2;max-width:360px;justify-self:center;width:100%}
+.su-appsec .su-ask{margin-top:18px}
+@media(max-width:900px){.su-apphead{grid-template-columns:1fr;gap:24px}.su-shots{grid-template-columns:1fr 1fr}.su-shot.wide,.su-shot:not(.wide):not(.phone){grid-column:span 2}.su-shot.phone{grid-column:span 1}}
 .su-team.alt{background:var(--bg)}
 .su-team.wide .su-rail{grid-auto-columns:calc((100% - 32px)/3)}
 .su-team.wide .su-rail img{aspect-ratio:16/9}
@@ -1614,7 +1629,7 @@ window.SITE = {
         "packages": [
           { "k": "A", "img": "images/startup/pkg-a-training.jpg", "vid": "video/startup-training-loop.mp4", "imgAlt": "BR ACADEMY 세미나 강의 현장", "en": "TRAINING", "name": "교육", "nameEn": "Technique Training", "who": "운영 중인 스파", "items": ["스킨케어·산전산후·헤드스파 메뉴별 SOP", "한국 원장의 3일 현장교육 (이론, 시연, 1:1 실습)", "상담·금기사항 교육, 실기 평가와 수료증", "교육 후 30일 질의응답"], "price": "USD 5,000부터", "sub": "3일 · 최대 5명" },
           { "k": "B", "img": "images/startup/pkg-b-parcbr.jpg", "imgAlt": "파크비알 청담 매장 외관", "en": "OPENING", "name": "오픈 컨설팅", "nameEn": "Opening Consulting", "who": "오픈 준비 중인 스파", "items": ["상권 진단과 공간·동선 검토", "인력 구성, 메뉴와 가격 설계", "장비 제안과 매장용 프로토콜·SOP", "현장 방문 2회, 교육 패키지 포함"], "price": "상담 후 견적", "sub": "1~2개월" },
-          { "k": "C", "img": "images/startup/pkg-c-app.jpg", "imgAlt": "운영관리 앱 차티 예약 화면", "imgPos": "left top", "en": "OPERATION APP", "name": "운영관리 앱", "nameEn": "Operation Management App", "who": "오픈한 스파", "items": ["담당자별 예약표, 끌어서 시간·담당자 변경", "고객 차트 데이터화, 관리 기록", "왓츠앱·라인 메시지를 앱 한곳에서 확인", "지점·직원별 권한과 판매·패키지 기록"], "price": "도입 문의", "sub": "베타 운영 중" },
+          { "k": "C", "img": "images/startup/app/chartb-booking.jpg", "imgAlt": "운영관리 앱 Chart B 베트남어 예약 화면", "imgPos": "left top", "en": "OPERATION APP", "name": "운영관리 앱", "nameEn": "Operation Management App", "who": "오픈한 스파", "items": ["담당자별 예약표, 끌어서 시간·담당자 변경", "고객 차트 데이터화, 관리 기록", "왓츠앱·라인 메시지를 앱 한곳에서 확인", "지점·직원별 권한과 판매·패키지 기록"], "price": "도입 문의", "sub": "베타 운영 중" },
           { "k": "D", "img": "images/startup/pkg-d-protocol.jpg", "vid": "video/startup-protocol-loop.mp4", "imgAlt": "브랜드 제품으로 진행하는 페이셜 프로토콜 장면", "en": "BRAND PROTOCOL", "name": "브랜드 전용 프로토콜", "nameEn": "Brand Protocol", "who": "화장품·장비 브랜드", "items": ["제품 분석과 단계별 시술 순서 설계", "실제 시술로 검증하고 수정", "거래처 샵 교육용 매뉴얼", "완성 프로토콜은 브랜드가 독점 사용"], "price": "문의", "sub": "1종 4~6주" }
         ],
         "situations": [
@@ -1632,6 +1647,20 @@ window.SITE = {
           "did": [["공간", "도면·동선 검토, 3D 디자인안 피드백"], ["인력", "테라피스트 3명과 운영 1명 구성, 채용 기준"], ["메뉴·가격", "한국 산후 스파 메뉴 기반 메뉴·가격·원가 설계"], ["장비", "장비 4종 제안, 현지 수입 요건에 맞춰 조정"], ["SOP", "산전·산후, 헤드스파 SOP와 산모 상담차트"], ["교육", "산전·산후, 헤드스파 3일 현장교육"]]
         },
         "team": [{"src": "images/startup/kim-sujin-en-1.jpg", "alt": "김수진 대표원장"}, {"src": "images/startup/kim-sujin-en-2.jpg", "alt": "김수진 대표원장 경력"}, {"src": "images/startup/lee-jeonghwa-en-1.jpg", "alt": "이정화 원장 · 스파비알 영등포점"}, {"src": "images/startup/lee-jeonghwa-en-2.jpg", "alt": "이정화 원장 · 스파비알 영등포점 경력"}, {"src": "images/startup/chung-jinju-en-1.jpg", "alt": "정진주 원장 · 스파비알 분당 정자점"}, {"src": "images/startup/chung-jinju-en-2.jpg", "alt": "정진주 원장 · 스파비알 분당 정자점 경력"}, {"src": "images/startup/branch-cheongdam.jpg", "alt": "파크비알 청담"}, {"src": "images/startup/branch-jeongja.jpg", "alt": "스파비알 분당 정자점"}, {"src": "images/startup/branch-yeongdeungpo.jpg", "alt": "스파비알 영등포점"}],
+        "app": {
+          "eyebrow": "OPERATION APP · CHART B",
+          "title": ["베트남어로 바로 쓰는", "스파 운영 앱"],
+          "lead": "한국 매장에서 매일 쓰는 예약·고객 차트·계산 앱을 베트남어로 옮겼습니다. 직원은 베트남어로, 원장은 한국어로 같은 화면을 봅니다.",
+          "points": ["한국어 · 베트남어를 기기마다 골라 쓰기", "금액은 동(₫), 시간은 24시간 표기", "고객 설문·관리 기록도 베트남어로 고객 휴대폰에", "예약표 · 고객 차트 · 계산 · 재고 · 매출 분석"],
+          "shots": [
+            { "src": "images/startup/app/chartb-booking.jpg", "cap": "담당자별 예약표 · 예약을 누르면 바로 계산·차트·설문", "w": "wide" },
+            { "src": "images/startup/app/chartb-checkout.jpg", "cap": "계산 화면 · 동(₫) 금액, 횟수권·정액권 차감" },
+            { "src": "images/startup/app/chartb-customer.jpg", "cap": "고객 카드 · 결제·차트·예약 기록을 한곳에" },
+            { "src": "images/startup/app/chartb-mobile.jpg", "cap": "휴대폰 예약표", "w": "phone" },
+            { "src": "images/startup/app/chartb-survey.jpg", "cap": "고객 휴대폰으로 보내는 방문 전 설문", "w": "phone" }
+          ],
+          "note": "화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다."
+        },
         "meetStep": "화상으로 상황을 듣고 맞는 패키지를 제안합니다.",
         "contactText": "첫 진단 미팅은 무료입니다. 왓츠앱, 라인, 인스타그램 DM 중 편한 곳으로 메시지를 보내 주세요. 담당 원장이 직접 답장드립니다."
       }
@@ -2595,6 +2624,12 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const fig=f=>`<figure class="su-film${f.wide?' wide':''}"><video src="${esc(f.src)}" poster="${esc(f.poster)}" muted loop playsinline preload="none" ${f.sound?'controls':''} aria-label="${esc(f.title)}"></video><figcaption>${esc(f.title)}</figcaption></figure>`;
     return `<section class="su-films" id="su-films"><div class="wrap su-filmgrid"><div class="su-filmtxt"><div class="eyebrow">BRAND FILM</div><h2 class="su-h2">매장에서 실제로<br>이렇게 관리합니다</h2><p>영상 속 관리 순서와 손기술, 공간 연출까지 교육과 오픈 컨설팅에서 그대로 전해 드립니다.</p></div>${F.filter(f=>!f.wide).map(fig).join('')}</div>${F.some(f=>f.wide)?`<div class="wrap su-widegrid${F.filter(f=>f.wide).length===1?' one':''}">${F.filter(f=>f.wide).map(fig).join('')}</div>`:''}</section>`;
   }
+  // 운영관리 앱 화면 소개 (해외 · data.app 이 있을 때만)
+  function suApp(r){
+    const A=r.app; if(!A||!(A.shots||[]).length) return '';
+    const fig=x=>`<figure class="su-shot${x.w?' '+esc(x.w):''}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"><figcaption>${esc(x.cap)}</figcaption></figure>`;
+    return `<section class="su-appsec" id="su-app"><div class="wrap"><div class="su-apphead"><div><div class="eyebrow">${esc(A.eyebrow)}</div><h2 class="su-h2">${A.title.map(esc).join('<br>')}</h2><p class="sub">${esc(A.lead)}</p></div><ul class="su-apppts">${A.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="su-shots">${A.shots.map(fig).join('')}</div><p class="su-note">${esc(A.note)}</p><button type="button" class="su-ask" data-su-ask="C">앱 도입 상담하기 →</button></div></section>`;
+  }
   function suRail(id,eb,title,sub,items,tone){
     if(!(items||[]).length) return '';
     return `<section class="su-team${tone?' '+tone:''}" id="sec-${id}"><div class="wrap"><div class="su-teamhead"><div><div class="eyebrow">${esc(eb)}</div><h2 class="su-h2">${esc(title)}</h2><p class="sub">${esc(sub)}</p></div><div class="su-arrows"><button type="button" class="su-arr" data-su-scroll="-1" data-rail="${id}" aria-label="이전">←</button><button type="button" class="su-arr" data-su-scroll="1" data-rail="${id}" aria-label="다음">→</button></div></div><div class="su-rail" id="${id}" tabindex="0" aria-label="${esc(title)}">${items.map(t=>`<figure><img src="${esc(t.src)}" alt="${esc(t.alt)}" loading="lazy"></figure>`).join('')}</div></div></section>`;
@@ -2609,8 +2644,9 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const alt=r.key==='kr'?kakaoLink('카카오톡 상담하기',''):`<a href="mailto:${esc(S.startup.email)}?subject=${encodeURIComponent('BR ACADEMY Spa Startup Package')}">이메일 문의 · ${esc(S.startup.email)} <span aria-hidden="true">↗</span></a>`;
     return `<div class="su-page" data-region="${esc(r.key)}">
     <section class="su-hero" id="startup"><div class="wrap">${tabs}<div class="su-head"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${r.title.map(esc).join('<br>')}</h1>${(r.menus||[]).length?`<ul class="su-menus" lang="en">${r.menus.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}<div class="su-rule"></div><p class="su-lead">${esc(r.lead)} <strong>${esc(r.leadStrong)}</strong></p></div>${route}<p class="su-note">${esc(r.note)}</p></div></section>
-    <nav class="su-sub" aria-label="창업패키지 바로가기"><div class="wrap"><button type="button" data-su-jump="startup">패키지</button><button type="button" data-su-jump="su-choose">맞춤 추천</button><button type="button" data-su-jump="sec-suMenus">시그니처 메뉴</button><button type="button" data-su-jump="su-films">필름</button><button type="button" data-su-jump="su-case">사례</button><button type="button" data-su-jump="sec-suTeam">원장·매장</button><button type="button" class="go" data-su-jump="startup-contact">상담하기 ↓</button></div></nav>
+    <nav class="su-sub" aria-label="창업패키지 바로가기"><div class="wrap"><button type="button" data-su-jump="startup">패키지</button><button type="button" data-su-jump="su-choose">맞춤 추천</button>${r.app?'<button type="button" data-su-jump="su-app">운영 앱</button>':''}<button type="button" data-su-jump="sec-suMenus">시그니처 메뉴</button><button type="button" data-su-jump="su-films">필름</button><button type="button" data-su-jump="su-case">사례</button><button type="button" data-su-jump="sec-suTeam">원장·매장</button><button type="button" class="go" data-su-jump="startup-contact">상담하기 ↓</button></div></nav>
     <section class="su-choose" id="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p><button type="button" class="su-ask su-ask2" id="suAskRec" hidden>추천 패키지로 바로 상담하기 →</button></div></div></section>
+    ${suApp(r)}
     ${suRail('suMenus','SIGNATURE PROGRAMS','교육하는 시그니처 메뉴','스파비알·파크비알에서 실제로 운영하는 메뉴를 그대로 가르쳐 드립니다.',(r.key==='kr'?S.startup.menus:(S.startup.menusEn||S.startup.menus)),'alt')}
     ${suFilms()}
     <section class="su-case" id="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
