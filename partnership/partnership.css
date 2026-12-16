@@ -214,3 +214,12 @@ html[lang=ko] .gp-about h2{letter-spacing:-.06em}
 .gp-shot:not(.wide){grid-column:span 2}
 .gp-shot.phone{max-width:360px;justify-self:center;width:100%}
 @media(max-width:760px){.gp-shots-grid{grid-template-columns:1fr 1fr}.gp-shot.wide,.gp-shot:not(.wide):not(.phone){grid-column:span 2}.gp-shot.phone{grid-column:span 1}}
+
+/* 오픈 실적 (설해원 면역공방) */
+.gp-rec-sub{font-size:14px;color:var(--sub);margin-top:8px}
+.gp-rec{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.gp-rec figure{margin:0}
+.gp-rec figure.big{grid-column:span 2}
+.gp-rec img{display:block;width:100%;aspect-ratio:1920/904;object-fit:cover}
+.gp-rec figcaption{font-size:13px;color:var(--sub);padding-top:8px}
+@media(max-width:760px){.gp-rec{grid-template-columns:1fr}.gp-rec figure.big{grid-column:auto}}
