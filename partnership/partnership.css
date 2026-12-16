@@ -272,6 +272,4 @@ html[lang=ko] .gp-about h2{letter-spacing:-.06em}
 @media(max-width:760px){.gp-map.kr{min-width:0;margin-top:0}.gp-map.world{min-width:600px;margin-top:0}}
 .gp-pin.b{flex-direction:column;gap:4px;transform:translate(-50%,-6px);text-align:center}
 .gp-maps{align-items:center}
-.gp-rec.hannam{grid-template-columns:minmax(0,0.72fr) minmax(0,1.28fr)}
-.gp-rec.hannam img{aspect-ratio:auto;height:420px;object-fit:cover}
-@media(max-width:760px){.gp-rec.hannam{grid-template-columns:1fr}.gp-rec.hannam img{height:auto}}
+.gp-rec.hannam figure:first-child img{object-position:50% 45%}
