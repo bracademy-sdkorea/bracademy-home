@@ -56,9 +56,9 @@
         placesLabel: '오픈을 도운 곳', trainLabel: '교육을 진행한 곳',
         trainings: ['미국 하와이', '일본 도쿄', 'UAE 두바이', '베트남 호찌민', '베트남 하노이', '태국 방콕', '캐나다 몬트리올', '서울 잠실', '부산'],
         places: ['서울 청담', '서울 청담', '서울 영등포', '서울 노원', '서울 한남', '서울 잠실', '분당 정자', '인천 송도', '제주', '강원 양양', '베트남 하노이'],
-        map: { open: '오픈 지원', train: '교육', krTitle: '대한민국 · 오픈 지원 10곳', krNote: '서울: 청담 2곳 · 영등포 · 노원 · 한남 · 잠실(오픈·교육)',
-          names: { korea: ['대한민국', '오픈 10곳'], tokyo: ['도쿄', ''], hanoi: ['하노이', '오픈 · 교육'], hcmc: ['호찌민', ''], bangkok: ['방콕', ''], dubai: ['두바이', ''],
-            seoul: ['서울 6곳', ''], bundang: ['분당 정자', ''], songdo: ['인천 송도', ''], yangyang: ['강원 양양', ''], jeju: ['제주', ''], busan: ['부산', '교육'] } },
+        map: { open: '오픈 지원', train: '교육', krTitle: '대한민국 · 오픈 지원 9곳', krNote: '서울: 청담 2곳 · 영등포 · 노원 · 한남 · 잠실(오픈·교육)',
+          names: { korea: ['대한민국', '오픈 9곳'], tokyo: ['도쿄', ''], shanghai: ['상하이', ''], romania: ['루마니아', ''], hanoi: ['하노이', '오픈 · 교육'], hcmc: ['호찌민', ''], bangkok: ['방콕', ''], dubai: ['두바이', ''],
+            seoul: ['서울 6곳', ''], bundang: ['분당 정자', ''], songdo: ['인천 송도', ''], yangyang: ['강원 양양', '교육'], jeju: ['제주', ''], busan: ['부산', '교육'] } },
         cases: [{ title: '면역공방 청담 본점', sub: '서울 청담 · 브랜드 필름' }, { title: '설해원 면역공방', sub: '강원 양양', caps: ['파우더룸', '스파 부스', '스파 부스 복도'] }] },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
@@ -144,9 +144,9 @@
         placesLabel: 'Openings we supported', trainLabel: 'Where we have trained',
         trainings: ['Hawaii, USA', 'Tokyo, Japan', 'Dubai, UAE', 'Ho Chi Minh City, Vietnam', 'Hanoi, Vietnam', 'Bangkok, Thailand', 'Montreal, Canada', 'Jamsil, Seoul', 'Busan'],
         places: ['Cheongdam, Seoul', 'Cheongdam, Seoul', 'Yeongdeungpo, Seoul', 'Nowon, Seoul', 'Hannam, Seoul', 'Jamsil, Seoul', 'Jeongja, Bundang', 'Songdo, Incheon', 'Jeju', 'Yangyang, Gangwon', 'Hanoi, Vietnam'],
-        map: { open: 'Opening support', train: 'Training', krTitle: 'Korea · 10 openings', krNote: 'Seoul: Cheongdam (2) · Yeongdeungpo · Nowon · Hannam · Jamsil (opening & training)',
-          names: { korea: ['Korea', '10 openings'], tokyo: ['Tokyo', ''], hanoi: ['Hanoi', 'Opening · training'], hcmc: ['Ho Chi Minh City', ''], bangkok: ['Bangkok', ''], dubai: ['Dubai', ''],
-            seoul: ['Seoul · 6', ''], bundang: ['Jeongja, Bundang', ''], songdo: ['Songdo, Incheon', ''], yangyang: ['Yangyang', ''], jeju: ['Jeju', ''], busan: ['Busan', 'Training'] } },
+        map: { open: 'Opening support', train: 'Training', krTitle: 'Korea · 9 openings', krNote: 'Seoul: Cheongdam (2) · Yeongdeungpo · Nowon · Hannam · Jamsil (opening & training)',
+          names: { korea: ['Korea', '9 openings'], tokyo: ['Tokyo', ''], shanghai: ['Shanghai', ''], romania: ['Romania', ''], hanoi: ['Hanoi', 'Opening · training'], hcmc: ['Ho Chi Minh City', ''], bangkok: ['Bangkok', ''], dubai: ['Dubai', ''],
+            seoul: ['Seoul · 6', ''], bundang: ['Jeongja, Bundang', ''], songdo: ['Songdo, Incheon', ''], yangyang: ['Yangyang', 'Training'], jeju: ['Jeju', ''], busan: ['Busan', 'Training'] } },
         cases: [{ title: 'Myeonyeok Gongbang Cheongdam Flagship', sub: 'Cheongdam, Seoul · Brand film' }, { title: 'Myeonyeok Gongbang at Seolhaewon', sub: 'Yangyang, Gangwon', caps: ['Powder room', 'Spa booths', 'Spa booth corridor'] }] },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
@@ -232,9 +232,9 @@
         placesLabel: 'Hỗ trợ khai trương', trainLabel: 'Nơi chúng tôi đã đào tạo',
         trainings: ['Hawaii, Mỹ', 'Tokyo, Nhật Bản', 'Dubai, UAE', 'TP. Hồ Chí Minh, Việt Nam', 'Hà Nội, Việt Nam', 'Bangkok, Thái Lan', 'Montreal, Canada', 'Jamsil, Seoul', 'Busan'],
         places: ['Cheongdam, Seoul', 'Cheongdam, Seoul', 'Yeongdeungpo, Seoul', 'Nowon, Seoul', 'Hannam, Seoul', 'Jamsil, Seoul', 'Jeongja, Bundang', 'Songdo, Incheon', 'Jeju', 'Yangyang, Gangwon', 'Hà Nội, Việt Nam'],
-        map: { open: 'Hỗ trợ khai trương', train: 'Đào tạo', krTitle: 'Hàn Quốc · 10 spa khai trương', krNote: 'Seoul: Cheongdam (2) · Yeongdeungpo · Nowon · Hannam · Jamsil (khai trương & đào tạo)',
-          names: { korea: ['Hàn Quốc', '10 spa khai trương'], tokyo: ['Tokyo', ''], hanoi: ['Hà Nội', 'Khai trương · đào tạo'], hcmc: ['TP. Hồ Chí Minh', ''], bangkok: ['Bangkok', ''], dubai: ['Dubai', ''],
-            seoul: ['Seoul · 6', ''], bundang: ['Jeongja, Bundang', ''], songdo: ['Songdo, Incheon', ''], yangyang: ['Yangyang', ''], jeju: ['Jeju', ''], busan: ['Busan', 'Đào tạo'] } },
+        map: { open: 'Hỗ trợ khai trương', train: 'Đào tạo', krTitle: 'Hàn Quốc · 9 spa khai trương', krNote: 'Seoul: Cheongdam (2) · Yeongdeungpo · Nowon · Hannam · Jamsil (khai trương & đào tạo)',
+          names: { korea: ['Hàn Quốc', '9 spa khai trương'], tokyo: ['Tokyo', ''], shanghai: ['Thượng Hải', ''], romania: ['Romania', ''], hanoi: ['Hà Nội', 'Khai trương · đào tạo'], hcmc: ['TP. Hồ Chí Minh', ''], bangkok: ['Bangkok', ''], dubai: ['Dubai', ''],
+            seoul: ['Seoul · 6', ''], bundang: ['Jeongja, Bundang', ''], songdo: ['Songdo, Incheon', ''], yangyang: ['Yangyang', 'Đào tạo'], jeju: ['Jeju', ''], busan: ['Busan', 'Đào tạo'] } },
         cases: [{ title: 'Myeonyeok Gongbang Cheongdam (cơ sở chính)', sub: 'Cheongdam, Seoul · Phim thương hiệu' }, { title: 'Myeonyeok Gongbang tại Seolhaewon', sub: 'Yangyang, Gangwon', caps: ['Phòng trang điểm', 'Khu spa riêng', 'Hành lang khu spa'] }] },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
@@ -301,14 +301,14 @@
     }
   };
 
-  // 오픈 실적 지도 — 아시아 + 한국 확대 (svg 위 % 좌표 · 점: open = 오픈 지원(+교육), train = 교육 · 이름표: r 오른쪽 · l 왼쪽 · t 위)
+  // 오픈 실적 지도 — 아시아 + 한국 확대 (svg 위 % 좌표 · 점: open = 오픈 지원(+교육), train = 교육 · 이름표: r 오른쪽 · l 왼쪽 · t 위 · b 아래)
   var MAP = {
-    world: { src: '/images/partnership/asia.svg', ratio: '900 / 459',
-      pts: { korea: [80.69, 18.08], tokyo: [92.83, 19.83], hanoi: [59.66, 48.02], hcmc: [60.45, 67.73], bangkok: [54.41, 62.02], dubai: [10.07, 40] },
-      marks: [['korea', 'open', 'l'], ['tokyo', 'train', 'r'], ['hanoi', 'open', 'r'], ['hcmc', 'train', 'r'], ['bangkok', 'train', 'l'], ['dubai', 'train', 'r']] },
+    world: { src: '/images/partnership/asia.svg', ratio: '900 / 433',
+      pts: { korea: [85.19, 30.31], tokyo: [94.5, 31.73], shanghai: [80.8, 38.7], hanoi: [69.06, 54.64], hcmc: [69.67, 70.66], bangkok: [65.04, 66.02], dubai: [31.03, 48.12], romania: [9.1, 18.08] },
+      marks: [['korea', 'open', 'l'], ['tokyo', 'train', 'b'], ['shanghai', 'train', 'b'], ['hanoi', 'open', 'r'], ['hcmc', 'train', 'r'], ['bangkok', 'train', 'l'], ['dubai', 'train', 'r'], ['romania', 'train', 'r']] },
     korea: { src: '/images/partnership/korea.svg', ratio: '360 / 460',
       pts: { seoul: [25.13, 23.72], bundang: [26.99, 26.89], songdo: [19.21, 26.55], yangyang: [52.52, 15.01], jeju: [17.18, 90.87], busan: [60.13, 62.67] },
-      marks: [['seoul', 'open', 't'], ['bundang', 'open', 'r'], ['songdo', 'open', 'l'], ['yangyang', 'open', 'r'], ['jeju', 'open', 'r'], ['busan', 'train', 'r']] }
+      marks: [['seoul', 'open', 't'], ['bundang', 'open', 'r'], ['songdo', 'open', 'b'], ['yangyang', 'train', 'r'], ['jeju', 'open', 'r'], ['busan', 'train', 'r']] }
   };
 
   var CONTACT = {
