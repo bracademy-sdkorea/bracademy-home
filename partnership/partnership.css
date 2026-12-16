@@ -257,3 +257,16 @@ html[lang=ko] .gp-about h2{letter-spacing:-.06em}
 @media(max-width:760px){.gp-map{margin-top:24px;min-width:640px}.gp-mapwrap{overflow-x:auto}.gp-pin b{font-size:11px}.gp-pin b small{font-size:10px}}
 .gp-mapwrap{margin-top:36px}.gp-mapwrap .gp-map{margin-top:0}
 @media(max-width:760px){.gp-mapwrap{overflow-x:auto;margin:24px -20px 0;padding:0 20px 6px}}
+/* 지도 v2: 아시아 + 한국 확대 */
+.gp-maps{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:36px}
+.gp-maps .gp-mapwrap{margin-top:0}
+.gp-krbox{background:#fff;border:1px solid var(--line);padding:16px 12px 8px}
+.gp-krt{font-size:13px;color:var(--deep,#4a3a30);font-weight:500;padding:0 4px 4px}
+.gp-pin.t{flex-direction:column-reverse;gap:4px;transform:translate(-50%,calc(-100% + 6px));text-align:center}
+.gp-pin.t b small{max-width:150px;white-space:normal}
+.gp-map.kr .gp-pin b{font-size:12px}
+.gp-map-legend{position:static;margin-top:14px}
+.gp-map-kr{display:none}
+@media(max-width:760px){.gp-maps{grid-template-columns:1fr}.gp-map.world{min-width:600px}.gp-krbox{max-width:360px;margin:0 auto;width:100%}}
+.gp-krnote{font-size:12px;line-height:1.6;color:var(--sub);margin:6px 4px 4px}
+@media(max-width:760px){.gp-map.kr{min-width:0;margin-top:0}.gp-map.world{min-width:600px;margin-top:0}}
