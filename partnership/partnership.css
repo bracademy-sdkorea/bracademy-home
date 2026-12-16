@@ -273,3 +273,11 @@ html[lang=ko] .gp-about h2{letter-spacing:-.06em}
 .gp-pin.b{flex-direction:column;gap:4px;transform:translate(-50%,-6px);text-align:center}
 .gp-maps{align-items:center}
 .gp-rec.hannam figure:first-child img{object-position:50% 45%}
+/* 지도 두 개 같은 결: 같은 흰 상자 · 같은 땅색 · 같은 글자 */
+.gp-maps{align-items:stretch}
+.gp-mapbox{background:#fff;border:1px solid var(--line);padding:16px 12px 10px;display:flex;flex-direction:column}
+.gp-mapbox .gp-map{margin:8px 0 0;min-width:0}
+.gp-mapbox .gp-map.world{margin-top:auto;margin-bottom:auto}
+.gp-map.kr .gp-pin b{font-size:13px}
+@media(max-width:760px){.gp-maps{grid-template-columns:1fr}.gp-map.world{min-width:0}.gp-mapbox .gp-pin b{font-size:11px}.gp-mapbox .gp-pin b small{font-size:10px}.gp-krbox{max-width:none}}
+@media(max-width:760px){.gp-map.world .gp-pin b small{display:none}}

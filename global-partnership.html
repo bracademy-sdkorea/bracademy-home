@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/partnership/partnership.css?v=20261216l">
-<script src="/partnership/content.js?v=20261216l"></script>
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261216m">
+<script src="/partnership/content.js?v=20261216m"></script>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -96,7 +96,7 @@
           var pins = function (M) { return M.marks.map(function (m) { var p = M.pts[m[0]], n = R.map.names[m[0]];
             return '<span class="gp-pin ' + m[1] + ' ' + m[2] + '" style="left:' + p[0] + '%;top:' + p[1] + '%"><i></i><b>' + esc(n[0]) + (n[1] ? '<small>' + esc(n[1]) + '</small>' : '') + '</b></span>'; }).join(''); };
           var fig = function (M, cls) { return '<figure class="gp-map ' + cls + '" style="aspect-ratio:' + M.ratio + '"><img src="' + M.src + '" alt="" aria-hidden="true">' + pins(M) + '</figure>'; };
-          return '<div class="gp-maps"><div class="gp-mapwrap">' + fig(G.MAP.world, 'world') + '</div><div class="gp-krbox"><div class="gp-krt">' + esc(R.map.krTitle) + '</div>' + fig(G.MAP.korea, 'kr') + (R.map.krNote ? '<p class="gp-krnote">' + esc(R.map.krNote) + '</p>' : '') + '</div></div>' +
+          return '<div class="gp-maps"><div class="gp-mapbox"><div class="gp-krt">' + esc(R.map.wTitle || '') + '</div>' + fig(G.MAP.world, 'world') + '</div><div class="gp-krbox"><div class="gp-krt">' + esc(R.map.krTitle) + '</div>' + fig(G.MAP.korea, 'kr') + (R.map.krNote ? '<p class="gp-krnote">' + esc(R.map.krNote) + '</p>' : '') + '</div></div>' +
             '<div class="gp-map-legend"><span class="open"><i></i>' + esc(R.map.open) + '</span><span class="train"><i></i>' + esc(R.map.train) + '</span></div>';
         })() +
         R.cases.map(function (c) { var im = G.IMG.record[c.imgs] || [];
