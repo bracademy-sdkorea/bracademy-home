@@ -111,7 +111,7 @@ function partnerPage({ lang, partner: D, base }) {
   const names = L.plans.names;
   const plans = names.map((n, i) => {
     const p = D.prices[i];
-    const rec = D.recommend === i;
+    const rec = D.recommend != null && D.recommend === i;
     return `<article class="pp-plan${rec ? ' rec' : ''}"><div class="pn">PLAN 0${i + 1} · ${esc(n[0])}${rec ? `<span class="pp-rec">${esc(X.rec)}</span>` : ''}</div><div class="pt">${esc(n[1])}</div>
 <div class="amt">${esc(p.amount)}<small>${esc(X.perYear)}</small></div><div class="mo">${p.monthly ? esc(X.monthly.replace('{x}', p.monthly)) : ''}</div>
 <ul>${X.planBullets[i].map(b => `<li>${esc(b)}</li>`).join('')}</ul></article>`;
@@ -127,17 +127,17 @@ function partnerPage({ lang, partner: D, base }) {
   <div class="pp-prep"><b>${esc(X.prepared)}</b><span>${esc(X.meta)}</span></div>
   <div class="pp-intro"><p>${esc(X.intro)}</p><p class="pp-status">${esc(X.status)}</p></div>
 </div></section>
-<section class="gp-sec stone" id="plans"><div class="wrap">
-  <div class="gp-head"><div><div class="eyebrow">${esc(X.plansEyebrow)}</div><h2>${esc(X.plansTitle)}</h2></div><p>${esc(L.plans.note)}</p></div>
-  <div class="pp-plans">${plans}</div>
-  <h3 class="pp-h3">${esc(X.compareTitle)}</h3>
-  ${table}
-</div></section>
-<section class="gp-sec paper" id="services"><div class="wrap">
+<section class="gp-sec stone" id="services"><div class="wrap">
   <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc)}</p></div>
   <ul class="pp-add">${addOns}</ul>
   <h3 class="pp-h3">${esc(X.condTitle)}</h3>
   <ul class="pp-cond">${X.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+</div></section>
+<section class="gp-sec paper" id="plans"><div class="wrap">
+  <div class="gp-head"><div><div class="eyebrow">${esc(X.plansEyebrow)}</div><h2>${esc(X.plansTitle)}</h2></div><p>${esc(X.plansNote || L.plans.note)}</p></div>
+  <div class="pp-plans">${plans}</div>
+  <h3 class="pp-h3">${esc(X.compareTitle)}</h3>
+  ${table}
 </div></section>
 <section class="gp-sec" id="terms"><div class="wrap pp-two">
   <div><div class="eyebrow">${esc(X.termsEyebrow)}</div><h2 class="pp-h3" style="margin-top:14px">${esc(X.termsTitle)}</h2></div>
