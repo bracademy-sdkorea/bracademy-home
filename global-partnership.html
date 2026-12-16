@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/partnership/partnership.css?v=20261216b">
-<script src="/partnership/content.js?v=20261216b"></script>
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261216c">
+<script src="/partnership/content.js?v=20261216c"></script>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -88,9 +88,15 @@
     '<section class="gp-sec paper" id="about"><div class="wrap gp-about"><div><div class="eyebrow">' + esc(A.eyebrow) + '</div><h2>' + esc(A.title) + '</h2></div>' +
       '<div><p>' + esc(A.p1) + '</p><p>' + esc(A.p2) + '</p><ol class="gp-journey">' + A.journey.map(function (j, i) { return '<li' + (i === 2 ? ' class="on"' : '') + '><span>' + j[0] + '</span><b lang="en">' + j[1] + '</b><em>' + esc(j[2]) + '</em></li>'; }).join('') + '</ol><p class="gp-journey-note">' + esc(A.journeyNote) + '</p></div></div></section>' +
 
-    // 오픈 실적 · 설해원 면역공방 (사진)
-    (L.record ? '<section class="gp-sec" id="record"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(L.record.eyebrow) + '</div><h2>' + esc(L.record.title) + '</h2><div class="gp-rec-sub">' + esc(L.record.sub) + '</div></div><p>' + esc(L.record.p) + '</p></div>' +
-      '<div class="gp-rec">' + G.IMG.record.map(function (src, i) { return '<figure' + (i === 0 ? ' class="big"' : '') + '><img src="' + src + '" alt="' + esc(L.record.title + ' · ' + L.record.caps[i]) + '" loading="lazy"><figcaption>' + esc(L.record.caps[i]) + '</figcaption></figure>'; }).join('') + '</div></div></section>' : '') +
+    // 오픈 실적 · 지역 목록 + 면역공방 청담 본점(영상) + 설해원(사진)
+    (L.record ? (function (R) {
+      var c1 = R.cases[0], c2 = R.cases[1], V = G.IMG.recordVideo;
+      return '<section class="gp-sec" id="record"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2>' + esc(R.title) + '</h2></div><p>' + esc(R.p) + '</p></div>' +
+        '<ul class="gp-places">' + R.places.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<div class="gp-case"><div class="gp-case-h"><b>' + esc(c1.title) + '</b><span>' + esc(c1.sub) + '</span></div><video class="gp-rec-vid" src="' + V.src + '" poster="' + V.poster + '" muted loop playsinline autoplay preload="metadata" aria-label="' + esc(c1.title) + '"></video></div>' +
+        '<div class="gp-case"><div class="gp-case-h"><b>' + esc(c2.title) + '</b><span>' + esc(c2.sub) + '</span></div><div class="gp-rec">' + G.IMG.record.map(function (src, i) { return '<figure' + (i === 0 ? ' class="big"' : '') + '><img src="' + src + '" alt="' + esc(c2.title + ' · ' + c2.caps[i]) + '" loading="lazy"><figcaption>' + esc(c2.caps[i]) + '</figcaption></figure>'; }).join('') + '</div></div>' +
+        '</div></section>';
+    })(L.record) : '') +
 
     '<section class="gp-sec" id="services"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(S.eyebrow) + '</div><h2>' + esc(S.title) + '</h2></div><p>' + esc(S.desc) + '</p></div>' + svc + shots + '</div></section>' +
 

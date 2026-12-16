@@ -223,3 +223,11 @@ html[lang=ko] .gp-about h2{letter-spacing:-.06em}
 .gp-rec img{display:block;width:100%;aspect-ratio:1920/904;object-fit:cover}
 .gp-rec figcaption{font-size:13px;color:var(--sub);padding-top:8px}
 @media(max-width:760px){.gp-rec{grid-template-columns:1fr}.gp-rec figure.big{grid-column:auto}}
+.gp-places{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.gp-places li{border:1px solid var(--line);background:#fff;padding:7px 14px;font-size:13px;color:var(--ink)}
+.gp-case{margin-top:48px}
+.gp-case-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.gp-case-h b{font:400 20px/1.4 var(--serif);color:var(--deep)}
+.gp-case-h span{font-size:13px;color:var(--sub)}
+.gp-case .gp-rec{margin-top:16px}
+.gp-rec-vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:16px;background:#e1d8cc}
