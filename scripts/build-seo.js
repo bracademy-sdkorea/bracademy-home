@@ -234,8 +234,8 @@ for (const pg of pages) {
 
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [...pages.map(p => p.url), ORIGIN + '/global-partnership', ORIGIN + '/apply'].map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n') +
+  [...pages.map(p => p.url), ORIGIN + '/apply'] /* /global-partnership 은 링크로만 공개 (사이트맵 제외) */.map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? '1.0' : '0.8'}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /partners/\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /partners/\nDisallow: /global-partnership\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
 console.log(`SEO build: ${pages.length} pages → dist/ (${pages.map(p => '/' + p.file.replace(/(index)?\.html$/, '')).join(', ')})`);

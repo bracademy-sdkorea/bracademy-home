@@ -11,7 +11,7 @@
 - index.html의 `<!--SEO:HEAD-->`, `<!--SEO:BODY-->` 표시는 지우지 마세요.
 
 ## 글로벌 파트너십 (2026-12)
-- 공개 페이지: `/global-partnership` → `global-partnership.html` (문구: `partnership/content.js`, 디자인: `partnership/partnership.css`, 한국어·영어·베트남어)
+- 링크로만 공개하는 페이지(홈·메뉴·검색·사이트맵에 안 나옴, noindex): `/global-partnership` → `global-partnership.html` (문구: `partnership/content.js`, 디자인: `partnership/partnership.css`, 한국어·영어·베트남어)
 - 홈 섹션: index.html `partnershipHomeHTML()` (창업패키지 소개 바로 아래), 하단 바로가기 '글로벌 파트너십'
 - 파트너 전용 비공개 페이지: `/partners/momora` → 서버 함수 `api/partner.js`가 접속 코드 확인 후 `private/partners/momora.js` 내용을 보여 줌
   - 접속 코드: Vercel 환경변수 `PARTNER_PASS_MOMORA` (없으면 페이지가 잠김). 코드를 바꾸면 기존 접속은 모두 풀림
