@@ -54,6 +54,8 @@
         facts: [['2014', '한국에서 직접 스파 운영을 시작한 해'], ['3', '서울·분당의 스파비알·파크비알 매장'], ['12', '오픈을 지원한 매장']]
       },
       record: { eyebrow: 'OPENING RECORD', title: '오픈을 함께한 매장', p: 'BR ACADEMY 원장들이 오픈 준비를 도운 매장들입니다. 공간 동선, 운영 인력, 메뉴와 서비스 흐름처럼 문을 열기까지 필요한 부분을 함께 준비했습니다.',
+        placesLabel: '오픈을 도운 곳', trainLabel: '교육을 진행한 곳',
+        trainings: ['미국 하와이', '일본 도쿄', 'UAE 두바이', '베트남 호찌민', '베트남 하노이', '태국 방콕', '캐나다 몬트리올', '서울 잠실', '부산'],
         places: ['서울 청담', '서울 청담', '서울 영등포', '서울 노원', '서울 한남', '서울 잠실', '분당 정자', '인천 송도', '제주', '강원 양양', '베트남 하노이'],
         cases: [{ title: '면역공방 청담 본점', sub: '서울 청담 · 브랜드 필름' }, { title: '설해원 면역공방', sub: '강원 양양', caps: ['파우더룸', '스파 부스', '스파 부스 복도'] }] },
       about: {
@@ -137,6 +139,8 @@
         facts: [['2014', 'The year we began running our own spas in Korea'], ['3', 'SPA BR and PARC BR locations in Seoul and Bundang'], ['12', 'Spas we have helped open']]
       },
       record: { eyebrow: 'OPENING RECORD', title: 'Spas we have helped open', p: 'Spas our directors have helped prepare for opening — working together on space flow, staffing, menus and the service journey, everything needed before the doors open.',
+        placesLabel: 'Openings we supported', trainLabel: 'Where we have trained',
+        trainings: ['Hawaii, USA', 'Tokyo, Japan', 'Dubai, UAE', 'Ho Chi Minh City, Vietnam', 'Hanoi, Vietnam', 'Bangkok, Thailand', 'Montreal, Canada', 'Jamsil, Seoul', 'Busan'],
         places: ['Cheongdam, Seoul', 'Cheongdam, Seoul', 'Yeongdeungpo, Seoul', 'Nowon, Seoul', 'Hannam, Seoul', 'Jamsil, Seoul', 'Jeongja, Bundang', 'Songdo, Incheon', 'Jeju', 'Yangyang, Gangwon', 'Hanoi, Vietnam'],
         cases: [{ title: 'Myeonyeok Gongbang Cheongdam Flagship', sub: 'Cheongdam, Seoul · Brand film' }, { title: 'Myeonyeok Gongbang at Seolhaewon', sub: 'Yangyang, Gangwon', caps: ['Powder room', 'Spa booths', 'Spa booth corridor'] }] },
       about: {
@@ -220,6 +224,8 @@
         facts: [['2014', 'Năm chúng tôi bắt đầu tự vận hành spa tại Hàn Quốc'], ['3', 'Cơ sở SPA BR và PARC BR tại Seoul và Bundang'], ['12', 'Spa đã được chúng tôi hỗ trợ khai trương']]
       },
       record: { eyebrow: 'OPENING RECORD', title: 'Các spa chúng tôi đã đồng hành khai trương', p: 'Các spa mà đội ngũ giám đốc của BR ACADEMY đã hỗ trợ chuẩn bị khai trương — cùng làm luồng di chuyển, nhân sự, thực đơn dịch vụ và trải nghiệm khách hàng, mọi thứ cần thiết trước ngày mở cửa.',
+        placesLabel: 'Hỗ trợ khai trương', trainLabel: 'Nơi chúng tôi đã đào tạo',
+        trainings: ['Hawaii, Mỹ', 'Tokyo, Nhật Bản', 'Dubai, UAE', 'TP. Hồ Chí Minh, Việt Nam', 'Hà Nội, Việt Nam', 'Bangkok, Thái Lan', 'Montreal, Canada', 'Jamsil, Seoul', 'Busan'],
         places: ['Cheongdam, Seoul', 'Cheongdam, Seoul', 'Yeongdeungpo, Seoul', 'Nowon, Seoul', 'Hannam, Seoul', 'Jamsil, Seoul', 'Jeongja, Bundang', 'Songdo, Incheon', 'Jeju', 'Yangyang, Gangwon', 'Hà Nội, Việt Nam'],
         cases: [{ title: 'Myeonyeok Gongbang Cheongdam (cơ sở chính)', sub: 'Cheongdam, Seoul · Phim thương hiệu' }, { title: 'Myeonyeok Gongbang tại Seolhaewon', sub: 'Yangyang, Gangwon', caps: ['Phòng trang điểm', 'Khu spa riêng', 'Hành lang khu spa'] }] },
       about: {

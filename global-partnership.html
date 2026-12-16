@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/partnership/partnership.css?v=20261216c">
-<script src="/partnership/content.js?v=20261216c"></script>
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261216d">
+<script src="/partnership/content.js?v=20261216d"></script>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -92,7 +92,8 @@
     (L.record ? (function (R) {
       var c1 = R.cases[0], c2 = R.cases[1], V = G.IMG.recordVideo;
       return '<section class="gp-sec" id="record"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2>' + esc(R.title) + '</h2></div><p>' + esc(R.p) + '</p></div>' +
-        '<ul class="gp-places">' + R.places.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<div class="gp-plgrp"><span>' + esc(R.placesLabel) + '</span><ul class="gp-places">' + R.places.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        (R.trainings ? '<div class="gp-plgrp"><span>' + esc(R.trainLabel) + '</span><ul class="gp-places train">' + R.trainings.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
         '<div class="gp-case"><div class="gp-case-h"><b>' + esc(c1.title) + '</b><span>' + esc(c1.sub) + '</span></div><video class="gp-rec-vid" src="' + V.src + '" poster="' + V.poster + '" muted loop playsinline autoplay preload="metadata" aria-label="' + esc(c1.title) + '"></video></div>' +
         '<div class="gp-case"><div class="gp-case-h"><b>' + esc(c2.title) + '</b><span>' + esc(c2.sub) + '</span></div><div class="gp-rec">' + G.IMG.record.map(function (src, i) { return '<figure' + (i === 0 ? ' class="big"' : '') + '><img src="' + src + '" alt="' + esc(c2.title + ' · ' + c2.caps[i]) + '" loading="lazy"><figcaption>' + esc(c2.caps[i]) + '</figcaption></figure>'; }).join('') + '</div></div>' +
         '</div></section>';
