@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/partnership/partnership.css?v=20261216e">
-<script src="/partnership/content.js?v=20261216e"></script>
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261216f">
+<script src="/partnership/content.js?v=20261216f"></script>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -92,8 +92,12 @@
     (L.record ? (function (R) {
       var c2 = R.cases[1];
       return '<section class="gp-sec" id="record"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(R.eyebrow) + '</div><h2>' + esc(R.title) + '</h2></div><p>' + esc(R.p) + '</p></div>' +
-        '<div class="gp-plgrp"><span>' + esc(R.placesLabel) + '</span><ul class="gp-places">' + R.places.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-        (R.trainings ? '<div class="gp-plgrp"><span>' + esc(R.trainLabel) + '</span><ul class="gp-places train">' + R.trainings.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        // 지도: 꽉 찬 점 = 오픈 지원(+교육), 빈 점 = 교육. 누를 것 없이 보기만 하는 그림
+        '<div class="gp-mapwrap"><figure class="gp-map" style="aspect-ratio:' + G.MAP.ratio + '"><img src="' + G.MAP.src + '" alt="" aria-hidden="true">' +
+          G.MAP.marks.map(function (m) { var p = G.MAP.pts[m[0]], n = R.map.names[m[0]];
+            return '<span class="gp-pin ' + m[1] + ' ' + m[2] + '" style="left:' + p[0] + '%;top:' + p[1] + '%"><i></i><b>' + esc(n[0]) + (n[1] ? '<small>' + esc(n[1]) + '</small>' : '') + '</b></span>'; }).join('') +
+          '<figcaption class="gp-map-legend"><span class="open"><i></i>' + esc(R.map.open) + '</span><span class="train"><i></i>' + esc(R.map.train) + '</span></figcaption></figure></div>' +
+        '<p class="gp-map-kr">' + esc(R.map.korea) + '</p>' +
         '<div class="gp-case"><div class="gp-case-h"><b>' + esc(c2.title) + '</b><span>' + esc(c2.sub) + '</span></div><div class="gp-rec">' + G.IMG.record.map(function (src, i) { return '<figure' + (i === 0 ? ' class="big"' : '') + '><img src="' + src + '" alt="' + esc(c2.title + ' · ' + c2.caps[i]) + '" loading="lazy"><figcaption>' + esc(c2.caps[i]) + '</figcaption></figure>'; }).join('') + '</div></div>' +
         '</div></section>';
     })(L.record) : '') +
