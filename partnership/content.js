@@ -11,8 +11,7 @@
     advisory: '/images/practice-3.jpg',
     digital: '/images/startup/app/chartb-booking.jpg',   // 베트남어 화면 (예시 데이터)
     development: '/images/startup/pkg-d-protocol.jpg',
-    record: ['/images/partnership/seolhaewon-powder-room.jpg', '/images/partnership/seolhaewon-spa-booth.jpg', '/images/partnership/seolhaewon-spa-hall.jpg'],
-    recordVideo: { src: '/images/partnership/mygb-cheongdam-loop.mp4', poster: '/images/partnership/mygb-cheongdam-poster.jpg' }
+    record: ['/images/partnership/seolhaewon-powder-room.jpg', '/images/partnership/seolhaewon-spa-booth.jpg', '/images/partnership/seolhaewon-spa-hall.jpg']
   };
 
   // 플랜 비교표: [그룹, 항목키, ADVISORY, DIGITAL, INTEGRATED]
