@@ -49,7 +49,7 @@
         btn1: '파트너십 문의하기', btn2: '플랜 비교 보기',
         caption: 'PARC BR · CHEONGDAM, SEOUL',
         imgAlt: '파크비알 청담 매장 외관',
-        facts: [['2014', '한국에서 직접 스파 운영을 시작한 해'], ['3', '서울·분당의 스파비알·파크비알 매장'], ['4', '교육 · 자문 · 디지털 · 사업 확장 지원 영역']]
+        facts: [['2014', '한국에서 직접 스파 운영을 시작한 해'], ['3', '서울·분당의 스파비알·파크비알 매장'], ['12', '오픈을 지원한 매장']]
       },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
@@ -129,7 +129,7 @@
         btn1: 'Partnership Inquiry', btn2: 'Compare Plans',
         caption: 'PARC BR · CHEONGDAM, SEOUL',
         imgAlt: 'PARC BR Cheongdam spa exterior',
-        facts: [['2014', 'The year we began running our own spas in Korea'], ['3', 'SPA BR and PARC BR locations in Seoul and Bundang'], ['4', 'Areas of support: training, advisory, digital and expansion']]
+        facts: [['2014', 'The year we began running our own spas in Korea'], ['3', 'SPA BR and PARC BR locations in Seoul and Bundang'], ['12', 'Spas we have helped open']]
       },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
@@ -209,7 +209,7 @@
         btn1: 'Liên hệ hợp tác', btn2: 'So sánh các gói',
         caption: 'PARC BR · CHEONGDAM, SEOUL',
         imgAlt: 'Mặt tiền PARC BR Cheongdam',
-        facts: [['2014', 'Năm chúng tôi bắt đầu tự vận hành spa tại Hàn Quốc'], ['3', 'Cơ sở SPA BR và PARC BR tại Seoul và Bundang'], ['4', 'Lĩnh vực hỗ trợ: đào tạo, tư vấn, số hóa và mở rộng']]
+        facts: [['2014', 'Năm chúng tôi bắt đầu tự vận hành spa tại Hàn Quốc'], ['3', 'Cơ sở SPA BR và PARC BR tại Seoul và Bundang'], ['12', 'Spa đã được chúng tôi hỗ trợ khai trương']]
       },
       about: {
         eyebrow: 'WHY PARTNERSHIP',
