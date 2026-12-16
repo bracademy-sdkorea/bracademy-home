@@ -53,7 +53,7 @@
         imgAlt: '파크비알 청담 매장 외관',
         facts: [['2014', '한국에서 직접 스파 운영을 시작한 해'], ['3', '서울·분당의 스파비알·파크비알 매장'], ['12', '오픈을 지원한 매장']]
       },
-      record: { eyebrow: 'OPENING RECORD', title: '오픈을 함께한 매장', p: '김수진 대표가 (주)면역공방 COO와 스파비알·파크비알 대표로 일하며 오픈을 이끈 매장들입니다. 공간 동선, 운영 인력, 서비스 흐름을 오픈 단계부터 함께 설계했습니다.',
+      record: { eyebrow: 'OPENING RECORD', title: '오픈을 함께한 매장', p: 'BR ACADEMY 원장들이 오픈 준비를 도운 매장들입니다. 공간 동선, 운영 인력, 메뉴와 서비스 흐름처럼 문을 열기까지 필요한 부분을 함께 준비했습니다.',
         places: ['서울 청담', '서울 청담', '서울 영등포', '서울 노원', '서울 한남', '서울 잠실', '분당 정자', '인천 송도', '제주', '강원 양양', '베트남 하노이'],
         cases: [{ title: '면역공방 청담 본점', sub: '서울 청담 · 브랜드 필름' }, { title: '설해원 면역공방', sub: '강원 양양', caps: ['파우더룸', '스파 부스', '스파 부스 복도'] }] },
       about: {
@@ -136,7 +136,7 @@
         imgAlt: 'PARC BR Cheongdam spa exterior',
         facts: [['2014', 'The year we began running our own spas in Korea'], ['3', 'SPA BR and PARC BR locations in Seoul and Bundang'], ['12', 'Spas we have helped open']]
       },
-      record: { eyebrow: 'OPENING RECORD', title: 'Spas we have helped open', p: 'Openings led by our director Sujin Kim as COO of Myeonyeok Gongbang Co., Ltd. and as head of SPA BR and PARC BR — space flow, staffing and the service journey designed together from day one.',
+      record: { eyebrow: 'OPENING RECORD', title: 'Spas we have helped open', p: 'Spas our directors have helped prepare for opening — working together on space flow, staffing, menus and the service journey, everything needed before the doors open.',
         places: ['Cheongdam, Seoul', 'Cheongdam, Seoul', 'Yeongdeungpo, Seoul', 'Nowon, Seoul', 'Hannam, Seoul', 'Jamsil, Seoul', 'Jeongja, Bundang', 'Songdo, Incheon', 'Jeju', 'Yangyang, Gangwon', 'Hanoi, Vietnam'],
         cases: [{ title: 'Myeonyeok Gongbang Cheongdam Flagship', sub: 'Cheongdam, Seoul · Brand film' }, { title: 'Myeonyeok Gongbang at Seolhaewon', sub: 'Yangyang, Gangwon', caps: ['Powder room', 'Spa booths', 'Spa booth corridor'] }] },
       about: {
@@ -219,7 +219,7 @@
         imgAlt: 'Mặt tiền PARC BR Cheongdam',
         facts: [['2014', 'Năm chúng tôi bắt đầu tự vận hành spa tại Hàn Quốc'], ['3', 'Cơ sở SPA BR và PARC BR tại Seoul và Bundang'], ['12', 'Spa đã được chúng tôi hỗ trợ khai trương']]
       },
-      record: { eyebrow: 'OPENING RECORD', title: 'Các spa chúng tôi đã đồng hành khai trương', p: 'Các spa do giám đốc Sujin Kim dẫn dắt khai trương khi là COO của Công ty Myeonyeok Gongbang và người đứng đầu SPA BR, PARC BR — luồng di chuyển, nhân sự và trải nghiệm dịch vụ được thiết kế cùng nhau ngay từ đầu.',
+      record: { eyebrow: 'OPENING RECORD', title: 'Các spa chúng tôi đã đồng hành khai trương', p: 'Các spa mà đội ngũ giám đốc của BR ACADEMY đã hỗ trợ chuẩn bị khai trương — cùng làm luồng di chuyển, nhân sự, thực đơn dịch vụ và trải nghiệm khách hàng, mọi thứ cần thiết trước ngày mở cửa.',
         places: ['Cheongdam, Seoul', 'Cheongdam, Seoul', 'Yeongdeungpo, Seoul', 'Nowon, Seoul', 'Hannam, Seoul', 'Jamsil, Seoul', 'Jeongja, Bundang', 'Songdo, Incheon', 'Jeju', 'Yangyang, Gangwon', 'Hà Nội, Việt Nam'],
         cases: [{ title: 'Myeonyeok Gongbang Cheongdam (cơ sở chính)', sub: 'Cheongdam, Seoul · Phim thương hiệu' }, { title: 'Myeonyeok Gongbang tại Seolhaewon', sub: 'Yangyang, Gangwon', caps: ['Phòng trang điểm', 'Khu spa riêng', 'Hành lang khu spa'] }] },
       about: {
