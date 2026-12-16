@@ -202,3 +202,15 @@ html[lang=ko] .gp-about h2{letter-spacing:-.06em}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.gp-header,.gp-lang{position:static}.gp-sec{padding:40px 0}}
+
+/* 앱 화면 둘러보기 (03 디지털 아래) */
+.gp-shots{border-top:1px solid var(--line);padding:64px 0 0}
+.gp-shots-t{font:400 clamp(22px,2.2vw,28px)/1.35 var(--serif);color:var(--deep);margin:10px 0 28px}
+.gp-shots-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.gp-shot{margin:0;background:#fff;border:1px solid var(--line);padding:10px}
+.gp-shot img{display:block;width:100%;height:auto;border:1px solid #eee}
+.gp-shot figcaption{font-size:13px;line-height:1.55;color:var(--sub);padding:10px 4px 2px}
+.gp-shot.wide{grid-column:span 4}
+.gp-shot:not(.wide){grid-column:span 2}
+.gp-shot.phone{max-width:360px;justify-self:center;width:100%}
+@media(max-width:760px){.gp-shots-grid{grid-template-columns:1fr 1fr}.gp-shot.wide,.gp-shot:not(.wide):not(.phone){grid-column:span 2}.gp-shot.phone{grid-column:span 1}}

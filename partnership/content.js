@@ -9,7 +9,7 @@
     hero: '/images/hero.jpg',
     training: '/images/practice-6.jpg',
     advisory: '/images/practice-3.jpg',
-    digital: '/images/startup/pkg-c-app.jpg',
+    digital: '/images/startup/app/chartb-booking.jpg',   // 베트남어 화면 (예시 데이터)
     development: '/images/startup/pkg-d-protocol.jpg'
   };
 
@@ -26,6 +26,13 @@
   ];
   // 디지털 기능별 상태 (services.s3.items 순서와 같음)
   var DIGITAL_STATUS = ['dev', 'avail', 'avail', 'avail', 'talk'];
+  // 앱 화면 (services.shots.caps 순서와 같음) · w: wide = 넓게, phone = 휴대폰 화면
+  var SHOTS = [
+    { src: '/images/startup/app/chartb-checkout.jpg' },
+    { src: '/images/startup/app/chartb-customer.jpg' },
+    { src: '/images/startup/app/chartb-mobile.jpg', w: 'phone' },
+    { src: '/images/startup/app/chartb-survey.jpg', w: 'phone' }
+  ];
 
   var T = {
     ko: {
@@ -63,8 +70,10 @@
           { no: '04', en: 'BUSINESS DEVELOPMENT', kr: '신규 프로그램 개발 및 사업 확장', d: '파트너사의 시장 환경과 사업 성장 단계에 따라 새로운 서비스와 확장 전략을 제안합니다.', items: ['신규 테라피 프로그램 도입', '전문 제품 및 장비 선정 자문', '신규 지점 오픈 컨설팅', '서비스 및 운영 표준화 지원'], img: 'development', alt: '스파비알 페이셜 케어 장면', arch: true }
         ],
         status: { avail: '제공 중', dev: '준비 중', talk: '도입 협의' },
-        tabletCap: 'SPA BR 실제 운영 화면',
-        digitalNote: '실제 매장에서 사용 중인 기능을 기준으로 표시했습니다. 다국어 화면과 현지화 범위는 도입 시 협의합니다.'
+        tabletCap: '베트남어 화면 · 예시 데이터',
+        digitalNote: '실제 매장에서 사용 중인 기능을 기준으로 표시했습니다. 한국어·베트남어 화면을 제공하며(금액 ₫ · 24시간 표기), 다른 언어와 현지화 범위는 도입 시 협의합니다.',
+        shots: { eyebrow: 'APP SCREENS', title: '베트남어로 보는 운영 화면', note: '화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다.',
+          caps: ['계산 · 동(₫) 금액, 횟수권·정액권 차감', '고객 카드 · 결제·차트·예약 기록을 한곳에', '휴대폰 예약표', '고객 휴대폰으로 보내는 방문 전 설문'] }
       },
       plans: {
         eyebrow: 'PARTNERSHIP PLANS',
@@ -141,8 +150,10 @@
           { no: '04', en: 'BUSINESS DEVELOPMENT', kr: 'New program development & business expansion', d: 'We propose new services and expansion strategies suited to your market and your stage of growth.', items: ['Introducing new therapy programs', 'Advice on selecting professional products and devices', 'New branch opening consulting', 'Service and operation standardization'], img: 'development', alt: 'Facial care at SPA BR', arch: true }
         ],
         status: { avail: 'Available', dev: 'In development', talk: 'On request' },
-        tabletCap: 'LIVE SCREEN FROM SPA BR',
-        digitalNote: 'Status reflects the features in use at our own spas today. Multilingual screens and localization scope are agreed at implementation.'
+        tabletCap: 'VIETNAMESE SCREEN · SAMPLE DATA',
+        digitalNote: 'Status reflects the features in use at our own spas today. Korean and Vietnamese screens are available (VND ₫ pricing, 24-hour time); other languages and localization scope are agreed at implementation.',
+        shots: { eyebrow: 'APP SCREENS', title: 'The operation app in Vietnamese', note: 'Screens show sample data. Each spa’s client data is stored separately.',
+          caps: ['Checkout · VND pricing with session and prepaid package deductions', 'Client card · payments, charts and bookings in one place', 'Booking board on mobile', 'Pre-visit survey sent to the client’s phone'] }
       },
       plans: {
         eyebrow: 'PARTNERSHIP PLANS',
@@ -219,8 +230,10 @@
           { no: '04', en: 'BUSINESS DEVELOPMENT', kr: 'Phát triển chương trình mới & mở rộng kinh doanh', d: 'Chúng tôi đề xuất dịch vụ mới và chiến lược mở rộng phù hợp với thị trường và giai đoạn phát triển của đối tác.', items: ['Đưa vào chương trình trị liệu mới', 'Tư vấn lựa chọn sản phẩm và thiết bị chuyên dụng', 'Tư vấn khai trương chi nhánh mới', 'Hỗ trợ chuẩn hóa dịch vụ và vận hành'], img: 'development', alt: 'Chăm sóc da mặt tại SPA BR', arch: true }
         ],
         status: { avail: 'Đang cung cấp', dev: 'Đang phát triển', talk: 'Theo thỏa thuận' },
-        tabletCap: 'MÀN HÌNH THỰC TẾ TẠI SPA BR',
-        digitalNote: 'Trạng thái dựa trên các chức năng đang được sử dụng tại spa của chúng tôi. Giao diện đa ngôn ngữ và phạm vi bản địa hóa được thỏa thuận khi triển khai.'
+        tabletCap: 'GIAO DIỆN TIẾNG VIỆT · DỮ LIỆU MẪU',
+        digitalNote: 'Trạng thái dựa trên các chức năng đang được sử dụng tại spa của chúng tôi. Hiện có giao diện tiếng Hàn và tiếng Việt (giá theo ₫, giờ 24h); các ngôn ngữ khác và phạm vi bản địa hóa được thỏa thuận khi triển khai.',
+        shots: { eyebrow: 'APP SCREENS', title: 'Ứng dụng vận hành bằng tiếng Việt', note: 'Màn hình sử dụng dữ liệu mẫu. Dữ liệu khách hàng của mỗi spa được lưu trữ riêng.',
+          caps: ['Thanh toán · giá theo ₫, trừ thẻ liệu trình và thẻ trả trước', 'Hồ sơ khách hàng · thanh toán, biểu đồ chăm sóc và lịch hẹn ở một nơi', 'Bảng lịch hẹn trên điện thoại', 'Phiếu khảo sát trước khi đến gửi tới điện thoại khách'] }
       },
       plans: {
         eyebrow: 'PARTNERSHIP PLANS',
@@ -310,6 +323,6 @@
     return '<div class="gp-msgs">' + out.join('') + '</div>';
   }
 
-  var API = { T: T, IMG: IMG, MATRIX: MATRIX, DIGITAL_STATUS: DIGITAL_STATUS, CONTACT: CONTACT, esc: esc, planTable: planTable, msgLinks: msgLinks, LANGS: ['ko', 'en', 'vi'] };
+  var API = { T: T, IMG: IMG, MATRIX: MATRIX, DIGITAL_STATUS: DIGITAL_STATUS, SHOTS: SHOTS, CONTACT: CONTACT, esc: esc, planTable: planTable, msgLinks: msgLinks, LANGS: ['ko', 'en', 'vi'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.BR_GP = API;
 })(this);

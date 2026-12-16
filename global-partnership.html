@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/partnership/partnership.css?v=20261214">
-<script src="/partnership/content.js?v=20261214"></script>
+<link rel="stylesheet" href="/partnership/partnership.css?v=20261216">
+<script src="/partnership/content.js?v=20261216"></script>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -70,6 +70,11 @@
       (s.tablet ? '<p class="gp-note">' + esc(S.digitalNote) + '</p>' : '') + '</div></article>';
   }).join('');
 
+  // 03 디지털 아래 · 앱 화면 둘러보기 (예시 데이터)
+  var SH = S.shots, shots = SH ? '<div class="gp-shots" id="app-screens"><div class="eyebrow">' + esc(SH.eyebrow) + '</div><h3 class="gp-shots-t">' + esc(SH.title) + '</h3><div class="gp-shots-grid">' +
+    G.SHOTS.map(function (x, i) { return '<figure class="gp-shot' + (x.w ? ' ' + x.w : '') + '"><img src="' + x.src + '" alt="' + esc(SH.caps[i]) + '" loading="lazy"><figcaption>' + esc(SH.caps[i]) + '</figcaption></figure>'; }).join('') +
+    '</div><p class="gp-note">' + esc(SH.note) + '</p></div>' : '';
+
   document.getElementById('gp').innerHTML =
     '<section class="gp-hero"><div class="wrap"><div class="gp-hero-grid"><div>' +
       '<div class="eyebrow">' + esc(H.eyebrow) + '</div>' +
@@ -83,7 +88,7 @@
     '<section class="gp-sec paper" id="about"><div class="wrap gp-about"><div><div class="eyebrow">' + esc(A.eyebrow) + '</div><h2>' + esc(A.title) + '</h2></div>' +
       '<div><p>' + esc(A.p1) + '</p><p>' + esc(A.p2) + '</p><ol class="gp-journey">' + A.journey.map(function (j, i) { return '<li' + (i === 2 ? ' class="on"' : '') + '><span>' + j[0] + '</span><b lang="en">' + j[1] + '</b><em>' + esc(j[2]) + '</em></li>'; }).join('') + '</ol><p class="gp-journey-note">' + esc(A.journeyNote) + '</p></div></div></section>' +
 
-    '<section class="gp-sec" id="services"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(S.eyebrow) + '</div><h2>' + esc(S.title) + '</h2></div><p>' + esc(S.desc) + '</p></div>' + svc + '</div></section>' +
+    '<section class="gp-sec" id="services"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(S.eyebrow) + '</div><h2>' + esc(S.title) + '</h2></div><p>' + esc(S.desc) + '</p></div>' + svc + shots + '</div></section>' +
 
     '<section class="gp-sec stone" id="plans"><div class="wrap"><div class="gp-head"><div><div class="eyebrow">' + esc(P.eyebrow) + '</div><h2>' + esc(P.title) + '</h2></div><p>' + esc(P.desc) + '</p></div>' +
       G.planTable(L) +
