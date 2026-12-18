@@ -15,7 +15,7 @@ module.exports = {
   // 현장교육 리포트: 비밀 링크 뒤에 /<id> 로 열림 (예: /partners/momora/<linkKey>/day1). 리포트 내용은 private/partners/reports/
   reports: [
     { id: 'day1', html: require('./reports/momora-day1.js'), title: { en: 'Day 1 · Prenatal care', vi: 'Ngày 1 · Chăm sóc trước sinh', ko: '1일차 · 산전케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } },
-    { id: 'day2', html: null, title: { en: 'Day 2 · Postnatal care', vi: 'Ngày 2 · Chăm sóc sau sinh', ko: '2일차 · 산후케어' }, date: { en: '19 Dec 2026', vi: '19/12/2026', ko: '2026.12.19' } }   // html: null = 준비 중
+    { id: 'day2', html: require('./reports/momora-day2.js'), title: { en: 'Day 2 · Postnatal care', vi: 'Ngày 2 · Chăm sóc sau sinh', ko: '2일차 · 산후케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } }   // html: null 이면 '준비 중'으로 표시
   ],
   reportText: {
     en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report', nav: 'TRAINING REPORT', soon: 'Coming soon', back: 'MOMORA main page' },
