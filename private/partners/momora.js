@@ -65,7 +65,7 @@ module.exports = {
       addOnPrice: 'Pricing to be discussed',
       condTitle: 'Conditions',
       conditions: [
-        'To request support, please send a short written request (topic, goal, preferred dates). We will reply with a quote, and work starts once it is confirmed.',
+        'To request support, please send a short written request (topic, goal, preferred dates).',
         'Director-level expert consulting is held online and charged by the hour.',
         'Travel expenses for on-site work are charged separately at cost.',
         'Final quotes depend on training duration, number of trainees and scope.',
@@ -117,7 +117,7 @@ module.exports = {
       addOnPrice: 'Giá sẽ được trao đổi sau',
       condTitle: 'Điều kiện',
       conditions: [
-        'Để yêu cầu hỗ trợ, vui lòng gửi yêu cầu ngắn bằng văn bản (nội dung, mục tiêu, thời gian mong muốn). Chúng tôi sẽ gửi báo giá và bắt đầu sau khi được xác nhận.',
+        'Để yêu cầu hỗ trợ, vui lòng gửi yêu cầu ngắn bằng văn bản (nội dung, mục tiêu, thời gian mong muốn).',
         'Tư vấn với chuyên gia cấp giám đốc được thực hiện trực tuyến và tính phí theo giờ.',
         'Chi phí đi lại cho công việc tại chỗ được tính riêng theo thực tế.',
         'Báo giá cuối cùng tùy theo thời gian đào tạo, số học viên và phạm vi đào tạo.',
@@ -169,7 +169,7 @@ module.exports = {
       addOnPrice: '가격 별도 협의',
       condTitle: '추가 조건',
       conditions: [
-        '지원이 필요하시면 요청 내용(주제, 목표, 희망 일정)을 서면으로 보내 주세요. 견적을 드리고, 확정 후 진행합니다.',
+        '지원이 필요하시면 요청 내용(주제, 목표, 희망 일정)을 서면으로 보내 주세요.',
         '원장급 전문가 컨설팅은 온라인으로 진행하며 시간 단위로 산정합니다.',
         '현장 출장 실비는 별도입니다.',
         '교육 기간, 인원 및 교육 범위에 따라 최종 견적을 산정합니다.',
