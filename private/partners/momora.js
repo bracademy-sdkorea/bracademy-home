@@ -18,9 +18,9 @@ module.exports = {
     { id: 'day2', html: null, title: { en: 'Day 2 · Postnatal care', vi: 'Ngày 2 · Chăm sóc sau sinh', ko: '2일차 · 산후케어' }, date: { en: '19 Dec 2026', vi: '19/12/2026', ko: '2026.12.19' } }   // html: null = 준비 중
   ],
   reportText: {
-    en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report', nav: 'TRAINING REPORT', soon: 'Coming soon', back: '2027 Proposal' },
-    vi: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'Báo cáo đào tạo tại chỗ', desc: 'Báo cáo hằng ngày từ buổi đào tạo tại chỗ của BR ACADEMY tại Hà Nội.', btn: 'Xem báo cáo', nav: 'BÁO CÁO ĐÀO TẠO', soon: 'Sắp có', back: 'Đề xuất 2027' },
-    ko: { eyebrow: 'ON-SITE TRAINING REPORTS', title: '현장교육 리포트', desc: '하노이 현장교육 일일 리포트입니다 (한국어 · 베트남어).', btn: '리포트 보기', nav: '교육 리포트', soon: '준비 중', back: '2027 제안' }
+    en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report', nav: 'TRAINING REPORT', soon: 'Coming soon', back: 'MOMORA main page' },
+    vi: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'Báo cáo đào tạo tại chỗ', desc: 'Báo cáo hằng ngày từ buổi đào tạo tại chỗ của BR ACADEMY tại Hà Nội.', btn: 'Xem báo cáo', nav: 'BÁO CÁO ĐÀO TẠO', soon: 'Sắp có', back: 'Trang chính MOMORA' },
+    ko: { eyebrow: 'ON-SITE TRAINING REPORTS', title: '현장교육 리포트', desc: '하노이 현장교육 일일 리포트입니다 (한국어 · 베트남어).', btn: '리포트 보기', nav: '교육 리포트', soon: '준비 중', back: '모모라 메인' }
   },
       // 영어 · 베트남어 우선
   defaultLang: 'en',
@@ -44,7 +44,7 @@ module.exports = {
   text: {
     en: {
       topline: 'PRIVATE PROPOSAL · MOMORA SPA VIETNAM',
-      title: '2027 ANNUAL PARTNERSHIP PROPOSAL',
+      title: 'MOMORA TRAINING REPORT & PARTNERSHIP',
       local: '',
       prepared: 'Prepared for MOMORA SPA VIETNAM',
       meta: 'BR ACADEMY · December 2026',
@@ -95,8 +95,8 @@ module.exports = {
 
     vi: {
       topline: 'ĐỀ XUẤT RIÊNG · MOMORA SPA VIETNAM',
-      title: '2027 ANNUAL PARTNERSHIP PROPOSAL',
-      local: 'Đề xuất hợp tác thường niên 2027',
+      title: 'MOMORA TRAINING REPORT & PARTNERSHIP',
+      local: 'Báo cáo đào tạo & hợp tác MOMORA',
       prepared: 'Dành riêng cho MOMORA SPA VIETNAM',
       meta: 'BR ACADEMY · Tháng 12/2026',
       intro: 'Cảm ơn MOMORA đã cùng BR ACADEMY khai trương và phát triển. Đề xuất này trình bày cách chúng tôi tiếp tục đồng hành cùng MOMORA trong năm 2027: duy trì chất lượng dịch vụ ổn định, bổ sung chương trình mới và chuẩn bị cho giai đoạn tăng trưởng tiếp theo.',
@@ -146,8 +146,8 @@ module.exports = {
 
     ko: {
       topline: '비공개 제안 · MOMORA SPA VIETNAM',
-      title: '2027 ANNUAL PARTNERSHIP PROPOSAL',
-      local: '2027 연간 파트너십 제안',
+      title: 'MOMORA TRAINING REPORT & PARTNERSHIP',
+      local: '모모라 교육 리포트 & 파트너십',
       prepared: 'MOMORA SPA VIETNAM 전용',
       meta: 'BR ACADEMY · 2026년 12월',
       intro: 'BR ACADEMY와 함께 오픈하고 성장해 온 MOMORA에 감사드립니다. 이 제안서는 2027년에도 서비스 품질을 일관되게 유지하고, 새로운 프로그램을 더하며, 다음 성장 단계를 준비할 수 있도록 BR ACADEMY가 지원하는 방식을 정리한 것입니다.',

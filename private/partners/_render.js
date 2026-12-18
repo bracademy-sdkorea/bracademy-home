@@ -220,7 +220,7 @@ ${reportsHTML(D, lang, base)}
 </div></section>
 </main>`;
   const out = (viaLink ? '' : `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`);
-  return shell({ lang, title: `${X.title} · ${D.partner} · BR ACADEMY`, body, langs: D.langs, base, extraNav: out });
+  return shell({ lang, title: `${X.title} · BR ACADEMY`, body, langs: D.langs, base, extraNav: out });
 }
 
 // 리포트 페이지 맨 위 줄: ← 2027 제안 | 교육 리포트 DAY 1 · DAY 2
