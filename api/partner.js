@@ -8,7 +8,7 @@
  * - 새 파트너 추가: private/partners/<이름>.js 를 momora.js 처럼 만들고, 아래 PARTNERS 에 한 줄 추가 + 환경변수 추가.
  */
 const crypto = require('crypto');
-const { loginPage, partnerPage } = require('../private/partners/_render.js');
+const { loginPage, partnerPage, reportBar } = require('../private/partners/_render.js');
 
 const PARTNERS = {
   momora: require('../private/partners/momora.js')
@@ -76,8 +76,9 @@ module.exports = async function handler(req, res) {
     if (!D.linkKey || !safeEqual(key, D.linkKey)) { await new Promise(r => setTimeout(r, 400)); return notFound(res); }
     if (q.doc) {
       const r = (D.reports || []).find(x => x.id === String(q.doc));
-      if (!r) return notFound(res);
-      return send(res, 200, r.html.replace('{{BACK}}', `${base}/${key}?lang=${lang}#reports`));
+      if (!r || !r.html) return notFound(res);
+      const rl = ['ko', 'vi', 'en'].includes(String(q.lang)) ? String(q.lang) : lang;
+      return send(res, 200, r.html.replace('{{NAV}}', reportBar(D, rl, `${base}/${key}`, r.id)));
     }
     return send(res, 200, partnerPage({ lang, partner: D, base: `${base}/${key}`, viaLink: true }));
   }

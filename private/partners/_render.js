@@ -85,7 +85,7 @@ function shell({ lang, title, body, langs, base, extraNav = '' }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/partnership/partnership.css?v=20261216m">
-<style>${PAGE_CSS}</style>
+<style>${PAGE_CSS}${DAY_CSS}</style>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -111,11 +111,33 @@ ${error ? `<p class="pp-err" role="alert">${esc(T.wrong)}</p>` : ''}
   return shell({ lang, title: 'Partner Access · BR ACADEMY', body, langs, base });
 }
 
+// 상단 '교육 리포트 DAY 1 · DAY 2' 버튼 (제안 페이지 머리글과 리포트 위쪽 줄에서 함께 사용)
+function dayButtons(D, lang, base, current) {
+  if (!D.reports || !D.reports.length) return '';
+  const R = (D.reportText || {})[lang] || D.reportText.en;
+  const hash = lang === 'ko' ? '#ko' : '#vi';
+  const btns = D.reports.map((r, i) => {
+    const label = `DAY ${i + 1}`;
+    if (!r.html) return `<span class="pp-day off" title="${esc(R.soon)}">${label}<small>${esc(R.soon)}</small></span>`;
+    return `<a class="pp-day${current === r.id ? ' on' : ''}" href="${base}/${r.id}?lang=${lang}${hash}"${current === r.id ? ' aria-current="page"' : ''}>${label}<small>${esc(r.date[lang] || r.date.en)}</small></a>`;
+  }).join('');
+  return `<nav class="pp-days" aria-label="${esc(R.nav)}"><span class="pp-days-lb">${esc(R.nav)}</span>${btns}</nav>`;
+}
+const DAY_CSS = `.pp-days{display:flex;align-items:center;gap:6px;margin-left:auto}
+.pp-days-lb{font:500 10.5px/1.2 var(--en,'Jost',sans-serif);letter-spacing:.16em;color:var(--muted,#71645b);margin-right:6px;white-space:nowrap}
+.pp-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;min-height:46px;padding:6px 12px;border:1px solid var(--ink,#29211e);font:500 13px/1.1 var(--en,'Jost',sans-serif);letter-spacing:.12em;color:var(--ink,#29211e);text-decoration:none;background:transparent;transition:background .2s,color .2s}
+.pp-day small{font:400 10px/1.2 var(--sans,sans-serif);letter-spacing:0;opacity:.7;margin-top:3px}
+.pp-day:hover,.pp-day.on{background:var(--ink,#29211e);color:#fff}
+.pp-day.off{border-style:dashed;color:var(--muted,#71645b);border-color:var(--line,#dbd3c9);cursor:default}
+@media(max-width:900px){.gp-header .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;row-gap:10px}.pp-days{order:10;width:100%;margin-left:0}.pp-days-lb{margin-right:auto}}`;
+
 function reportsHTML(D, lang, base) {
   if (!D.reports || !D.reports.length) return '';
   const R = (D.reportText || {})[lang] || D.reportText.en;
   const hash = lang === 'ko' ? '#ko' : '#vi';
-  const items = D.reports.map(r => `<li><a href="${base}/${r.id}?lang=${lang}${hash}"><span><b>${esc(r.title[lang] || r.title.en)}</b><small>${esc(r.date[lang] || r.date.en)}</small></span><em>${esc(R.btn)} →</em></a></li>`).join('');
+  const items = D.reports.map(r => r.html
+    ? `<li><a href="${base}/${r.id}?lang=${lang}${hash}"><span><b>${esc(r.title[lang] || r.title.en)}</b><small>${esc(r.date[lang] || r.date.en)}</small></span><em>${esc(R.btn)} →</em></a></li>`
+    : `<li><a class="soon" aria-disabled="true"><span><b>${esc(r.title[lang] || r.title.en)}</b><small>${esc(r.date[lang] || r.date.en)}</small></span><em>${esc(R.soon)}</em></a></li>`).join('');
   return `<section class="gp-sec paper" id="reports"><div class="wrap">
   <div class="gp-head"><div><div class="eyebrow">${esc(R.eyebrow)}</div><h2>${esc(R.title)}</h2></div><p>${esc(R.desc)}</p></div>
   <ul class="pp-reports">${items}</ul>
@@ -172,8 +194,15 @@ ${reportsHTML(D, lang, base)}
   </div>
 </div></section>
 </main>`;
-  const out = viaLink ? '' : `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`;
+  const out = dayButtons(D, lang, base) + (viaLink ? '' : `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`);
   return shell({ lang, title: `${X.title} · ${D.partner} · BR ACADEMY`, body, langs: D.langs, base, extraNav: out });
 }
 
-module.exports = { loginPage, partnerPage, LOGIN };
+// 리포트 페이지 맨 위 줄: ← 2027 제안 | 교육 리포트 DAY 1 · DAY 2
+function reportBar(D, lang, base, current) {
+  const R = (D.reportText || {})[lang] || D.reportText.en;
+  return `<style>${DAY_CSS}.brp-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);background:#f6f3ee;border-bottom:1px solid #dbd3c9;--ink:#29211e;--muted:#71645b;--line:#dbd3c9}.brp-bar .bk{font:600 14px/1.4 "Be Vietnam Pro","Noto Sans KR",sans-serif;color:#29211e;text-decoration:none}.brp-bar .bk:hover{text-decoration:underline}.brp-bar .pp-days{margin-left:auto}@media(max-width:900px){.brp-bar .pp-days{width:100%}}</style>
+<div class="brp-bar"><a class="bk" href="${base}?lang=${lang}#reports">← ${esc(R.back)}</a>${dayButtons(D, lang, base, current)}</div>`;
+}
+
+module.exports = { loginPage, partnerPage, reportBar, LOGIN };

@@ -14,12 +14,13 @@ module.exports = {
   langs: ['en', 'vi', 'ko'],
   // 현장교육 리포트: 비밀 링크 뒤에 /<id> 로 열림 (예: /partners/momora/<linkKey>/day1). 리포트 내용은 private/partners/reports/
   reports: [
-    { id: 'day1', html: require('./reports/momora-day1.js'), title: { en: 'Day 1 · Prenatal care', vi: 'Ngày 1 · Chăm sóc trước sinh', ko: '1일차 · 산전케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } }
+    { id: 'day1', html: require('./reports/momora-day1.js'), title: { en: 'Day 1 · Prenatal care', vi: 'Ngày 1 · Chăm sóc trước sinh', ko: '1일차 · 산전케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } },
+    { id: 'day2', html: null, title: { en: 'Day 2 · Postnatal care', vi: 'Ngày 2 · Chăm sóc sau sinh', ko: '2일차 · 산후케어' }, date: { en: '19 Dec 2026', vi: '19/12/2026', ko: '2026.12.19' } }   // html: null = 준비 중
   ],
   reportText: {
-    en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report' },
-    vi: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'Báo cáo đào tạo tại chỗ', desc: 'Báo cáo hằng ngày từ buổi đào tạo tại chỗ của BR ACADEMY tại Hà Nội.', btn: 'Xem báo cáo' },
-    ko: { eyebrow: 'ON-SITE TRAINING REPORTS', title: '현장교육 리포트', desc: '하노이 현장교육 일일 리포트입니다 (한국어 · 베트남어).', btn: '리포트 보기' }
+    en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report', nav: 'TRAINING REPORT', soon: 'Coming soon', back: '2027 Proposal' },
+    vi: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'Báo cáo đào tạo tại chỗ', desc: 'Báo cáo hằng ngày từ buổi đào tạo tại chỗ của BR ACADEMY tại Hà Nội.', btn: 'Xem báo cáo', nav: 'BÁO CÁO ĐÀO TẠO', soon: 'Sắp có', back: 'Đề xuất 2027' },
+    ko: { eyebrow: 'ON-SITE TRAINING REPORTS', title: '현장교육 리포트', desc: '하노이 현장교육 일일 리포트입니다 (한국어 · 베트남어).', btn: '리포트 보기', nav: '교육 리포트', soon: '준비 중', back: '2027 제안' }
   },
       // 영어 · 베트남어 우선
   defaultLang: 'en',
