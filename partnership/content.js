@@ -86,7 +86,7 @@
         status: { avail: '제공 중', dev: '준비 중', talk: '도입 협의' },
         tabletCap: '베트남어 화면 · 예시 데이터',
         digitalNote: '실제 매장에서 사용 중인 기능을 기준으로 표시했습니다. 한국어·베트남어 화면을 제공하며(금액 ₫ · 24시간 표기), 다른 언어와 현지화 범위는 도입 시 협의합니다.',
-        shots: { eyebrow: 'APP SCREENS', title: '베트남어로 보는 운영 화면', note: '화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다.',
+        shots: { eyebrow: 'APP SCREENS', title: '서비스 어플 미리보기', note: '화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다.',
           caps: ['계산 · 동(₫) 금액, 횟수권·정액권 차감', '고객 카드 · 결제·차트·예약 기록을 한곳에', '휴대폰 예약표', '고객 휴대폰으로 보내는 방문 전 설문'] }
       },
       plans: {
@@ -174,7 +174,7 @@
         status: { avail: 'Available', dev: 'In development', talk: 'On request' },
         tabletCap: 'VIETNAMESE SCREEN · SAMPLE DATA',
         digitalNote: 'Status reflects the features in use at our own spas today. Korean and Vietnamese screens are available (VND ₫ pricing, 24-hour time); other languages and localization scope are agreed at implementation.',
-        shots: { eyebrow: 'APP SCREENS', title: 'The operation app in Vietnamese', note: 'Screens show sample data. Each spa’s client data is stored separately.',
+        shots: { eyebrow: 'APP SCREENS', title: 'Service app preview', note: 'Screens show sample data. Each spa’s client data is stored separately.',
           caps: ['Checkout · VND pricing with session and prepaid package deductions', 'Client card · payments, charts and bookings in one place', 'Booking board on mobile', 'Pre-visit survey sent to the client’s phone'] }
       },
       plans: {
@@ -262,7 +262,7 @@
         status: { avail: 'Đang cung cấp', dev: 'Đang phát triển', talk: 'Theo thỏa thuận' },
         tabletCap: 'GIAO DIỆN TIẾNG VIỆT · DỮ LIỆU MẪU',
         digitalNote: 'Trạng thái dựa trên các chức năng đang được sử dụng tại spa của chúng tôi. Hiện có giao diện tiếng Hàn và tiếng Việt (giá theo ₫, giờ 24h); các ngôn ngữ khác và phạm vi bản địa hóa được thỏa thuận khi triển khai.',
-        shots: { eyebrow: 'APP SCREENS', title: 'Ứng dụng vận hành bằng tiếng Việt', note: 'Màn hình sử dụng dữ liệu mẫu. Dữ liệu khách hàng của mỗi spa được lưu trữ riêng.',
+        shots: { eyebrow: 'APP SCREENS', title: 'Xem trước ứng dụng dịch vụ', note: 'Màn hình sử dụng dữ liệu mẫu. Dữ liệu khách hàng của mỗi spa được lưu trữ riêng.',
           caps: ['Thanh toán · giá theo ₫, trừ thẻ liệu trình và thẻ trả trước', 'Hồ sơ khách hàng · thanh toán, biểu đồ chăm sóc và lịch hẹn ở một nơi', 'Bảng lịch hẹn trên điện thoại', 'Phiếu khảo sát trước khi đến gửi tới điện thoại khách'] }
       },
       plans: {
