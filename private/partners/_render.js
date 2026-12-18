@@ -35,6 +35,15 @@ const PAGE_CSS = `
 .pp-plan li:before{content:"—";color:var(--gold);margin-right:10px}
 .pp-rec{font:500 10px var(--en);letter-spacing:.18em;color:var(--accent);margin-left:10px;border-bottom:1px solid var(--accent);padding-bottom:2px}
 .pp-h3{font:400 clamp(20px,2vw,25px)/1.5 var(--serif);margin:64px 0 22px}
+.pp-addboxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pp-addbox{background:var(--paper);border:1px solid var(--line);padding:34px 32px 30px;display:flex;flex-direction:column}
+.pp-addbox h3{font:500 12px/1.5 var(--en);letter-spacing:.2em;color:var(--accent);margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.pp-addbox li{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font:400 clamp(16px,1.5vw,18px)/1.5 var(--serif)}
+.pp-addbox li:before{content:"—";color:var(--gold);margin-right:12px}
+.pp-addbox li span{flex:1}
+.pp-addbox li b{font:400 15px/1.5 var(--disp);color:var(--deep);white-space:nowrap}
+.pp-addbox-p{margin-top:auto;padding-top:20px;font-size:13px;color:var(--muted)}
+@media(max-width:760px){.pp-addboxes{grid-template-columns:1fr}.pp-addbox{padding:26px 22px}}
 .pp-add{border-top:1px solid var(--ink)}
 .pp-add li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line)}
 .pp-add li span{font-size:15px}
@@ -184,10 +193,14 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
   }).join('');
   const table = GP.planTable(L, { prices: D.prices.map(p => [p.amount, X.perYear.replace(/^\/\s*/, '/ ')]), priceLabel: X.feeLabel });
   // 추가 전문 서비스: 그룹(현지 출장 교육 / 온라인) — 가격이 정해지면 항목을 { n: '이름', p: '가격' } 형태로 바꾸면 표시됨
-  const addOns = X.addOnGroups.map(g => `<li class="pp-add-g">${esc(g.t)}</li>` + g.items.map(it => {
-    const n = typeof it === 'string' ? it : it.n, pr = typeof it === 'string' ? '' : it.p;
-    return `<li><span>${esc(n)}</span>${pr ? `<b>${esc(pr)}</b>` : `<em>${esc(X.addOnPrice)}</em>`}</li>`;
-  }).join('')).join('');
+  const addOns = X.addOnGroups.map(g => {
+    const rows = g.items.map(it => {
+      const n = typeof it === 'string' ? it : it.n, pr = typeof it === 'string' ? '' : it.p;
+      return `<li><span>${esc(n)}</span>${pr ? `<b>${esc(pr)}</b>` : ''}</li>`;
+    }).join('');
+    const anyPrice = g.items.some(it => typeof it !== 'string' && it.p);
+    return `<div class="pp-addbox"><h3>${esc(g.t)}</h3><ul>${rows}</ul>${anyPrice ? '' : `<p class="pp-addbox-p">${esc(X.addOnPrice)}</p>`}</div>`;
+  }).join('');
   const C = GP.CONTACT;
   const msg = encodeURIComponent(`[BR ACADEMY × ${D.partner}] ${X.title}`);
   const body = `<main>
@@ -200,7 +213,7 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
 </div></section>
 <section class="gp-sec stone" id="services"><div class="wrap">
   <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc).replace(/\n/g, '<br>')}</p></div>
-  <ul class="pp-add">${addOns}</ul>
+  <div class="pp-addboxes">${addOns}</div>
   <h3 class="pp-h3">${esc(X.condTitle)}</h3>
   <ul class="pp-cond">${X.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
 </div></section>
