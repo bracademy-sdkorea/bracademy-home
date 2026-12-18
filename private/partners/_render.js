@@ -205,12 +205,12 @@ ${reportsHTML(D, lang, base)}
   <h3 class="pp-h3">${esc(X.condTitle)}</h3>
   <ul class="pp-cond">${X.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
 </div></section>
-<section class="gp-sec paper" id="plans"><div class="wrap">
+${D.showPlans === false ? '' : `<section class="gp-sec paper" id="plans"><div class="wrap">
   <div class="gp-head"><div><div class="eyebrow">${esc(X.plansEyebrow)}</div><h2>${esc(X.plansTitle)}</h2></div><p>${esc(X.plansNote || L.plans.note)}</p></div>
   <div class="pp-plans">${plans}</div>
   <h3 class="pp-h3">${esc(X.compareTitle)}</h3>
   ${table}
-</div></section>
+</div></section>`}
 <section class="gp-sec" id="terms"><div class="wrap pp-two">
   <div><div class="eyebrow">${esc(X.termsEyebrow)}</div><h2 class="pp-h3" style="margin-top:14px">${esc(X.termsTitle)}</h2></div>
   <ol class="pp-terms">${X.terms.map(t => `<li>${esc(t)}</li>`).join('')}</ol>

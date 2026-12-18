@@ -12,6 +12,7 @@ module.exports = {
   linkKey: 'L6k7aTrAN27AYcd6mVVP3SvE',
   partner: 'MOMORA SPA VIETNAM',
   langs: ['en', 'vi', 'ko'],
+  showPlans: false,               // 연간 플랜(ADVISORY·DIGITAL·INTEGRATED) 숨김 (2026-12-18 결정 — 공개 /global-partnership 에는 유지)
   // 현장교육 리포트: 비밀 링크 뒤에 /<id> 로 열림 (예: /partners/momora/<linkKey>/day1). 리포트 내용은 private/partners/reports/
   reports: [
     { id: 'day1', html: require('./reports/momora-day1.js'), title: { en: 'Day 1 · Prenatal care', vi: 'Ngày 1 · Chăm sóc trước sinh', ko: '1일차 · 산전케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } },
@@ -73,8 +74,7 @@ module.exports = {
       termsEyebrow: 'CONTRACT & SERVICE TERMS',
       termsTitle: 'Contract and service terms',
       terms: [
-        'Regular consulting applies to pre-scheduled online sessions.',
-        'Additional research, document preparation, product sourcing, protocol development and support outside the regular sessions are quoted and agreed in advance.',
+        'Additional research, document preparation, product sourcing, protocol development and other support beyond the agreed scope are quoted and agreed in advance.',
         'Work already included in our current agreement that has not yet been completed will be delivered under that agreement and will not be charged again.',
         'The paper consultation chart and web form provided under the current agreement are separate from the ongoing Digital Spa Operation System license proposed here.'
       ],
@@ -126,8 +126,7 @@ module.exports = {
       termsEyebrow: 'CONTRACT & SERVICE TERMS',
       termsTitle: 'Điều khoản hợp đồng và dịch vụ',
       terms: [
-        'Tư vấn định kỳ áp dụng cho các buổi tư vấn trực tuyến đã được đặt lịch trước.',
-        'Các công việc bổ sung như nghiên cứu, soạn thảo tài liệu, tìm nguồn sản phẩm, phát triển quy trình (protocol) và hỗ trợ ngoài các buổi định kỳ sẽ được báo giá và thống nhất trước.',
+        'Các công việc bổ sung như nghiên cứu, soạn thảo tài liệu, tìm nguồn sản phẩm, phát triển quy trình (protocol) và các hỗ trợ ngoài phạm vi đã thống nhất sẽ được báo giá và thống nhất trước.',
         'Các hạng mục đã có trong hợp đồng hiện tại nhưng chưa hoàn thành sẽ được thực hiện theo hợp đồng đó và không tính phí lại.',
         'Phiếu tư vấn giấy và biểu mẫu web trong hợp đồng hiện tại được tách biệt với quyền sử dụng lâu dài Hệ thống vận hành spa kỹ thuật số trong đề xuất này.'
       ],
@@ -179,8 +178,7 @@ module.exports = {
       termsEyebrow: 'CONTRACT & SERVICE TERMS',
       termsTitle: '계약 및 서비스 제공 조건',
       terms: [
-        '정기 컨설팅은 사전에 예약된 온라인 컨설팅 시간에 한하여 적용합니다.',
-        '별도의 조사, 문서 제작, 제품 소싱, 프로토콜 개발 및 정기 미팅 외 추가 지원 업무는 별도 견적 및 사전 합의에 따라 진행합니다.',
+        '별도의 조사, 문서 제작, 제품 소싱, 프로토콜 개발 등 합의된 범위 밖의 추가 지원 업무는 별도 견적 및 사전 합의에 따라 진행합니다.',
         '기존 계약에 포함된 미완료 업무는 기존 계약에 따라 진행하며 중복 청구하지 않습니다.',
         '기존 계약에서 제공하기로 한 종이 상담차트 및 웹폼은 이 제안의 디지털 스파 운영 시스템 사용권과 별개입니다.'
       ],
