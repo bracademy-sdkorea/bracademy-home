@@ -13,6 +13,10 @@
       "destination": "/apply"
     },
     {
+      "source": "/partners/:slug/:key",
+      "destination": "/api/partner?slug=:slug&key=:key"
+    },
+    {
       "source": "/partners/:slug",
       "destination": "/api/partner?slug=:slug"
     }

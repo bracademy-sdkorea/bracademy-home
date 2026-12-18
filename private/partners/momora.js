@@ -7,6 +7,9 @@
  */
 module.exports = {
   slug: 'momora',
+  // 코드 없이 링크만으로 여는 비밀 주소: https://www.bracademy.co.kr/partners/momora/<linkKey>
+  // 링크가 새면 이 값을 바꾸면 됩니다(예전 링크는 바로 막힘). 빈 값('')이면 링크 열기 끔.
+  linkKey: 'L6k7aTrAN27AYcd6mVVP3SvE',
   partner: 'MOMORA SPA VIETNAM',
   langs: ['en', 'vi', 'ko'],      // 영어 · 베트남어 우선
   defaultLang: 'en',

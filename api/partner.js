@@ -1,6 +1,7 @@
 /* 파트너 전용 비공개 페이지 (/partners/<이름>)
  *
  * - 화면과 가격은 서버에서만 만들어 보냅니다. 공개 파일(dist/)에는 들어가지 않습니다.
+ * - 비밀 링크: /partners/<이름>/<linkKey> (linkKey는 private/partners/<이름>.js) — 코드 없이 열림
  * - 접속 코드는 Vercel 환경변수에 넣습니다:  PARTNER_PASS_<이름 대문자>   예) PARTNER_PASS_MOMORA
  *   (환경변수가 없으면 페이지가 열리지 않습니다 — 안전하게 잠김)
  * - 코드를 맞게 넣으면 14일 동안 이 기기에서 다시 묻지 않습니다. 코드를 바꾸면 기존 접속은 모두 풀립니다.
@@ -68,6 +69,13 @@ module.exports = async function handler(req, res) {
   const D = PARTNERS[slug];
   const lang = D.langs.includes(String(q.lang)) ? String(q.lang) : D.defaultLang;
   const base = `/partners/${slug}`;
+
+  // 비밀 링크로 들어온 경우: 코드 입력 없이 바로 보여 줌. 틀린 링크는 '없는 페이지'로 처리
+  if (q.key !== undefined) {
+    const key = String(q.key || '');
+    if (!D.linkKey || !safeEqual(key, D.linkKey)) { await new Promise(r => setTimeout(r, 400)); return notFound(res); }
+    return send(res, 200, partnerPage({ lang, partner: D, base: `${base}/${key}`, viaLink: true }));
+  }
   const pass = process.env['PARTNER_PASS_' + slug.toUpperCase().replace(/-/g, '_')];
   const cname = `brp_${slug}`;
   const cookieAttrs = `Path=${base}; HttpOnly; Secure; SameSite=Lax`;

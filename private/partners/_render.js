@@ -105,7 +105,7 @@ ${error ? `<p class="pp-err" role="alert">${esc(T.wrong)}</p>` : ''}
   return shell({ lang, title: 'Partner Access · BR ACADEMY', body, langs, base });
 }
 
-function partnerPage({ lang, partner: D, base }) {
+function partnerPage({ lang, partner: D, base, viaLink }) {
   const L = GP.T[lang];
   const X = D.text[lang];
   const names = L.plans.names;
@@ -154,7 +154,7 @@ function partnerPage({ lang, partner: D, base }) {
   </div>
 </div></section>
 </main>`;
-  const out = `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`;
+  const out = viaLink ? '' : `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`;
   return shell({ lang, title: `${X.title} · ${D.partner} · BR ACADEMY`, body, langs: D.langs, base, extraNav: out });
 }
 
