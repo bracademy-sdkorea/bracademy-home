@@ -85,7 +85,7 @@ function shell({ lang, title, body, langs, base, extraNav = '' }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/partnership/partnership.css?v=20261216m">
-<style>${PAGE_CSS}${DAY_CSS}</style>
+<style>${PAGE_CSS}${DAY_CSS}${BIG_CSS}</style>
 </head>
 <body>
 <header class="gp-header"><div class="wrap">
@@ -131,6 +131,30 @@ const DAY_CSS = `.pp-days{display:flex;align-items:center;gap:6px;margin-left:au
 .pp-day.off{border-style:dashed;color:var(--muted,#71645b);border-color:var(--line,#dbd3c9);cursor:default}
 @media(max-width:900px){.gp-header .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;row-gap:10px}.pp-days{order:10;width:100%;margin-left:0}.pp-days-lb{margin-right:auto}}`;
 
+// 첫 화면의 큰 DAY 버튼 (제목 크기)
+function bigDays(D, lang, base) {
+  if (!D.reports || !D.reports.length) return '';
+  const R = (D.reportText || {})[lang] || D.reportText.en;
+  const hash = lang === 'ko' ? '#ko' : '#vi';
+  const tiles = D.reports.map((r, i) => {
+    const inner = `<b lang="en">DAY ${i + 1}</b><span>${esc(r.title[lang] || r.title.en).replace(/^[^·]*·\s*/, '')}<small>${esc(r.date[lang] || r.date.en)}</small></span><em>${r.html ? '→' : esc(R.soon)}</em>`;
+    return r.html ? `<a class="pp-big" href="${base}/${r.id}?lang=${lang}${hash}">${inner}</a>` : `<span class="pp-big off">${inner}</span>`;
+  }).join('');
+  return `<div class="pp-bigdays"><div class="pp-bigdays-lb">${esc(R.nav)}</div><div class="pp-bigdays-row">${tiles}</div></div>`;
+}
+const BIG_CSS = `.pp-bigdays{margin:34px 0 6px}
+.pp-bigdays-lb{font:500 11px/1.5 var(--en);letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+.pp-bigdays-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pp-big{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:24px 28px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.pp-big b{font:300 clamp(34px,4.4vw,56px)/1 var(--disp);letter-spacing:.04em;color:var(--deep)}
+.pp-big span{font-size:15px;line-height:1.5}
+.pp-big small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.pp-big em{font-style:normal;font-size:24px}
+a.pp-big:hover{background:var(--ink);color:#fff}a.pp-big:hover b,a.pp-big:hover small{color:#fff}
+.pp-big.off{border-style:dashed;border-color:var(--gold);background:transparent;color:var(--muted)}
+.pp-big.off b{color:#b7aba0}.pp-big.off em{font-size:12px;letter-spacing:.04em}
+@media(max-width:640px){.pp-big{padding:18px 20px;gap:16px}}`;
+
 function reportsHTML(D, lang, base) {
   if (!D.reports || !D.reports.length) return '';
   const R = (D.reportText || {})[lang] || D.reportText.en;
@@ -163,6 +187,7 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
 <section class="pp-cover"><div class="wrap">
   <div class="pp-top">${esc(X.topline)}</div>
   <h1 lang="en">${esc(X.title)}</h1>${X.local ? `<p class="local">${esc(X.local)}</p>` : ''}
+  ${bigDays(D, lang, base)}
   <div class="pp-prep"><b>${esc(X.prepared)}</b><span>${esc(X.meta)}</span></div>
   <div class="pp-intro"><p>${esc(X.intro)}</p><p class="pp-status">${esc(X.status)}</p></div>
 </div></section>
@@ -194,7 +219,7 @@ ${reportsHTML(D, lang, base)}
   </div>
 </div></section>
 </main>`;
-  const out = dayButtons(D, lang, base) + (viaLink ? '' : `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`);
+  const out = (viaLink ? '' : `<a class="pp-out" href="${base}?logout=1&lang=${lang}">${esc(X.logout)}</a>`);
   return shell({ lang, title: `${X.title} · ${D.partner} · BR ACADEMY`, body, langs: D.langs, base, extraNav: out });
 }
 
