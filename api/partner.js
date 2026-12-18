@@ -74,6 +74,11 @@ module.exports = async function handler(req, res) {
   if (q.key !== undefined) {
     const key = String(q.key || '');
     if (!D.linkKey || !safeEqual(key, D.linkKey)) { await new Promise(r => setTimeout(r, 400)); return notFound(res); }
+    if (q.doc) {
+      const r = (D.reports || []).find(x => x.id === String(q.doc));
+      if (!r) return notFound(res);
+      return send(res, 200, r.html.replace('{{BACK}}', `${base}/${key}?lang=${lang}#reports`));
+    }
     return send(res, 200, partnerPage({ lang, partner: D, base: `${base}/${key}`, viaLink: true }));
   }
   const pass = process.env['PARTNER_PASS_' + slug.toUpperCase().replace(/-/g, '_')];

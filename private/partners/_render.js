@@ -49,6 +49,12 @@ const PAGE_CSS = `
 .pp-private{font-size:12px;color:var(--muted);margin-top:22px}
 .pp-out{font:500 11px/1 var(--en);letter-spacing:.12em;color:var(--muted);padding:11px 4px;white-space:nowrap}
 .pp-out:hover{color:var(--accent)}
+.pp-reports{border-top:1px solid var(--ink)}
+.pp-reports a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .2s,color .2s}
+.pp-reports a:hover{padding-left:12px;color:var(--accent)}
+.pp-reports b{display:block;font:400 clamp(18px,1.8vw,22px)/1.4 var(--serif)}
+.pp-reports small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.pp-reports em{font-style:normal;font-size:14px;font-weight:500;white-space:nowrap}
 /* login */
 .pp-login{min-height:calc(100vh - var(--header-h) - 120px);display:flex;align-items:center;padding:60px 0}
 .pp-login-box{max-width:460px;width:100%;margin:0 auto;background:var(--paper);border:1px solid var(--line);padding:46px 42px}
@@ -105,6 +111,17 @@ ${error ? `<p class="pp-err" role="alert">${esc(T.wrong)}</p>` : ''}
   return shell({ lang, title: 'Partner Access · BR ACADEMY', body, langs, base });
 }
 
+function reportsHTML(D, lang, base) {
+  if (!D.reports || !D.reports.length) return '';
+  const R = (D.reportText || {})[lang] || D.reportText.en;
+  const hash = lang === 'ko' ? '#ko' : '#vi';
+  const items = D.reports.map(r => `<li><a href="${base}/${r.id}?lang=${lang}${hash}"><span><b>${esc(r.title[lang] || r.title.en)}</b><small>${esc(r.date[lang] || r.date.en)}</small></span><em>${esc(R.btn)} →</em></a></li>`).join('');
+  return `<section class="gp-sec paper" id="reports"><div class="wrap">
+  <div class="gp-head"><div><div class="eyebrow">${esc(R.eyebrow)}</div><h2>${esc(R.title)}</h2></div><p>${esc(R.desc)}</p></div>
+  <ul class="pp-reports">${items}</ul>
+</div></section>`;
+}
+
 function partnerPage({ lang, partner: D, base, viaLink }) {
   const L = GP.T[lang];
   const X = D.text[lang];
@@ -127,6 +144,7 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
   <div class="pp-prep"><b>${esc(X.prepared)}</b><span>${esc(X.meta)}</span></div>
   <div class="pp-intro"><p>${esc(X.intro)}</p><p class="pp-status">${esc(X.status)}</p></div>
 </div></section>
+${reportsHTML(D, lang, base)}
 <section class="gp-sec stone" id="services"><div class="wrap">
   <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc)}</p></div>
   <ul class="pp-add">${addOns}</ul>

@@ -11,7 +11,17 @@ module.exports = {
   // 링크가 새면 이 값을 바꾸면 됩니다(예전 링크는 바로 막힘). 빈 값('')이면 링크 열기 끔.
   linkKey: 'L6k7aTrAN27AYcd6mVVP3SvE',
   partner: 'MOMORA SPA VIETNAM',
-  langs: ['en', 'vi', 'ko'],      // 영어 · 베트남어 우선
+  langs: ['en', 'vi', 'ko'],
+  // 현장교육 리포트: 비밀 링크 뒤에 /<id> 로 열림 (예: /partners/momora/<linkKey>/day1). 리포트 내용은 private/partners/reports/
+  reports: [
+    { id: 'day1', html: require('./reports/momora-day1.js'), title: { en: 'Day 1 · Prenatal care', vi: 'Ngày 1 · Chăm sóc trước sinh', ko: '1일차 · 산전케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } }
+  ],
+  reportText: {
+    en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report' },
+    vi: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'Báo cáo đào tạo tại chỗ', desc: 'Báo cáo hằng ngày từ buổi đào tạo tại chỗ của BR ACADEMY tại Hà Nội.', btn: 'Xem báo cáo' },
+    ko: { eyebrow: 'ON-SITE TRAINING REPORTS', title: '현장교육 리포트', desc: '하노이 현장교육 일일 리포트입니다 (한국어 · 베트남어).', btn: '리포트 보기' }
+  },
+      // 영어 · 베트남어 우선
   defaultLang: 'en',
   year: '2027',
   recommend: null,                 // 추천 표시 없음 (연간 플랜은 선택 사항으로 아래에 둠)
