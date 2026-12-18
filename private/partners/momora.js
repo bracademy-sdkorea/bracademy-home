@@ -57,7 +57,7 @@ module.exports = {
       feeLabel: 'Annual fee',
       addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
       addTitle: 'Additional professional services',
-      addDesc: 'Available whenever MOMORA needs them. Each request is quoted and agreed before work begins — no annual contract required.',
+      addDesc: 'Available whenever MOMORA needs them.\nEach request is quoted and agreed before work begins.',
       addOnGroups: [
         { t: 'On-site training (in Hanoi)', items: ['New therapist training', 'Refresher training for current staff', 'New therapy program development & training'] },
         { t: 'Online', items: ['Aesthetic operation software', 'Director-level expert consulting (per hour)'] }
@@ -109,7 +109,7 @@ module.exports = {
       feeLabel: 'Phí hằng năm',
       addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
       addTitle: 'Dịch vụ chuyên môn bổ sung',
-      addDesc: 'Sẵn sàng hỗ trợ bất cứ khi nào MOMORA cần. Mỗi yêu cầu được báo giá và thống nhất trước khi thực hiện — không bắt buộc ký hợp đồng thường niên.',
+      addDesc: 'Sẵn sàng hỗ trợ bất cứ khi nào MOMORA cần.\nMỗi yêu cầu được báo giá và thống nhất trước khi thực hiện.',
       addOnGroups: [
         { t: 'Đào tạo tại chỗ (tại Hà Nội)', items: ['Đào tạo chuyên viên trị liệu mới', 'Đào tạo nâng cao cho nhân viên hiện tại', 'Phát triển và đào tạo chương trình trị liệu mới'] },
         { t: 'Trực tuyến', items: ['Phần mềm vận hành spa thẩm mỹ', 'Tư vấn với chuyên gia cấp giám đốc (theo giờ)'] }
@@ -161,7 +161,7 @@ module.exports = {
       feeLabel: '연간 비용',
       addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
       addTitle: '추가 전문 서비스',
-      addDesc: 'MOMORA가 필요할 때 요청하시면 됩니다. 요청마다 견적을 확인하고 합의한 뒤 진행하며, 연간 계약이 없어도 이용할 수 있습니다.',
+      addDesc: 'MOMORA가 필요할 때 요청하시면 됩니다.\n요청마다 견적을 확인하고 합의한 뒤 진행합니다.',
       addOnGroups: [
         { t: '현지 출장 교육', items: ['신규 테라피스트 교육', '기존 직원 보수교육', '신규 테라피 프로그램 개발 및 교육'] },
         { t: '온라인 교육', items: ['에스테틱 운영 소프트웨어', '원장급 전문가 컨설팅 (시간당)'] }

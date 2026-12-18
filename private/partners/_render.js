@@ -199,7 +199,7 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
   <div class="pp-intro"><p>${esc(X.intro)}</p><p class="pp-status">${esc(X.status)}</p></div>
 </div></section>
 <section class="gp-sec stone" id="services"><div class="wrap">
-  <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc)}</p></div>
+  <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc).replace(/\n/g, '<br>')}</p></div>
   <ul class="pp-add">${addOns}</ul>
   <h3 class="pp-h3">${esc(X.condTitle)}</h3>
   <ul class="pp-cond">${X.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
