@@ -31,15 +31,6 @@ module.exports = {
     { amount: 'USD 4,800', monthly: 'USD 400' },
     { amount: 'USD 9,600', monthly: 'USD 800' }
   ],
-  addOns: [                        // 추가 전문 서비스 가격 (언어 공통 숫자는 여기, 이름은 text.*.addOnNames)
-    { price: { en: 'From USD 2,000', vi: 'Từ USD 2,000', ko: 'USD 2,000부터' } },
-    { price: { en: 'From USD 2,000', vi: 'Từ USD 2,000', ko: 'USD 2,000부터' } },
-    { price: { en: 'USD 300 / Hour', vi: 'USD 300 / giờ', ko: '시간당 USD 300' } },
-    { price: { en: 'From USD 3,000', vi: 'Từ USD 3,000', ko: 'USD 3,000부터' } },
-    { price: { en: 'Upon Quotation', vi: 'Báo giá theo yêu cầu', ko: '별도 견적' } },
-    { price: { en: 'From USD 15,000', vi: 'Từ USD 15,000', ko: 'USD 15,000부터' } },
-    { price: { en: 'USD 2,000 / 2 Nights & 3 Days', vi: 'USD 2,000 / 3 ngày 2 đêm', ko: 'USD 2,000 / 2박 3일' } }
-  ],
 
   text: {
     en: {
@@ -66,16 +57,18 @@ module.exports = {
       addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
       addTitle: 'Additional professional services',
       addDesc: 'Available whenever MOMORA needs them. Each request is quoted and agreed before work begins — no annual contract required.',
-      addOnNames: ['New Therapist Training', 'Refresher Training', 'On-demand Consulting (director-level specialist)', 'New Treatment Program Development', 'Customized Software Implementation', 'New Branch Opening Consulting', 'Additional On-site Consulting'],
+      addOnGroups: [
+        { t: 'On-site training (in Hanoi)', items: ['New therapist training', 'Refresher training for current staff', 'New therapy program development & training'] },
+        { t: 'Online', items: ['Aesthetic operation software', 'Director-level expert consulting (per hour)'] }
+      ],
+      addOnPrice: 'Pricing to be discussed',
       condTitle: 'Conditions',
       conditions: [
         'To request support, please send a short written request (topic, goal, preferred dates). We will reply with a quote, and work starts once it is confirmed.',
-        'On-demand consulting is delivered by a BR ACADEMY director-level specialist.',
+        'Director-level expert consulting is held online and charged by the hour.',
         'Travel expenses for on-site work are charged separately at cost.',
         'Final quotes depend on training duration, number of trainees and scope.',
-        'New branch opening consulting is based on applying your current operating model. New concepts or separate program development are quoted additionally.',
-        'How on-site training fees and on-site consulting fees apply together is agreed in advance.',
-        'The digital system’s standard license fee is separate from any custom development costs.'
+        'The software’s standard license fee is separate from any custom development costs.'
       ],
       termsEyebrow: 'CONTRACT & SERVICE TERMS',
       termsTitle: 'Contract and service terms',
@@ -117,16 +110,18 @@ module.exports = {
       addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
       addTitle: 'Dịch vụ chuyên môn bổ sung',
       addDesc: 'Sẵn sàng hỗ trợ bất cứ khi nào MOMORA cần. Mỗi yêu cầu được báo giá và thống nhất trước khi thực hiện — không bắt buộc ký hợp đồng thường niên.',
-      addOnNames: ['Đào tạo chuyên viên trị liệu mới', 'Đào tạo nâng cao', 'Tư vấn theo yêu cầu (chuyên gia cấp giám đốc chuyên môn)', 'Phát triển chương trình trị liệu mới', 'Triển khai phần mềm theo yêu cầu riêng', 'Tư vấn khai trương chi nhánh mới', 'Tư vấn tại chỗ bổ sung'],
+      addOnGroups: [
+        { t: 'Đào tạo tại chỗ (tại Hà Nội)', items: ['Đào tạo chuyên viên trị liệu mới', 'Đào tạo nâng cao cho nhân viên hiện tại', 'Phát triển và đào tạo chương trình trị liệu mới'] },
+        { t: 'Trực tuyến', items: ['Phần mềm vận hành spa thẩm mỹ', 'Tư vấn với chuyên gia cấp giám đốc (theo giờ)'] }
+      ],
+      addOnPrice: 'Giá sẽ được trao đổi sau',
       condTitle: 'Điều kiện',
       conditions: [
         'Để yêu cầu hỗ trợ, vui lòng gửi yêu cầu ngắn bằng văn bản (nội dung, mục tiêu, thời gian mong muốn). Chúng tôi sẽ gửi báo giá và bắt đầu sau khi được xác nhận.',
-        'Tư vấn theo yêu cầu do chuyên gia cấp giám đốc chuyên môn của BR ACADEMY thực hiện.',
+        'Tư vấn với chuyên gia cấp giám đốc được thực hiện trực tuyến và tính phí theo giờ.',
         'Chi phí đi lại cho công việc tại chỗ được tính riêng theo thực tế.',
         'Báo giá cuối cùng tùy theo thời gian đào tạo, số học viên và phạm vi đào tạo.',
-        'Tư vấn khai trương chi nhánh mới dựa trên việc áp dụng mô hình vận hành hiện tại. Ý tưởng mới hoặc phát triển chương trình riêng được báo giá bổ sung.',
-        'Cách áp dụng phí đào tạo tại chỗ và phí tư vấn tại chỗ khi diễn ra cùng lúc sẽ được thỏa thuận trước.',
-        'Phí sử dụng cơ bản của hệ thống số được tách riêng với chi phí phát triển theo yêu cầu.'
+        'Phí sử dụng cơ bản của phần mềm được tách riêng với chi phí phát triển theo yêu cầu.'
       ],
       termsEyebrow: 'CONTRACT & SERVICE TERMS',
       termsTitle: 'Điều khoản hợp đồng và dịch vụ',
@@ -168,16 +163,18 @@ module.exports = {
       addEyebrow: 'ADDITIONAL PROFESSIONAL SERVICES',
       addTitle: '추가 전문 서비스',
       addDesc: 'MOMORA가 필요할 때 요청하시면 됩니다. 요청마다 견적을 확인하고 합의한 뒤 진행하며, 연간 계약이 없어도 이용할 수 있습니다.',
-      addOnNames: ['신규 테라피스트 교육', '기존 직원 보수교육', '수시 컨설팅 (원장급 전문가)', '신규 테라피 프로그램 개발', '맞춤 소프트웨어 도입', '신규 지점 오픈 컨설팅', '추가 현장 컨설팅'],
+      addOnGroups: [
+        { t: '현지 출장 교육', items: ['신규 테라피스트 교육', '기존 직원 보수교육', '신규 테라피 프로그램 개발 및 교육'] },
+        { t: '온라인 교육', items: ['에스테틱 운영 소프트웨어', '원장급 전문가 컨설팅 (시간당)'] }
+      ],
+      addOnPrice: '가격 별도 협의',
       condTitle: '추가 조건',
       conditions: [
         '지원이 필요하시면 요청 내용(주제, 목표, 희망 일정)을 서면으로 보내 주세요. 견적을 드리고, 확정 후 진행합니다.',
-        '수시 컨설팅은 BR ACADEMY 원장급 전문가가 진행합니다.',
+        '원장급 전문가 컨설팅은 온라인으로 진행하며 시간 단위로 산정합니다.',
         '현장 출장 실비는 별도입니다.',
         '교육 기간, 인원 및 교육 범위에 따라 최종 견적을 산정합니다.',
-        '신규 지점 오픈 컨설팅은 기존 운영 모델 적용 기준입니다. 신규 콘셉트 및 별도 프로그램 개발은 추가 견적입니다.',
-        '현장 교육비와 방문 자문료의 적용 관계는 사전에 협의합니다.',
-        '디지털 시스템 기본 사용료와 별도 맞춤 개발 비용은 구분합니다.'
+        '소프트웨어 기본 사용료와 별도 맞춤 개발 비용은 구분합니다.'
       ],
       termsEyebrow: 'CONTRACT & SERVICE TERMS',
       termsTitle: '계약 및 서비스 제공 조건',

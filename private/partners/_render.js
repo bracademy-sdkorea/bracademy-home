@@ -38,6 +38,9 @@ const PAGE_CSS = `
 .pp-add{border-top:1px solid var(--ink)}
 .pp-add li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line)}
 .pp-add li span{font-size:15px}
+.pp-add li.pp-add-g{display:block;padding:26px 4px 10px;font:500 11px/1.5 var(--en);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line)}
+.pp-add li.pp-add-g:first-child{padding-top:16px}
+.pp-add li em{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .pp-add li b{font:400 clamp(16px,1.6vw,19px)/1.4 var(--disp);color:var(--deep);text-align:right;white-space:nowrap}
 .pp-cond li,.pp-terms li{font-size:14px;line-height:1.85;color:var(--sub);padding:10px 0 10px 22px;position:relative}
 .pp-cond li:before,.pp-terms li:before{content:"";position:absolute;left:2px;top:21px;width:8px;height:1px;background:var(--gold)}
@@ -180,7 +183,11 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
 <ul>${X.planBullets[i].map(b => `<li>${esc(b)}</li>`).join('')}</ul></article>`;
   }).join('');
   const table = GP.planTable(L, { prices: D.prices.map(p => [p.amount, X.perYear.replace(/^\/\s*/, '/ ')]), priceLabel: X.feeLabel });
-  const addOns = D.addOns.map((a, i) => `<li><span>${esc(X.addOnNames[i])}</span><b>${esc(a.price[lang] || a.price.en)}</b></li>`).join('');
+  // 추가 전문 서비스: 그룹(현지 출장 교육 / 온라인) — 가격이 정해지면 항목을 { n: '이름', p: '가격' } 형태로 바꾸면 표시됨
+  const addOns = X.addOnGroups.map(g => `<li class="pp-add-g">${esc(g.t)}</li>` + g.items.map(it => {
+    const n = typeof it === 'string' ? it : it.n, pr = typeof it === 'string' ? '' : it.p;
+    return `<li><span>${esc(n)}</span>${pr ? `<b>${esc(pr)}</b>` : `<em>${esc(X.addOnPrice)}</em>`}</li>`;
+  }).join('')).join('');
   const C = GP.CONTACT;
   const msg = encodeURIComponent(`[BR ACADEMY × ${D.partner}] ${X.title}`);
   const body = `<main>
