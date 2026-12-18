@@ -143,7 +143,7 @@ function bigDays(D, lang, base) {
     const inner = `<b lang="en">DAY ${i + 1}</b><span>${esc(r.title[lang] || r.title.en).replace(/^[^·]*·\s*/, '')}<small>${esc(r.date[lang] || r.date.en)}</small></span><em>${r.html ? '→' : esc(R.soon)}</em>`;
     return r.html ? `<a class="pp-big" href="${base}/${r.id}?lang=${lang}${hash}">${inner}</a>` : `<span class="pp-big off">${inner}</span>`;
   }).join('');
-  return `<div class="pp-bigdays"><div class="pp-bigdays-lb">${esc(R.nav)}</div><div class="pp-bigdays-row">${tiles}</div></div>`;
+  return `<div class="pp-bigdays" id="reports"><div class="pp-bigdays-lb">${esc(R.nav)}</div><div class="pp-bigdays-row">${tiles}</div></div>`;
 }
 const BIG_CSS = `.pp-bigdays{margin:34px 0 6px}
 .pp-bigdays-lb{font:500 11px/1.5 var(--en);letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
@@ -198,7 +198,6 @@ function partnerPage({ lang, partner: D, base, viaLink }) {
   <div class="pp-prep"><b>${esc(X.prepared)}</b><span>${esc(X.meta)}</span></div>
   <div class="pp-intro"><p>${esc(X.intro)}</p><p class="pp-status">${esc(X.status)}</p></div>
 </div></section>
-${reportsHTML(D, lang, base)}
 <section class="gp-sec stone" id="services"><div class="wrap">
   <div class="gp-head"><div><div class="eyebrow">${esc(X.addEyebrow)}</div><h2>${esc(X.addTitle)}</h2></div><p>${esc(X.addDesc)}</p></div>
   <ul class="pp-add">${addOns}</ul>
