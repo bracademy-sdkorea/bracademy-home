@@ -19,7 +19,8 @@ module.exports = {
     { id: 'day2', html: require('./reports/momora-day2.js'), title: { en: 'Day 2 · Postnatal care', vi: 'Ngày 2 · Chăm sóc sau sinh', ko: '2일차 · 산후케어' }, date: { en: '18 Dec 2026', vi: '18/12/2026', ko: '2026.12.18' } },
     { id: 'day3', html: require('./reports/momora-day3.js'), title: { en: 'Day 3 · Scrubbing · Devices · Pelvis', vi: 'Ngày 3 · Scrubbing · Thiết bị · Vùng chậu', ko: '3일차 · 스크러빙 · 기기 · 골반' }, date: { en: '19 Dec 2026', vi: '19/12/2026', ko: '2026.12.19' } },
     { id: 'day4', html: require('./reports/momora-day4.js'), title: { en: 'Day 4 · Head Spa 1', vi: 'Ngày 4 · Head Spa 1', ko: '4일차 · 헤드스파 1일차' }, date: { en: '21 Dec 2026', vi: '21/12/2026', ko: '2026.12.21' } },
-    { id: 'day5', html: require('./reports/momora-day5.js'), title: { en: 'Day 5 · Head Spa 2', vi: 'Ngày 5 · Head Spa 2', ko: '5일차 · 헤드스파 2일차' }, date: { en: '22 Dec 2026', vi: '22/12/2026', ko: '2026.12.22' } }   // html: null 이면 '준비 중'으로 표시
+    { id: 'day5', html: require('./reports/momora-day5.js'), title: { en: 'Day 5 · Head Spa 2', vi: 'Ngày 5 · Head Spa 2', ko: '5일차 · 헤드스파 2일차' }, date: { en: '22 Dec 2026', vi: '22/12/2026', ko: '2026.12.22' } },
+    { id: 'day6', html: require('./reports/momora-day6.js'), title: { en: 'Day 6 · Head Spa 3', vi: 'Ngày 6 · Head Spa 3', ko: '6일차 · 헤드스파 3일차' }, date: { en: '23 Dec 2026', vi: '23/12/2026', ko: '2026.12.23' } }   // html: null 이면 '준비 중'으로 표시
   ],
   reportText: {
     en: { eyebrow: 'ON-SITE TRAINING REPORTS', title: 'On-site training reports', desc: 'Daily reports from the BR ACADEMY on-site training in Hanoi (Korean · Vietnamese).', btn: 'View report', nav: 'TRAINING REPORT', soon: 'Coming soon', back: 'MOMORA main page' },
