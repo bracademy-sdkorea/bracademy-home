@@ -4,6 +4,28 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"해외 교육": "Overseas training",
+"도쿄 · 하와이 · 방콕": "Tokyo · Hawaii · Bangkok",
+"일본 도쿄, 미국 하와이, 태국 방콕에서 현지 교육을 진행했습니다. 각 나라의 에스테틱과 메디컬 스파로 직접 출장을 가서 교육했습니다.": "We delivered on-site training in Tokyo (Japan), Hawaii (USA) and Bangkok (Thailand), travelling to aesthetic and medical spas in each country.",
+"스파비알 프로토콜 교육으로 매장의 서비스를 업그레이드하고, 다양한 고객의 만족을 이끌어냈습니다.": "Training in the SPA BR protocol upgraded each spa's services and earned the satisfaction of a wide range of clients.",
+"국가 (일본 · 미국 · 태국)": "countries (Japan · USA · Thailand)",
+"도쿄": "Tokyo",
+"하와이 · 방콕": "Hawaii · Bangkok",
+"출장 교육": "On-site",
+"에스테틱 & 메디컬 스파": "Aesthetic & medical spas",
+"프로토콜 교육": "protocol training",
+"지역": "Locations",
+"일본 도쿄, 미국 하와이, 태국 방콕": "Tokyo, Japan · Hawaii, USA · Bangkok, Thailand",
+"방식": "Format",
+"현지 매장으로 출장 교육": "Training delivered at the local spa",
+"대상": "Clients",
+"내용": "Content",
+"스파비알 프로토콜 교육": "SPA BR protocol training",
+"목표": "Goal",
+"매장 서비스 업그레이드": "Upgrade the spa's services",
+"결과": "Result",
+"다양한 고객의 만족": "Satisfaction across a wide range of clients",
+
 "웰니스 스파": "Wellness spa",
 "특수한 스톤 파형을 이용한 웰니스 테라피 및 스파 SOP 개발": "Wellness therapy using special stone waveforms, and spa SOP development",
 "면역공방": "Myeonyeok Gongbang",
