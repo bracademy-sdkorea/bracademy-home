@@ -4,6 +4,25 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"면역공방": "Myeonyeok Gongbang",
+"웰니스 스파 리브랜딩": "Wellness spa rebranding",
+"기존의 구식 사우나를 웰니스 스파 형태로 바꾼 리브랜딩 프로젝트입니다. COO로 근무하며 메뉴 구성, 직원 교육, SOP를 직접 만들었습니다.": "A rebranding project that turned an old-style sauna into a wellness spa. Working as COO, we built the menu, staff training and SOPs ourselves.",
+"청담을 시작으로 설해원, 한남 등 4개 매장 오픈을 함께했습니다.": "Starting in Cheongdam, we supported the opening of four locations including Seolhaewon and Hannam.",
+"매장 오픈": "locations opened",
+"운영 총괄 근무": "operations lead",
+"청담": "Cheongdam",
+"설해원 · 한남 등": "Seolhaewon · Hannam and more",
+"리브랜딩 · 운영 기간 (2023~2024년)": "rebranding & operations (2023–2024)",
+"콘셉트": "Concept",
+"구식 사우나를 웰니스 스파로 전환": "Old-style sauna turned into a wellness spa",
+"역할": "Role",
+"COO로 매장 운영 총괄": "Led store operations as COO",
+"웰니스 스파 메뉴 구성": "Wellness spa menu design",
+"직원 교육 프로그램 운영": "Staff training program",
+"매장 운영 SOP 제작": "Store operation SOPs",
+"오픈": "Opening",
+"청담·설해원·한남 등 4개 매장 오픈": "Opened four locations including Cheongdam, Seolhaewon and Hannam",
+
 /* ── 메뉴 · 공통 ── */
 /* ── 글로벌 파트너십 (홈 섹션) ── */
 "운영 및 성장 파트너십": "Operation & Growth Partnership",

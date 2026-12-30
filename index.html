@@ -1581,6 +1581,7 @@ window.SITE = {
     "messengers": { "whatsapp": "821054319782", "line": "@125uwzpo", "instagram": "spabr_global" },
     "sheetUrl": "https://script.google.com/macros/s/AKfycbzHTXOIxItD_mFk_7Ddkeu4gRIv2DvdKM4JTgEt_-0FtdsVpgCJWoVdufH8fwCxkhiivQ/exec",
     "terms": ["수집 항목: 성함 또는 업체명, 휴대폰 번호, 이메일, 국가·도시, 문의 내용", "이용 목적: 창업 상담 연락과 제안서 안내", "보유 기간: 상담 신청일로부터 1년"],
+    "moreCases": [{"tab": "국내 창업", "case": {"title": ["면역공방", "웰니스 스파 리브랜딩"], "paras": ["기존의 구식 사우나를 웰니스 스파 형태로 바꾼 리브랜딩 프로젝트입니다. COO로 근무하며 메뉴 구성, 직원 교육, SOP를 직접 만들었습니다.", "청담을 시작으로 설해원, 한남 등 4개 매장 오픈을 함께했습니다."], "nums": [["4", "매장 오픈"], ["COO", "운영 총괄 근무"], ["청담", "설해원 · 한남 등"], ["2023–24", "리브랜딩 · 운영 기간 (2023~2024년)"]], "did": [["콘셉트", "구식 사우나를 웰니스 스파로 전환"], ["역할", "COO로 매장 운영 총괄"], ["메뉴", "웰니스 스파 메뉴 구성"], ["교육", "직원 교육 프로그램 운영"], ["SOP", "매장 운영 SOP 제작"], ["오픈", "청담·설해원·한남 등 4개 매장 오픈"]]}}],
     "regions": [
       {
         "key": "kr",
@@ -2620,7 +2621,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   }
   function caseSection(r){
     const all=(S.startup.regions||[]).filter(x=>x.case);
-    const list=[...all.filter(x=>x.key===r.key),...all.filter(x=>x.key!==r.key)];
+    const list=[...all.filter(x=>x.key===r.key),...all.filter(x=>x.key!==r.key),...(S.startup.moreCases||[])];
     const slide=(x,i)=>{const c=x.case;return `<div class="su-casegrid su-slide${i===0?' on':''}" data-i="${i}"${i?' hidden':''}><div class="txt">${list.length>1?'':`<div class="eyebrow">CASE STUDY</div>`}<h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div>`;};
     const nav=list.length>1?`<div class="su-casehead"><div><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">창업 지원 사례 <span class="su-casen">${list.length}건</span></h2></div><div class="su-arrows"><button type="button" class="su-arr" data-su-case="-1" aria-label="이전 사례">←</button><button type="button" class="su-arr" data-su-case="1" aria-label="다음 사례">→</button></div></div><div class="su-casetabs" role="tablist">${list.map((x,i)=>`<button type="button" role="tab" class="su-casetab${i===0?' on':''}" data-su-case-go="${i}" aria-selected="${i===0}"><span class="no">${String(i+1).padStart(2,'0')} · ${esc(x.tab)}</span><b>${x.case.title.map(esc).join(' ')}</b><span class="meta">${x.case.nums.slice(0,2).map(n=>esc(n[0])+' '+esc(n[1])).join(' · ')}</span></button>`).join('')}</div>`:'';
     return `<section class="su-case" id="su-case"><div class="wrap">${nav}<div class="su-cases">${list.map(slide).join('')}</div></div></section>`;
