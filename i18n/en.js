@@ -1233,6 +1233,8 @@ window.BR_I18N_EN = {
 "3 운영 지점 (청담·정자·영등포) · 10년+ 에스테틱 현장 경력": "3 branches (Cheongdam, Jeongja, Yeongdeungpo) · 10+ years in esthetics",
 "면역공방 웰니스 스파 리브랜딩": "Myeonyeok Gongbang wellness spa rebranding",
 "4 매장 오픈 · 웰니스 스파": "4 locations opened · Wellness spa",
-"도쿄 · 하와이 · 방콕 현지 출장 교육": "On-site training in Tokyo · Hawaii · Bangkok"
+"도쿄 · 하와이 · 방콕 현지 출장 교육": "On-site training in Tokyo · Hawaii · Bangkok",
+"스파비알 관리실": "SPA.BR treatment room",
+"파크비알 청담본점 외관": "PARC.BR Cheongdam flagship"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
