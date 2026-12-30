@@ -4,6 +4,8 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"현지 출장 교육": "On-site training abroad",
+"일본 · 미국 · 태국 현지 스파": "Spas in Japan · USA · Thailand",
 "해외 교육": "Overseas training",
 "도쿄 · 하와이 · 방콕": "Tokyo · Hawaii · Bangkok",
 "일본 도쿄, 미국 하와이, 태국 방콕에서 현지 교육을 진행했습니다. 각 나라의 에스테틱과 메디컬 스파로 직접 출장을 가서 교육했습니다.": "We delivered on-site training in Tokyo (Japan), Hawaii (USA) and Bangkok (Thailand), travelling to aesthetic and medical spas in each country.",
