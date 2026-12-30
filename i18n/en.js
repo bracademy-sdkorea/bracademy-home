@@ -1224,7 +1224,6 @@ window.BR_I18N_EN = {
 "운영 중인 스파에 한국식 스킨케어, 산전·산후, 헤드스파 메뉴를 넣고 싶어요": "I want to add Korean skin care, pre/postnatal or head spa menus to my spa",
 "새 스파를 준비 중인데 개점 전 직원 교육만 필요해요": "I'm preparing a new spa and only need staff training before opening",
 "창업 지원 사례": "Startup support cases",
-"4건": "(4)",
 "10년+": "10+",
 "이전 사례": "Previous case",
 "다음 사례": "Next case",
