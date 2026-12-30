@@ -4,6 +4,8 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"스파비알 영등포점 입구": "SPA BR Yeongdeungpo entrance",
+"스파비알 브로슈어 · CSC 케어 시스템": "SPA BR brochure · CSC care system",
 "스파비알 CSC 시스템 · 셀룰러·커스터마이즈드 스킨케어": "SPA BR CSC system · cellular & customized skincare",
 "스파비알 CSC 3단계 피부 개선 프로토콜": "SPA BR CSC 3-step skin improvement protocol",
 "스파비알 브랜치숍 · 영등포점·정자점": "SPA BR branches · Yeongdeungpo & Jeongja",
