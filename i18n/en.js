@@ -4,6 +4,7 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"청담을 시작으로 제주, 한남 등 4개 매장 오픈을 함께했습니다.": "Starting in Cheongdam, we supported the opening of four locations including Jeju and Hannam.",
 "특수한 스톤 파형": "Special stone waveforms",
 "루마니아 현지 스파 교육": "On-site spa training in Romania",
 "도쿄 · 하와이 · 방콕 · 루마니아 · 베트남": "Tokyo · Hawaii · Bangkok · Romania · Vietnam",
