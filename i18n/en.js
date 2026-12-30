@@ -4,6 +4,12 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"도쿄 · 하와이 · 방콕 · 루마니아": "Tokyo · Hawaii · Bangkok · Romania",
+"일본 도쿄, 미국 하와이, 태국 방콕, 루마니아에서 현지 교육을 진행했습니다. 각 나라의 에스테틱과 메디컬 스파로 직접 출장을 가서 교육했습니다.": "We delivered on-site training in Tokyo (Japan), Hawaii (USA), Bangkok (Thailand) and Romania, travelling to aesthetic and medical spas in each country.",
+"국가 (일본 · 미국 · 태국 · 루마니아)": "countries (Japan · USA · Thailand · Romania)",
+"일본 도쿄, 미국 하와이, 태국 방콕, 루마니아": "Tokyo, Japan · Hawaii, USA · Bangkok, Thailand · Romania",
+"일본 · 미국 · 태국 · 루마니아 현지 스파": "Spas in Japan · USA · Thailand · Romania",
+
 "스파비알 영등포점 입구": "SPA BR Yeongdeungpo entrance",
 "스파비알 브로슈어 · CSC 케어 시스템": "SPA BR brochure · CSC care system",
 "스파비알 CSC 시스템 · 셀룰러·커스터마이즈드 스킨케어": "SPA BR CSC system · cellular & customized skincare",
