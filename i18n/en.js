@@ -402,6 +402,9 @@ window.BR_I18N_EN = {
 "EXO-RSC 세미나": "EXO-RSC Seminar",
 "EXOSKIN ACADEMY · EXO-RSC 세미나": "EXOSKIN ACADEMY · EXO-RSC Seminar",
 "EXOSKIN ACADEMY · 김수진 대표원장 강의": "EXOSKIN ACADEMY · Lecture by Founding Director Sujin Kim",
+"EXOSKIN ACADEMY · 엑소코바이오 본사 세미나": "EXOSKIN ACADEMY · Seminar at ExoCoBio HQ",
+"지난 세미나 · 엑소코바이오 본사": "Previous seminar · ExoCoBio HQ",
+"엑소스킨아카데미 세미나 단체 사진 · 엑소코바이오 본사": "EXOSKIN ACADEMY seminar group photo · ExoCoBio HQ",
 "EXOSKIN ACADEMY · 해외 강사 세션": "EXOSKIN ACADEMY · International guest session",
 "해외 강사 세션": "International guest session",
 
