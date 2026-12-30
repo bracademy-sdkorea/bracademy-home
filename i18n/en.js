@@ -4,6 +4,8 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"웰니스 스파": "Wellness spa",
+"특수한 스톤 파형을 이용한 웰니스 테라피 및 스파 SOP 개발": "Wellness therapy using special stone waveforms, and spa SOP development",
 "면역공방": "Myeonyeok Gongbang",
 "웰니스 스파 리브랜딩": "Wellness spa rebranding",
 "기존의 구식 사우나를 웰니스 스파 형태로 바꾼 리브랜딩 프로젝트입니다. COO로 근무하며 메뉴 구성, 직원 교육, SOP를 직접 만들었습니다.": "A rebranding project that turned an old-style sauna into a wellness spa. Working as COO, we built the menu, staff training and SOPs ourselves.",
