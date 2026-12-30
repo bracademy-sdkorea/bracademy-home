@@ -4,6 +4,10 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"MOMORA 브랜드 런칭 행사 무대": "MOMORA brand launch event stage",
+"MOMORA 브랜드 런칭 행사장": "MOMORA brand launch event hall",
+"현장교육 수료식 · 수료증을 든 교육생들": "On-site training graduation · trainees with certificates",
+"현장교육 수료식 · 산전산후 교육생들": "On-site training graduation · prenatal & postnatal trainees",
 "현지 출장 교육": "On-site training abroad",
 "일본 · 미국 · 태국 현지 스파": "Spas in Japan · USA · Thailand",
 "해외 교육": "Overseas training",
