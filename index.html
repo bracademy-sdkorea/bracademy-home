@@ -747,6 +747,35 @@ body.jv-open{overflow:hidden}
 @media(max-width:900px){.su-route{grid-template-columns:repeat(2,minmax(0,1fr))}.su-route:before{display:none}.su-chgrid,.su-casegrid,.su-ctagrid{grid-template-columns:minmax(0,1fr)}.su-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.su-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.su-hero{padding:44px 0 64px}.su-tabs a{min-width:0;flex:1;padding:10px 14px}.su-tabs{width:100%}.su-route{grid-template-columns:minmax(0,1fr);padding-left:24px}.su-route:after{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:var(--su-mute)}.su-st{padding:22px 20px 20px 72px}.su-st .dot{top:20px;left:12px;transform:none;width:42px;height:42px}.su-opts,.su-did{grid-template-columns:minmax(0,1fr)}.su-choose,.su-case,.su-flow,.su-cta{padding:64px 0}.su-steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.su-st{transition:none}.su-route.pick .su-st.hit{transform:none}}
+
+/* case study v2 */
+.su-cs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px 64px;align-items:end}
+.su-cs-txt .su-h2{color:var(--ink);font-size:clamp(26px,3vw,38px);margin:14px 0 22px}
+.su-cs-txt p{color:var(--su-body);font-size:15px;line-height:1.95;margin:0 0 12px;max-width:34em;word-break:keep-all}
+.su-cs-nums{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;border-top:1px solid var(--ink)}
+.su-cs-nums>div{padding:22px 18px 4px 0;border-right:1px solid var(--su-line);padding-left:18px}
+.su-cs-nums>div:first-child{padding-left:0}.su-cs-nums>div:last-child{border-right:0}
+.su-cs-nums dt{font:300 clamp(24px,2.5vw,36px)/1.05 var(--en);color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.su-cs-nums dt.ko{font:400 clamp(18px,1.8vw,22px)/1.35 var(--serif);white-space:normal;word-break:keep-all;letter-spacing:-.03em}
+.su-cs-nums dd{margin:12px 0 0;display:grid;gap:2px;word-break:keep-all}
+.su-cs-nums dd span{font-size:13px;color:var(--ink)}
+.su-cs-nums dd small{font-size:12px;color:var(--su-mute)}
+.su-cs-photos{display:grid;gap:10px;margin-top:44px}
+.su-cs-photos.n1{grid-template-columns:minmax(0,1fr)}.su-cs-photos.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.su-cs-photos.n3{grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,1fr)}.su-cs-photos.n3 a:first-child{grid-row:1/3}
+.su-cs-photos.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.su-cs-photos a{display:block;overflow:hidden;background:#e7e1d8}
+.su-cs-photos img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.su-cs-photos.n3 a:first-child img{aspect-ratio:auto;min-height:100%}
+.su-cs-photos a:hover img{transform:scale(1.03)}
+.su-cs-photos a.page{background:#fff;border:1px solid var(--su-line)}.su-cs-photos a.page img{object-fit:contain;padding:10px}
+.su-cs-did{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--su-line);border:1px solid var(--su-line)}
+.su-cs-did li{background:var(--su-card);padding:22px 22px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-content:start}
+.su-cs-did em{font:400 11px/1.9 var(--en);font-style:normal;letter-spacing:.14em;color:var(--su-acc);grid-row:1/3}
+.su-cs-did b{font:500 15px var(--sans);color:var(--ink)}
+.su-cs-did span{font-size:14px;line-height:1.75;color:var(--su-body);word-break:keep-all}
+@media(max-width:900px){.su-cs-top{grid-template-columns:minmax(0,1fr);gap:28px}.su-cs-did{grid-template-columns:repeat(2,minmax(0,1fr))}.su-cs-photos.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.su-cs-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.su-cs-nums>div{padding:18px 12px 14px;border-bottom:1px solid var(--su-line)}.su-cs-nums>div:nth-child(2n){border-right:0}.su-cs-nums>div:nth-child(2n+1){padding-left:0}.su-cs-photos{margin-top:28px;gap:6px}.su-cs-photos.n3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.su-cs-photos.n3 a:first-child{grid-row:auto;grid-column:1/-1}.su-cs-photos.n3 a:first-child img{aspect-ratio:16/10}.su-cs-did{grid-template-columns:minmax(0,1fr);margin-top:28px}}
 </style>
 </head>
 <body>
@@ -2624,7 +2653,8 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   function caseSection(r){
     const all=(S.startup.regions||[]).filter(x=>x.case);
     const list=[...all.filter(x=>x.key===r.key),...all.filter(x=>x.key!==r.key),...(S.startup.moreCases||[])];
-    const slide=(x,i)=>{const c=x.case;return `<div class="su-casegrid su-slide${i===0?' on':''}" data-i="${i}"${i?' hidden':''}><div class="txt">${list.length>1?'':`<div class="eyebrow">CASE STUDY</div>`}<h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}${(c.imgs||[]).length?`<div class="su-casephotos">${c.imgs.map(m=>`<a href="${esc(m.src)}" target="_blank" rel="noopener"${m.fit?` class="${esc(m.fit)}"`:''}><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"${m.pos?` style="object-position:${esc(m.pos)}"`:''}></a>`).join('')}</div>`:''}</div><div><div class="su-nums"${c.nums.length!==4?` style="grid-template-columns:repeat(${c.nums.length},minmax(0,1fr))"`:''}>${c.nums.map(n=>`<div><b${/[가-힣]{2,}/.test(n[0])&&n[0].length>3?' class="ko"':''}>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div>`;};
+    const numLabel=t=>{const m=String(t).match(/^(.*?)\s*\((.+)\)\s*$/);return m?`<span>${esc(m[1])}</span><small>${esc(m[2])}</small>`:`<span>${esc(t)}</span>`;};
+    const slide=(x,i)=>{const c=x.case, imgs=c.imgs||[];return `<div class="su-slide su-cs${i===0?' on':''}" data-i="${i}"${i?' hidden':''}><div class="su-cs-top"><div class="su-cs-txt">${list.length>1?'':`<div class="eyebrow">CASE STUDY</div>`}<h2 class="su-h2">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><dl class="su-cs-nums" style="--n:${c.nums.length}">${c.nums.map(n=>`<div><dt${/[가-힣]{2,}/.test(n[0])&&n[0].length>3?' class="ko"':''}>${esc(n[0])}</dt><dd>${numLabel(n[1])}</dd></div>`).join('')}</dl></div>${imgs.length?`<div class="su-cs-photos n${Math.min(imgs.length,4)}">${imgs.map(m=>`<a href="${esc(m.src)}" target="_blank" rel="noopener"${m.fit?` class="${esc(m.fit)}"`:''}><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"${m.pos?` style="object-position:${esc(m.pos)}"`:''}></a>`).join('')}</div>`:''}<ol class="su-cs-did">${c.did.map((d,k)=>`<li><em>${String(k+1).padStart(2,'0')}</em><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ol></div>`;};
     const nav=list.length>1?`<div class="su-casehead"><div><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">창업 지원 사례</h2></div><div class="su-arrows"><button type="button" class="su-arr" data-su-case="-1" aria-label="이전 사례">←</button><button type="button" class="su-arr" data-su-case="1" aria-label="다음 사례">→</button></div></div><div class="su-casetabs" role="tablist">${list.map((x,i)=>`<button type="button" role="tab" class="su-casetab${i===0?' on':''}" data-su-case-go="${i}" aria-selected="${i===0}"><span class="no">${String(i+1).padStart(2,'0')} · ${esc(x.tab)}</span><b>${esc(x.case.short||x.case.title.join(' '))}</b><span class="meta">${x.case.meta?esc(x.case.meta):x.case.nums.slice(0,2).map(n=>esc(n[0])+(n[1].length>20?'':' '+esc(n[1]))).join(' · ')}</span></button>`).join('')}</div>`:'';
     return `<section class="su-case" id="su-case"><div class="wrap">${nav}<div class="su-cases">${list.map(slide).join('')}</div></div></section>`;
   }
