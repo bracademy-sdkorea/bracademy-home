@@ -633,6 +633,7 @@ body.jv-open{overflow:hidden}
 .su-opt[aria-pressed=true] i{color:#f7f4ef}
 .su-answer{margin-top:14px;font-size:14px;color:var(--su-acc);min-height:1.7em}
 .su-case{background:var(--bg);padding:96px 0}
+.su-casenav{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-bottom:28px}.su-casecount{font:400 15px var(--en);color:var(--su-body)}.su-casecount b{color:var(--ink);font-weight:600}.su-slide[hidden]{display:none}
 .su-casegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px 64px;align-items:start}
 .su-casegrid .txt{display:grid;gap:16px;color:var(--su-body);font-size:15px}
 .su-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--su-line);border:1px solid var(--su-line);margin-bottom:24px}
@@ -2617,6 +2618,13 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     if(!(items||[]).length) return '';
     return `<section class="su-team${tone?' '+tone:''}" id="sec-${id}"><div class="wrap"><div class="su-teamhead"><div><div class="eyebrow">${esc(eb)}</div><h2 class="su-h2">${esc(title)}</h2><p class="sub">${esc(sub)}</p></div><div class="su-arrows"><button type="button" class="su-arr" data-su-scroll="-1" data-rail="${id}" aria-label="이전">←</button><button type="button" class="su-arr" data-su-scroll="1" data-rail="${id}" aria-label="다음">→</button></div></div><div class="su-rail" id="${id}" tabindex="0" aria-label="${esc(title)}">${items.map(t=>`<figure><img src="${esc(t.src)}" alt="${esc(t.alt)}" loading="lazy"></figure>`).join('')}</div></div></section>`;
   }
+  function caseSection(r){
+    const all=(S.startup.regions||[]).filter(x=>x.case);
+    const list=[...all.filter(x=>x.key===r.key),...all.filter(x=>x.key!==r.key)];
+    const slide=(x,i)=>{const c=x.case;return `<div class="su-casegrid su-slide${i===0?' on':''}" data-i="${i}"${i?' hidden':''}><div class="txt"><div class="eyebrow">CASE STUDY · ${esc(x.tab)}</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div>`;};
+    const nav=list.length>1?`<div class="su-casenav"><span class="su-casecount" aria-live="polite"><b>1</b> / ${list.length}</span><div class="su-arrows"><button type="button" class="su-arr" data-su-case="-1" aria-label="이전 사례">←</button><button type="button" class="su-arr" data-su-case="1" aria-label="다음 사례">→</button></div></div>`:'';
+    return `<section class="su-case" id="su-case"><div class="wrap">${nav}<div class="su-cases">${list.map(slide).join('')}</div></div></section>`;
+  }
   function startupHTML(key) {
     const r=startupRegion(key); if(!r) return '';
     const R=S.startup.regions;
@@ -2631,7 +2639,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     <section class="su-choose" id="su-choose"><div class="wrap su-chgrid"><div><div class="eyebrow">FIND YOUR PACKAGE</div><h2 class="su-h2">어떤 패키지가 맞을까요</h2><p class="sub">지금 상황과 가장 가까운 것을 눌러 보세요. 맞는 패키지가 위에서 표시됩니다. 패키지는 따로 또는 묶어서 계약할 수 있습니다.</p></div><div><div class="su-opts" id="suOpts">${r.situations.map(s=>`<button class="su-opt" type="button" aria-pressed="false" data-su-k="${esc(s[1])}"><i>${esc(s[1])}</i><span>${esc(s[0])}</span></button>`).join('')}</div><p class="su-answer" id="suAnswer" aria-live="polite"></p><button type="button" class="su-ask su-ask2" id="suAskRec" hidden>추천 패키지로 바로 상담하기 →</button></div></div></section>
     ${suRail('suMenus','SIGNATURE PROGRAMS','교육하는 시그니처 메뉴','스파비알·파크비알에서 실제로 운영하는 메뉴를 그대로 가르쳐 드립니다.',(r.key==='kr'?S.startup.menus:(S.startup.menusEn||S.startup.menus)),'alt')}
     ${suFilms()}
-    <section class="su-case" id="su-case"><div class="wrap su-casegrid"><div class="txt"><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><div class="su-nums">${c.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><ul class="su-did">${c.did.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div></section>
+    ${caseSection(r)}
     ${suRail('suTeam','WHO GUIDES YOU','함께하는 원장과 매장','매장을 직접 운영하는 원장들이 교육부터 오픈까지 함께합니다.',r.team)}
     ${suRail('suMedia','ON AIR & ON SITE','방송과 현장에서 쌓아 온 경험','방송 출연, 브랜드 촬영, 해외 라이브 시연까지 현장에서 직접 보여 드려 온 기술입니다.',S.startup.media,'alt wide')}
     <section class="su-flow"><div class="wrap"><div class="eyebrow">PROCESS</div><h2 class="su-h2">진행 절차</h2><ol class="su-steps">${steps.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></div></section>
@@ -2677,6 +2685,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     if(!was) b.setAttribute('aria-pressed','true');
     startupPick(was?'':b.dataset.suK);
   });
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-su-case]'); if(!b) return; const sec=b.closest('.su-case'); const sl=[...sec.querySelectorAll('.su-slide')]; let i=sl.findIndex(x=>!x.hidden); sl[i].hidden=true; sl[i].classList.remove('on'); i=(i+(+b.dataset.suCase)+sl.length)%sl.length; sl[i].hidden=false; sl[i].classList.add('on'); const c=sec.querySelector('.su-casecount b'); if(c) c.textContent=i+1; });
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-su-scroll]'); if(!b) return; const rail=document.getElementById(b.dataset.rail); if(!rail) return; const f=rail.querySelector('figure'); rail.scrollBy({left:(+b.dataset.suScroll)*((f?f.getBoundingClientRect().width:300)+16)*2,behavior:'smooth'}); });
   const suJump=id=>{const el=document.getElementById(id); if(!el) return; const sub=document.querySelector('.su-sub'); const off=header.offsetHeight+(sub&&id!=='startup'?sub.offsetHeight:0)+8; window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:'smooth'});};
   document.addEventListener('click',e=>{
