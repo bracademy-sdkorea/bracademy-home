@@ -15,7 +15,7 @@ window.BR_I18N_EN = {
 "관리 영상": "Care videos",
 
 "일본 현지 에스테틱 교육": "On-site aesthetic training in Japan",
-"청담을 시작으로 제주, 한남 등 4개 매장 오픈을 함께했습니다.": "Starting in Cheongdam, we supported the opening of four locations including Jeju and Hannam.",
+"테라스톤을 브랜딩하고, 건식 사우나 공법 및 테라피 프로토콜 개발을 통해 청담을 시작으로 제주, 한남 등 4개 매장 오픈을 함께했습니다.": "We branded Terrastone and developed its dry sauna construction method and therapy protocols, supporting the opening of four locations — starting in Cheongdam, then Jeju, Hannam and more.",
 "특수한 스톤 파형": "Special stone waveforms",
 "루마니아 현지 스파 교육": "On-site spa training in Romania",
 "도쿄 · 하와이 · 방콕 · 루마니아 · 베트남": "Tokyo · Hawaii · Bangkok · Romania · Vietnam",
