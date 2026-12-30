@@ -4,6 +4,7 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"산전·산후 현장교육 실습": "Prenatal & postnatal on-site training practice",
 "청담·정자·영등포 3개 지점": "3 branches · Cheongdam, Jeongja, Yeongdeungpo",
 "일본·미국·태국·루마니아·베트남": "Japan · USA · Thailand · Romania · Vietnam",
 "4개 매장 오픈 · 웰니스 스파": "4 locations opened · wellness spa",
