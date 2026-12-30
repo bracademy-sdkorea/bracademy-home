@@ -749,17 +749,20 @@ body.jv-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.su-st{transition:none}.su-route.pick .su-st.hit{transform:none}}
 
 /* case study v2 */
-.su-cs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px 64px;align-items:end}
+.su-cs-top{display:block}
+.su-cs-txt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 64px;align-items:start}.su-cs-txt>.eyebrow,.su-cs-txt>.su-h2{grid-column:1}.su-cs-txt>.su-h2{grid-row:1/span 3;margin-top:0}.su-cs-txt>p{grid-column:2;max-width:none}
+@media(max-width:900px){.su-cs-txt{grid-template-columns:minmax(0,1fr)}.su-cs-txt>.su-h2,.su-cs-txt>p{grid-column:1;grid-row:auto}}
 .su-cs-txt .su-h2{color:var(--ink);font-size:clamp(26px,3vw,38px);margin:14px 0 22px}
 .su-cs-txt p{color:var(--su-body);font-size:15px;line-height:1.95;margin:0 0 12px;max-width:34em;word-break:keep-all}
-.su-cs-nums{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;border-top:1px solid var(--ink)}
-.su-cs-nums>div{padding:22px 18px 4px 0;border-right:1px solid var(--su-line);padding-left:18px}
-.su-cs-nums>div:first-child{padding-left:0}.su-cs-nums>div:last-child{border-right:0}
-.su-cs-nums dt{font:300 clamp(24px,2.5vw,36px)/1.05 var(--en);color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
-.su-cs-nums dt.ko{font:400 clamp(18px,1.8vw,22px)/1.35 var(--serif);white-space:normal;word-break:keep-all;letter-spacing:-.03em}
-.su-cs-nums dd{margin:12px 0 0;display:grid;gap:2px;word-break:keep-all}
-.su-cs-nums dd span{font-size:13px;color:var(--ink)}
-.su-cs-nums dd small{font-size:12px;color:var(--su-mute)}
+.su-cs-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;background:var(--su-card);border:1px solid var(--su-line);padding:6px 26px}
+.su-cs-nums>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;padding:18px 0;border-bottom:1px solid var(--su-line)}
+.su-cs-nums>div:nth-child(odd){padding-right:22px}.su-cs-nums>div:nth-child(even){padding-left:22px;border-left:1px solid var(--su-line)}
+.su-cs-nums>div:nth-last-child(-n+2):nth-child(odd),.su-cs-nums>div:last-child{border-bottom:0}
+.su-cs-nums dt{font:400 20px/1.35 var(--serif);color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+.su-cs-nums dt.ko{font:400 17px/1.4 var(--serif)}
+.su-cs-nums dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;word-break:keep-all}
+.su-cs-nums dd span{font:500 11px var(--en),var(--sans);letter-spacing:.08em;color:var(--su-acc)}
+.su-cs-nums dd small{font-size:11px;color:var(--su-mute)}
 .su-cs-photos{display:grid;gap:10px;margin-top:44px}
 .su-cs-photos.n1{grid-template-columns:minmax(0,1fr)}.su-cs-photos.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .su-cs-photos.n3{grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,1fr)}.su-cs-photos.n3 a:first-child{grid-row:1/3}
@@ -775,7 +778,7 @@ body.jv-open{overflow:hidden}
 .su-cs-did b{font:500 15px var(--sans);color:var(--ink)}
 .su-cs-did span{font-size:14px;line-height:1.75;color:var(--su-body);word-break:keep-all}
 @media(max-width:900px){.su-cs-top{grid-template-columns:minmax(0,1fr);gap:28px}.su-cs-did{grid-template-columns:repeat(2,minmax(0,1fr))}.su-cs-photos.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.su-cs-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.su-cs-nums>div{padding:18px 12px 14px;border-bottom:1px solid var(--su-line)}.su-cs-nums>div:nth-child(2n){border-right:0}.su-cs-nums>div:nth-child(2n+1){padding-left:0}.su-cs-photos{margin-top:28px;gap:6px}.su-cs-photos.n3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.su-cs-photos.n3 a:first-child{grid-row:auto;grid-column:1/-1}.su-cs-photos.n3 a:first-child img{aspect-ratio:16/10}.su-cs-did{grid-template-columns:minmax(0,1fr);margin-top:28px}}
+@media(max-width:600px){.su-cs-nums{padding:2px 18px}.su-cs-nums>div:nth-child(odd){padding-right:14px}.su-cs-nums>div:nth-child(even){padding-left:14px}.su-cs-photos{margin-top:28px;gap:6px}.su-cs-photos.n3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.su-cs-photos.n3 a:first-child{grid-row:auto;grid-column:1/-1}.su-cs-photos.n3 a:first-child img{aspect-ratio:16/10}.su-cs-did{grid-template-columns:minmax(0,1fr);margin-top:28px}}
 </style>
 </head>
 <body>
@@ -2654,7 +2657,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const all=(S.startup.regions||[]).filter(x=>x.case);
     const list=[...all.filter(x=>x.key===r.key),...all.filter(x=>x.key!==r.key),...(S.startup.moreCases||[])];
     const numLabel=t=>{const m=String(t).match(/^(.*?)\s*\((.+)\)\s*$/);return m?`<span>${esc(m[1])}</span><small>${esc(m[2])}</small>`:`<span>${esc(t)}</span>`;};
-    const slide=(x,i)=>{const c=x.case, imgs=c.imgs||[];return `<div class="su-slide su-cs${i===0?' on':''}" data-i="${i}"${i?' hidden':''}><div class="su-cs-top"><div class="su-cs-txt">${list.length>1?'':`<div class="eyebrow">CASE STUDY</div>`}<h2 class="su-h2">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><dl class="su-cs-nums" style="--n:${c.nums.length}">${c.nums.map(n=>`<div><dt${/[가-힣]{2,}/.test(n[0])&&n[0].length>3?' class="ko"':''}>${esc(n[0])}</dt><dd>${numLabel(n[1])}</dd></div>`).join('')}</dl></div>${imgs.length?`<div class="su-cs-photos n${Math.min(imgs.length,4)}">${imgs.map(m=>`<a href="${esc(m.src)}" target="_blank" rel="noopener"${m.fit?` class="${esc(m.fit)}"`:''}><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"${m.pos?` style="object-position:${esc(m.pos)}"`:''}></a>`).join('')}</div>`:''}<ol class="su-cs-did">${c.did.map((d,k)=>`<li><em>${String(k+1).padStart(2,'0')}</em><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ol></div>`;};
+    const slide=(x,i)=>{const c=x.case, imgs=c.imgs||[];return `<div class="su-slide su-cs${i===0?' on':''}" data-i="${i}"${i?' hidden':''}><div class="su-cs-top"><div class="su-cs-txt">${list.length>1?'':`<div class="eyebrow">CASE STUDY</div>`}<h2 class="su-h2">${c.title.map(esc).join('<br>')}</h2>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>${imgs.length?`<div class="su-cs-photos n${Math.min(imgs.length,4)}">${imgs.map(m=>`<a href="${esc(m.src)}" target="_blank" rel="noopener"${m.fit?` class="${esc(m.fit)}"`:''}><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"${m.pos?` style="object-position:${esc(m.pos)}"`:''}></a>`).join('')}</div>`:''}<ol class="su-cs-did">${c.did.map((d,k)=>`<li><em>${String(k+1).padStart(2,'0')}</em><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ol></div>`;};
     const nav=list.length>1?`<div class="su-casehead"><div><div class="eyebrow">CASE STUDY</div><h2 class="su-h2" style="color:var(--ink)">창업 지원 사례</h2></div><div class="su-arrows"><button type="button" class="su-arr" data-su-case="-1" aria-label="이전 사례">←</button><button type="button" class="su-arr" data-su-case="1" aria-label="다음 사례">→</button></div></div><div class="su-casetabs" role="tablist">${list.map((x,i)=>`<button type="button" role="tab" class="su-casetab${i===0?' on':''}" data-su-case-go="${i}" aria-selected="${i===0}"><span class="no">${String(i+1).padStart(2,'0')} · ${esc(x.tab)}</span><b>${esc(x.case.short||x.case.title.join(' '))}</b><span class="meta">${x.case.meta?esc(x.case.meta):x.case.nums.slice(0,2).map(n=>esc(n[0])+(n[1].length>20?'':' '+esc(n[1]))).join(' · ')}</span></button>`).join('')}</div>`:'';
     return `<section class="su-case" id="su-case"><div class="wrap">${nav}<div class="su-cases">${list.map(slide).join('')}</div></div></section>`;
   }
