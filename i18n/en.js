@@ -970,7 +970,7 @@ window.BR_I18N_EN = {
 "베트남 하노이": "Hanoi, Vietnam",
 "산전·산후 스파 오픈": "Pre/postnatal spa opening",
 "한국 산후 스파의 메뉴와 관리법을 하노이 현지 스파에 옮겨 심은 프로젝트입니다. 오픈 컨설팅과 헤드스파 현장교육을 함께 진행했습니다.": "A project that brought Korean postpartum spa menus and techniques to a spa in Hanoi, combining opening consulting with on-site head spa training.",
-"현지 룸과 장비 공급이 늦어졌을 때도 수기 테크닉 중심의 대체 교육안으로 바꿔 교육 일정을 지켰습니다.": "When local rooms and equipment were delayed, we switched to an alternative plan centered on manual techniques and kept the training schedule.",
+"베트남 최초의 한국식 산후조리원으로, 프리미엄 산전·산후 케어를 제공합니다. 내부에는 사우나, 헤드스파, 바디스파를 비롯해 정원과 중정 등 편하게 쉴 수 있는 공간이 배치되어 있습니다.": "The first Korean-style postpartum care center in Vietnam, offering premium prenatal and postnatal care. Inside are a sauna, head spa and body spa, along with a garden and courtyard where guests can rest comfortably.",
 "스파 공간": "Spa space",
 "관리 룸": "Treatment rooms",
 "3개월": "3 months",
