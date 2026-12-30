@@ -4,6 +4,7 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"특수한 스톤 파형": "Special stone waveforms",
 "루마니아 현지 스파 교육": "On-site spa training in Romania",
 "도쿄 · 하와이 · 방콕 · 루마니아 · 베트남": "Tokyo · Hawaii · Bangkok · Romania · Vietnam",
 "일본 도쿄, 미국 하와이, 태국 방콕, 루마니아, 베트남에서 현지 교육을 진행했습니다. 각 나라의 에스테틱과 메디컬 스파로 직접 출장을 가서 교육했습니다.": "We delivered on-site training in Tokyo (Japan), Hawaii (USA), Bangkok (Thailand), Romania and Vietnam, travelling to aesthetic and medical spas in each country.",
