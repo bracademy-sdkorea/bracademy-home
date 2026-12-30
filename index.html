@@ -2647,7 +2647,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
   function suFilms(){
     const F=S.startup.films||[]; if(!F.length) return '';
     const fig=f=>`<figure class="su-film${f.wide?' wide':''}"><video src="${esc(f.src)}" poster="${esc(f.poster)}" muted loop playsinline preload="none" ${f.sound?'controls':''} aria-label="${esc(f.title)}"></video><figcaption>${esc(f.title)}</figcaption></figure>`;
-    return `<section class="su-films" id="su-films"><div class="wrap su-filmgrid"><div class="su-filmtxt"><div class="eyebrow">BRAND FILM</div><h2 class="su-h2">매장에서 실제로<br>이렇게 관리합니다</h2><p>영상 속 관리 순서와 손기술, 공간 연출까지 교육과 오픈 컨설팅에서 그대로 전해 드립니다.</p></div>${F.filter(f=>!f.wide).map(fig).join('')}</div>${F.some(f=>f.wide)?`<div class="wrap su-widegrid${F.filter(f=>f.wide).length===1?' one':''}">${F.filter(f=>f.wide).map(fig).join('')}</div>`:''}</section>`;
+    return `<section class="su-films" id="su-films"><div class="wrap su-filmgrid"><div class="su-filmtxt"><div class="eyebrow">INSIDE THE PROGRAM</div><h2 class="su-h2">배우게 될 관리,<br>영상으로 먼저 보세요</h2><p>스파비알·파크비알에서 운영하는 메뉴와 실제 교육 현장을 담았습니다.</p></div>${F.filter(f=>!f.wide).map(fig).join('')}</div>${F.some(f=>f.wide)?`<div class="wrap su-widegrid${F.filter(f=>f.wide).length===1?' one':''}">${F.filter(f=>f.wide).map(fig).join('')}</div>`:''}</section>`;
   }
   function suRail(id,eb,title,sub,items,tone){
     if(!(items||[]).length) return '';
