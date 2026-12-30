@@ -4,6 +4,15 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"청담·정자·영등포 3개 지점": "3 branches · Cheongdam, Jeongja, Yeongdeungpo",
+"일본·미국·태국·루마니아·베트남": "Japan · USA · Thailand · Romania · Vietnam",
+"4개 매장 오픈 · 웰니스 스파": "4 locations opened · wellness spa",
+
+"스파비알 매장 리브랜딩": "SPA BR store rebranding",
+"베트남 하노이 산전산후 스파": "Prenatal & postnatal spa, Hanoi",
+"해외 현지 출장 교육": "On-site training abroad",
+"관리 영상": "Care videos",
+
 "일본 현지 에스테틱 교육": "On-site aesthetic training in Japan",
 "청담을 시작으로 제주, 한남 등 4개 매장 오픈을 함께했습니다.": "Starting in Cheongdam, we supported the opening of four locations including Jeju and Hannam.",
 "특수한 스톤 파형": "Special stone waveforms",
