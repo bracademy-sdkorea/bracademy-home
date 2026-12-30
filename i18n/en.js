@@ -4,6 +4,7 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"2일 단기 과정 (보수교육·메뉴 추가)도 상담 가능": "A 2-day short course (refresher training or adding menus) is also available on request",
 "현지 출장 교육": "On-site training abroad",
 "일본 · 미국 · 태국 현지 스파": "Spas in Japan · USA · Thailand",
 "해외 교육": "Overseas training",
