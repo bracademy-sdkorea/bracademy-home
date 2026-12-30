@@ -80,13 +80,13 @@
         list: [
           { no: '01', en: 'PROFESSIONAL TRAINING', kr: '전문 인력 교육 및 역량 관리', d: '직원의 변화에도 일관된 서비스 품질을 유지할 수 있도록 체계적인 전문 교육을 제공합니다.', items: ['신규 테라피스트 교육', '기존 직원 보수교육', '테크닉 숙련도 평가 및 피드백', '전문 제품 및 장비 활용 교육'], img: 'training', alt: 'BR ACADEMY 1:1 실습 교육 현장' },
           { no: '02', en: 'BUSINESS ADVISORY', kr: '정기 운영 및 경영 자문', d: '실제 스파 운영 경험을 바탕으로 현장에서 발생하는 다양한 운영 과제를 함께 해결합니다.', items: ['정기 온라인 컨설팅', '서비스 품질 및 고객 경험 개선', '프로그램 구성 및 매출 전략 자문', '직원 운영 및 고객관리 자문'], img: 'advisory', alt: 'BR ACADEMY 김수진 대표원장 강의 현장' },
-          { no: '03', en: 'DIGITAL SOLUTIONS', kr: '디지털 스파 운영 시스템', d: '고객의 첫 상담부터 관리 이력과 테라피스트의 업무 기록까지 체계적으로 관리할 수 있는 디지털 운영 환경을 제공합니다.', items: ['디지털 고객 등록 및 상담차트', '고객별 관리 이력', '프로그램 및 관리 기록', '테라피스트별 업무 기록', '운영 데이터 관리 및 분석'], img: 'digital', alt: '실제 매장에서 쓰는 운영 시스템 예약 화면', tablet: true },
+          { no: '03', en: 'DIGITAL SOLUTIONS', kr: '디지털 스파 운영 시스템 · Chart B(차트비)', d: '고객의 첫 상담부터 관리 이력과 테라피스트의 업무 기록까지 체계적으로 관리할 수 있는 디지털 운영 환경을 제공합니다.', items: ['디지털 고객 등록 및 상담차트', '고객별 관리 이력', '프로그램 및 관리 기록', '테라피스트별 업무 기록', '운영 데이터 관리 및 분석'], img: 'digital', alt: '실제 매장에서 쓰는 운영 시스템 예약 화면', tablet: true },
           { no: '04', en: 'BUSINESS DEVELOPMENT', kr: '신규 프로그램 개발 및 사업 확장', d: '파트너사의 시장 환경과 사업 성장 단계에 따라 새로운 서비스와 확장 전략을 제안합니다.', items: ['신규 테라피 프로그램 도입', '전문 제품 및 장비 선정 자문', '신규 지점 오픈 컨설팅', '서비스 및 운영 표준화 지원'], img: 'development', alt: '스파비알 페이셜 케어 장면', arch: true }
         ],
         status: { avail: '제공 중', dev: '준비 중', talk: '도입 협의' },
         tabletCap: '베트남어 화면 · 예시 데이터',
         digitalNote: '실제 매장에서 사용 중인 기능을 기준으로 표시했습니다. 한국어·베트남어 화면을 제공하며(금액 ₫ · 24시간 표기), 다른 언어와 현지화 범위는 도입 시 협의합니다.',
-        shots: { eyebrow: 'APP SCREENS', title: '서비스 어플 미리보기', note: '화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다.',
+        shots: { eyebrow: 'APP SCREENS', title: '운영 관리 앱 Chart B(차트비) 미리보기', note: '화면은 예시 데이터입니다. 실제 고객 정보는 매장별로 따로 보관됩니다.',
           caps: ['계산 · 동(₫) 금액, 횟수권·정액권 차감', '고객 카드 · 결제·차트·예약 기록을 한곳에', '휴대폰 예약표', '고객 휴대폰으로 보내는 방문 전 설문'] }
       },
       plans: {
@@ -168,13 +168,13 @@
         list: [
           { no: '01', en: 'PROFESSIONAL TRAINING', kr: 'Professional training & skill management', d: 'Structured professional training that keeps service quality consistent, even as your team changes.', items: ['Training for new therapists', 'Refresher training for current staff', 'Technique assessment and feedback', 'Training on professional products and devices'], img: 'training', alt: 'Hands-on 1:1 training at BR ACADEMY' },
           { no: '02', en: 'BUSINESS ADVISORY', kr: 'Regular operation & business advisory', d: 'Based on real spa operating experience, we work through the operational challenges that arise on site, together.', items: ['Regular online consulting', 'Service quality and client experience improvement', 'Program structure and sales strategy advice', 'Staff management and client care advice'], img: 'advisory', alt: 'Director Sujin Kim lecturing at BR ACADEMY' },
-          { no: '03', en: 'DIGITAL SOLUTIONS', kr: 'Digital spa operation system', d: 'A digital operating environment that organizes everything from a client’s first consultation to treatment history and therapist work records.', items: ['Digital client registration & consultation chart', 'Treatment history by client', 'Program and treatment records', 'Work records by therapist', 'Operating data management & analysis'], img: 'digital', alt: 'Booking screen of the operation system used in our spas', tablet: true },
+          { no: '03', en: 'DIGITAL SOLUTIONS', kr: 'Digital spa operation system · Chart B', d: 'A digital operating environment that organizes everything from a client’s first consultation to treatment history and therapist work records.', items: ['Digital client registration & consultation chart', 'Treatment history by client', 'Program and treatment records', 'Work records by therapist', 'Operating data management & analysis'], img: 'digital', alt: 'Booking screen of the operation system used in our spas', tablet: true },
           { no: '04', en: 'BUSINESS DEVELOPMENT', kr: 'New program development & business expansion', d: 'We propose new services and expansion strategies suited to your market and your stage of growth.', items: ['Introducing new therapy programs', 'Advice on selecting professional products and devices', 'New branch opening consulting', 'Service and operation standardization'], img: 'development', alt: 'Facial care at SPA BR', arch: true }
         ],
         status: { avail: 'Available', dev: 'In development', talk: 'On request' },
         tabletCap: 'VIETNAMESE SCREEN · SAMPLE DATA',
         digitalNote: 'Status reflects the features in use at our own spas today. Korean and Vietnamese screens are available (VND ₫ pricing, 24-hour time); other languages and localization scope are agreed at implementation.',
-        shots: { eyebrow: 'APP SCREENS', title: 'Service app preview', note: 'Screens show sample data. Each spa’s client data is stored separately.',
+        shots: { eyebrow: 'APP SCREENS', title: 'Chart B — spa operation app preview', note: 'Screens show sample data. Each spa’s client data is stored separately.',
           caps: ['Checkout · VND pricing with session and prepaid package deductions', 'Client card · payments, charts and bookings in one place', 'Booking board on mobile', 'Pre-visit survey sent to the client’s phone'] }
       },
       plans: {
@@ -256,13 +256,13 @@
         list: [
           { no: '01', en: 'PROFESSIONAL TRAINING', kr: 'Đào tạo & quản lý năng lực nhân sự', d: 'Đào tạo chuyên môn bài bản giúp duy trì chất lượng dịch vụ ổn định, kể cả khi đội ngũ thay đổi.', items: ['Đào tạo chuyên viên trị liệu mới', 'Đào tạo nâng cao cho nhân viên hiện tại', 'Đánh giá tay nghề và góp ý', 'Đào tạo sử dụng sản phẩm và thiết bị chuyên dụng'], img: 'training', alt: 'Buổi thực hành 1:1 tại BR ACADEMY' },
           { no: '02', en: 'BUSINESS ADVISORY', kr: 'Tư vấn vận hành & kinh doanh định kỳ', d: 'Dựa trên kinh nghiệm vận hành spa thực tế, chúng tôi cùng bạn giải quyết các vấn đề phát sinh tại cơ sở.', items: ['Tư vấn trực tuyến định kỳ', 'Nâng cao chất lượng dịch vụ và trải nghiệm khách hàng', 'Tư vấn cấu trúc chương trình và chiến lược doanh thu', 'Tư vấn quản lý nhân sự và chăm sóc khách hàng'], img: 'advisory', alt: 'Giám đốc Kim Sujin giảng dạy tại BR ACADEMY' },
-          { no: '03', en: 'DIGITAL SOLUTIONS', kr: 'Hệ thống vận hành spa kỹ thuật số', d: 'Môi trường vận hành số giúp quản lý có hệ thống từ buổi tư vấn đầu tiên, lịch sử chăm sóc đến hồ sơ công việc của chuyên viên.', items: ['Đăng ký khách hàng & phiếu tư vấn điện tử', 'Lịch sử chăm sóc theo từng khách hàng', 'Hồ sơ chương trình và liệu trình', 'Hồ sơ công việc theo từng chuyên viên', 'Quản lý và phân tích dữ liệu vận hành'], img: 'digital', alt: 'Màn hình đặt lịch của hệ thống đang dùng tại spa', tablet: true },
+          { no: '03', en: 'DIGITAL SOLUTIONS', kr: 'Hệ thống vận hành spa kỹ thuật số · Chart B', d: 'Môi trường vận hành số giúp quản lý có hệ thống từ buổi tư vấn đầu tiên, lịch sử chăm sóc đến hồ sơ công việc của chuyên viên.', items: ['Đăng ký khách hàng & phiếu tư vấn điện tử', 'Lịch sử chăm sóc theo từng khách hàng', 'Hồ sơ chương trình và liệu trình', 'Hồ sơ công việc theo từng chuyên viên', 'Quản lý và phân tích dữ liệu vận hành'], img: 'digital', alt: 'Màn hình đặt lịch của hệ thống đang dùng tại spa', tablet: true },
           { no: '04', en: 'BUSINESS DEVELOPMENT', kr: 'Phát triển chương trình mới & mở rộng kinh doanh', d: 'Chúng tôi đề xuất dịch vụ mới và chiến lược mở rộng phù hợp với thị trường và giai đoạn phát triển của đối tác.', items: ['Đưa vào chương trình trị liệu mới', 'Tư vấn lựa chọn sản phẩm và thiết bị chuyên dụng', 'Tư vấn khai trương chi nhánh mới', 'Hỗ trợ chuẩn hóa dịch vụ và vận hành'], img: 'development', alt: 'Chăm sóc da mặt tại SPA BR', arch: true }
         ],
         status: { avail: 'Đang cung cấp', dev: 'Đang phát triển', talk: 'Theo thỏa thuận' },
         tabletCap: 'GIAO DIỆN TIẾNG VIỆT · DỮ LIỆU MẪU',
         digitalNote: 'Trạng thái dựa trên các chức năng đang được sử dụng tại spa của chúng tôi. Hiện có giao diện tiếng Hàn và tiếng Việt (giá theo ₫, giờ 24h); các ngôn ngữ khác và phạm vi bản địa hóa được thỏa thuận khi triển khai.',
-        shots: { eyebrow: 'APP SCREENS', title: 'Xem trước ứng dụng dịch vụ', note: 'Màn hình sử dụng dữ liệu mẫu. Dữ liệu khách hàng của mỗi spa được lưu trữ riêng.',
+        shots: { eyebrow: 'APP SCREENS', title: 'Xem trước ứng dụng vận hành Chart B', note: 'Màn hình sử dụng dữ liệu mẫu. Dữ liệu khách hàng của mỗi spa được lưu trữ riêng.',
           caps: ['Thanh toán · giá theo ₫, trừ thẻ liệu trình và thẻ trả trước', 'Hồ sơ khách hàng · thanh toán, biểu đồ chăm sóc và lịch hẹn ở một nơi', 'Bảng lịch hẹn trên điện thoại', 'Phiếu khảo sát trước khi đến gửi tới điện thoại khách'] }
       },
       plans: {
