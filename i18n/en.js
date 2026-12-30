@@ -4,6 +4,10 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"스파비알 CSC 시스템 · 셀룰러·커스터마이즈드 스킨케어": "SPA BR CSC system · cellular & customized skincare",
+"스파비알 CSC 3단계 피부 개선 프로토콜": "SPA BR CSC 3-step skin improvement protocol",
+"스파비알 브랜치숍 · 영등포점·정자점": "SPA BR branches · Yeongdeungpo & Jeongja",
+"파크비알 청담본점과 파트너스": "PARC BR Cheongdam flagship and partners",
 "설해원 야외 스파 풀": "Outdoor spa pool at Seolhaewon",
 "설해원 면역공방 스파 부스": "Myeonyeok Gongbang spa booths at Seolhaewon",
 "면역공방 더 시그니처 with 웰니스 더 한남 입구": "Entrance of Myeonyeok Gongbang The Signature with Wellness, the Hannam",
