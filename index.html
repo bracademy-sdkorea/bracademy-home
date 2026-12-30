@@ -2220,7 +2220,7 @@ window.SITE = {
     "business": {
       "image": "images/business-graph.png",
       "headline": "현장에서 만든 변화, 숫자로 확인하다.",
-      "subtitle": "2022년 리브랜딩 및 SPA BR 프로토콜 적용 전후 월평균 매출 비교",
+      "subtitle": "2022년 면역공방 리브랜딩 전후 월평균 매출 비교",
       "before": "1,469만원",
       "after": "2,629만원",
       "growth": "+79%",
@@ -2381,7 +2381,7 @@ if (window.BR_CONFIG?.supabaseUrl && window.BR_CONFIG?.supabasePublishableKey) {
     const P=S.proof || {}; if(!P.business) return '';
     return `<section class="section proof-section" id="proof"><div class="wrap">
       ${sectionHead('04','BUSINESS RESULTS','직접 운영한 경험, 실제 숫자로 증명합니다.','직접 운영한 매장의 실제 매출 사례를 투명하게 공개합니다.')}
-      ${proofCase(P.business,{eyebrow:'REAL BUSINESS CASE 01 / 2022–2023',alt:'SPA BR 프로토콜 적용 전후 월평균 매출 비교 그래프. 적용 전 월평균 1469만원, 적용 후 2629만원, 79퍼센트 증가',caption:'SPA BR 프로토콜 적용 전후 월별 매출 비교',growthLabel:'월평균 매출 변화'})}
+      ${proofCase(P.business,{eyebrow:'REAL BUSINESS CASE 01 / 2022–2023',alt:'면역공방 리브랜딩 전후 월평균 매출 비교 그래프. 리브랜딩 전 월평균 1469만원, 후 2629만원, 79퍼센트 증가',caption:'면역공방 리브랜딩 전후 월별 매출 비교',growthLabel:'월평균 매출 변화'})}
       ${P.business2?proofCase(P.business2,{}):''}
       <div class="media-section"><div class="media-heading"><span class="eyebrow">AWARDS & MEDIA</span><h3>현장의 전문성이 쌓아온 기록</h3></div><div class="media-grid">${(P.media||[]).map(m=>`<figure><div class="media-pic"><img src="${esc(m.image)}" alt="${esc(m.title)} 관련 실제 현장 사진" loading="lazy"></div><figcaption><strong>${esc(m.title)}</strong><span>${esc(m.subtitle)}</span></figcaption></figure>`).join('')}</div></div>
     </div></section>`;

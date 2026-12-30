@@ -4,6 +4,10 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"2022년 면역공방 리브랜딩 전후 월평균 매출 비교": "Average monthly revenue before and after the 2022 Myeonyeok Gongbang rebrand",
+"면역공방 리브랜딩 전후 월평균 매출 비교 그래프. 리브랜딩 전 월평균 1469만원, 후 2629만원, 79퍼센트 증가": "Chart of average monthly revenue before and after the Myeonyeok Gongbang rebrand: ₩14.69M before, ₩26.29M after, up 79%",
+"면역공방 리브랜딩 전후 월별 매출 비교": "Monthly revenue before and after the Myeonyeok Gongbang rebrand",
+
 "도쿄 · 하와이 · 방콕 · 루마니아": "Tokyo · Hawaii · Bangkok · Romania",
 "일본 도쿄, 미국 하와이, 태국 방콕, 루마니아에서 현지 교육을 진행했습니다. 각 나라의 에스테틱과 메디컬 스파로 직접 출장을 가서 교육했습니다.": "We delivered on-site training in Tokyo (Japan), Hawaii (USA), Bangkok (Thailand) and Romania, travelling to aesthetic and medical spas in each country.",
 "국가 (일본 · 미국 · 태국 · 루마니아)": "countries (Japan · USA · Thailand · Romania)",
@@ -447,7 +451,6 @@ window.BR_I18N_EN = {
 "직접 운영한 매장의 실제 매출 사례를 투명하게 공개합니다.": "We openly share real revenue figures from clinics we run ourselves.",
 "현장에서 만든 변화, 숫자로 확인하다.": "Change made in the clinic, confirmed in numbers.",
 "기술 하나가 바꾼 매출, 숫자로 확인하다.": "One technique, a measurable change in revenue.",
-"2022년 리브랜딩 및 SPA BR 프로토콜 적용 전후 월평균 매출 비교": "Average monthly revenue before and after the 2022 rebrand and SPA BR protocol",
 "2024년 셀리차지 기술 도입 전후 월 매출 비교": "Monthly revenue before and after introducing Cellicharge technology in 2024",
 "2022.05~09와 2022.10~2023.02의 각 5개월 매출 비교. 단일 매장 사례이며 다른 요인의 영향도 있을 수 있고 동일한 결과를 보장하지 않습니다.": "Compares two 5-month periods: May–Sep 2022 vs. Oct 2022–Feb 2023. Single-clinic case; other factors may have contributed and the same results are not guaranteed.",
 "2023.12~2024.02(3개월 평균)와 도입 월인 2024.03 비교. 단일 매장 사례이며 계절 등 다른 요인의 영향이 있을 수 있고 동일한 결과를 보장하지 않습니다.": "Compares Dec 2023–Feb 2024 (3-month average) with March 2024, the month of introduction. Single-clinic case; seasonality and other factors may have contributed and the same results are not guaranteed.",
@@ -457,8 +460,6 @@ window.BR_I18N_EN = {
 "3개월 평균": "3-month avg.",
 "AFTER · 도입 첫 달": "AFTER · First month",
 "도입 첫 달": "First month",
-"SPA BR 프로토콜 적용 전후 월별 매출 비교": "Monthly revenue before and after the SPA BR protocol",
-"SPA BR 프로토콜 적용 전후 월평균 매출 비교 그래프. 적용 전 월평균 1469만원, 적용 후 2629만원, 79퍼센트 증가": "Chart of average monthly revenue before and after the SPA BR protocol: ₩14.69M before, ₩26.29M after, a 79% increase",
 "셀리차지 기술 도입 전후 월별 매출 비교": "Monthly revenue before and after Cellicharge",
 "셀리차지 기술 도입 전후 월 매출 비교 그래프. 도입 전 3개월 평균 7416만원, 도입 첫 달 12563만원, 69퍼센트 증가": "Chart of monthly revenue before and after Cellicharge: ₩74.16M 3-month average before, ₩125.63M in the first month, a 69% increase",
 "그래프 크게 보기": "Enlarge chart",
