@@ -4,6 +4,14 @@
  * 사전에 없는 문구는 한국어로 그대로 보입니다.
  */
 window.BR_I18N_EN = {
+"도쿄 · 하와이 · 방콕 · 루마니아 · 베트남": "Tokyo · Hawaii · Bangkok · Romania · Vietnam",
+"일본 도쿄, 미국 하와이, 태국 방콕, 루마니아, 베트남에서 현지 교육을 진행했습니다. 각 나라의 에스테틱과 메디컬 스파로 직접 출장을 가서 교육했습니다.": "We delivered on-site training in Tokyo (Japan), Hawaii (USA), Bangkok (Thailand), Romania and Vietnam, travelling to aesthetic and medical spas in each country.",
+"국가 (일본 · 미국 · 태국 · 루마니아 · 베트남)": "countries (Japan · USA · Thailand · Romania · Vietnam)",
+"일본 도쿄, 미국 하와이, 태국 방콕, 루마니아, 베트남": "Tokyo, Japan · Hawaii, USA · Bangkok, Thailand · Romania · Vietnam",
+"일본 · 미국 · 태국 · 루마니아 · 베트남 현지 스파": "Spas in Japan · USA · Thailand · Romania · Vietnam",
+"태국 방콕 현지 교육 · 디바이스 시연": "On-site training in Bangkok, Thailand · device demonstration",
+"베트남 메디컬 에스테틱 현지 교육": "On-site training at a medical aesthetic clinic in Vietnam",
+
 "2022년 면역공방 리브랜딩 전후 월평균 매출 비교": "Average monthly revenue before and after the 2022 Myeonyeok Gongbang rebrand",
 "면역공방 리브랜딩 전후 월평균 매출 비교 그래프. 리브랜딩 전 월평균 1469만원, 후 2629만원, 79퍼센트 증가": "Chart of average monthly revenue before and after the Myeonyeok Gongbang rebrand: ₩14.69M before, ₩26.29M after, up 79%",
 "면역공방 리브랜딩 전후 월별 매출 비교": "Monthly revenue before and after the Myeonyeok Gongbang rebrand",
