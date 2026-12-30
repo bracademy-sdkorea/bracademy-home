@@ -472,7 +472,7 @@ window.BR_I18N_EN = {
 "뷰티 부문 수상": "Beauty category winner",
 "제공된 시상식 사진": "Ceremony photo provided",
 "채널A 〈나는 몸신이다〉": "Channel A — 〈Momshin〉",
-"‘부종 & 윤곽의 신’ 출연 · 제공된 방송 현장 사진": "Featured as the 'master of swelling & contouring' · Photo from the set",
+"부종케어 몸신 · 윤곽케어 몸신으로 출연": "Featured as the expert for swelling care and facial contouring care",
 "‘부종 & 윤곽의 신’ 출연": "Featured as the 'master of swelling & contouring'",
 "제공된 방송 현장 사진": "Photo from the set",
 
