@@ -1271,6 +1271,9 @@ window.BR_I18N_EN = {
 "베타 신청 접수 중": "Beta applications open",
 "차트비 예약표 화면 · 선생님별 하루 예약과 관리 상태": "Chart B booking calendar · each therapist's day and treatment status",
 "차트비 예약표 화면": "Chart B booking calendar",
-"차트비 자세히 보기": "Learn more about Chart B"
+"차트비 자세히 보기": "Learn more about Chart B",
+"운영관리 앱 차트비 예약 화면": "Chart B operation app booking screen",
+"에스테틱 매장 운영 앱 차트비를 베타 기간 동안 무료로 먼저 써 보세요.": "Try Chart B, the esthetic salon operations app, free during the beta.",
+"베타 신청하기": "Apply for the beta"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
