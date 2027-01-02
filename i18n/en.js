@@ -1270,6 +1270,7 @@ window.BR_I18N_EN = {
 "베타 참여 매장 모집 중 · 베타 기간 무료": "Now recruiting beta salons · Free during the beta",
 "베타 신청 접수 중": "Beta applications open",
 "차트비 예약표 화면 · 선생님별 하루 예약과 관리 상태": "Chart B booking calendar · each therapist's day and treatment status",
-"차트비 예약표 화면": "Chart B booking calendar"
+"차트비 예약표 화면": "Chart B booking calendar",
+"차트비 자세히 보기": "Learn more about Chart B"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();
