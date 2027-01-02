@@ -1241,6 +1241,16 @@ window.BR_I18N_EN = {
 "4 매장 오픈 · 웰니스 스파": "4 locations opened · Wellness spa",
 "도쿄 · 하와이 · 방콕 현지 출장 교육": "On-site training in Tokyo · Hawaii · Bangkok",
 "스파비알 관리실": "SPA.BR treatment room",
-"파크비알 청담본점 외관": "PARC.BR Cheongdam flagship"
+"파크비알 청담본점 외관": "PARC.BR Cheongdam flagship",
+"에스테틱 운영 베타앱 사전예약 · BR Academy": "Esthetic Operations Beta App Pre-registration · BR Academy",
+"에스테틱 운영 베타앱 사전예약": "Esthetic Operations Beta App Pre-registration",
+"오픈 시 무료로 먼저 체험할 수 있어요. 30초면 끝나요.": "Try it free first when it opens. It only takes 30 seconds.",
+"BETA APP · 에스테틱 운영 앱": "BETA APP · Esthetic Operations App",
+"스파비알의 에스테틱 운영 노하우를 담은 매장 운영 앱이에요. 관리사는 편하게, 고객관리는 꼼꼼하게. 베타 오픈 시 사전예약하신 분께 가장 먼저 무료 체험을 안내드려요.": "A salon operations app built on SPA.BR's esthetic know-how — easier for therapists, more thorough client care. Pre-registered salons get the first free trial invite when the beta opens.",
+"고객 차트 데이터화": "Digital client charts",
+"관리 기록·사진 남기기": "Treatment records & photos",
+"예약·고객 연락 관리": "Bookings & client messaging",
+"매장 운영 노하우": "Salon operations know-how",
+"사전예약 완료": "Complete pre-registration"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();

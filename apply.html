@@ -76,7 +76,7 @@ button,input{font:inherit;color:inherit}
 .parc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .parc-steps li{background:#fff;border:1px solid var(--line);padding:11px 13px;font-size:13px;display:flex;gap:10px;align-items:center;word-break:keep-all}
 .parc-steps b{font-size:11px;color:#fff;background:#825c49;padding:2px 7px;letter-spacing:.04em}
-.mode-parc #courseSection{display:none}
+.mode-parc #courseSection{display:none} .mode-beta #courseSection{display:none}
 @media (max-width:620px){.parc-steps{grid-template-columns:1fr}}
 .feat-head{margin:0 0 4px}.feat-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
 .feat-grid{display:grid;grid-template-columns:1fr;gap:10px}
@@ -258,6 +258,19 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
       </div>
     </div>
 
+    <div class="parc-intro hidden" id="betaIntro">
+      <div class="parc-copy">
+        <div class="eyebrow">BETA APP · 에스테틱 운영 앱</div>
+        <p>스파비알의 에스테틱 운영 노하우를 담은 매장 운영 앱이에요. 관리사는 편하게, 고객관리는 꼼꼼하게. 베타 오픈 시 사전예약하신 분께 가장 먼저 무료 체험을 안내드려요.</p>
+        <ol class="parc-steps">
+          <li><b>01</b>고객 차트 데이터화</li>
+          <li><b>02</b>관리 기록·사진 남기기</li>
+          <li><b>03</b>예약·고객 연락 관리</li>
+          <li><b>04</b>매장 운영 노하우</li>
+        </ol>
+      </div>
+    </div>
+
     <form class="body" id="form" novalidate>
       <!-- 과정 -->
       <div class="section" id="courseSection" style="padding-top:4px">
@@ -424,6 +437,7 @@ function findCourse(raw){
 }
 const WEEK=["일","월","화","수","목","금","토"];
 function prettyDate(d){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); if(!m) return d||""; const w=WEEK[new Date(+m[1],m[2]-1,+m[3]).getDay()]; return `${m[1]}.${m[2]}.${m[3]} (${w})`; }
+var SUBMIT_LABEL="교육 신청 완료";
 function initialCourse(){
   let q; try{ q=new URLSearchParams(location.search); }catch(e){ q=new URLSearchParams(); }
   const base = findCourse(q.get("course")) || findCourse(q.get("class")) || findCourse(location.hash.slice(1));
@@ -547,7 +561,7 @@ $("form").addEventListener("submit", async e=>{
       saved=true;
     }
   }catch(err){
-    btn.disabled=false; btn.textContent="교육 신청 완료";
+    btn.disabled=false; btn.textContent=SUBMIT_LABEL;
     $("formErr").textContent="신청 저장 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
     return;
   }
@@ -564,7 +578,7 @@ function showDone(d, saved){
 $("againBtn").onclick=()=>{
   $("form").reset(); state.role=""; state.interests.clear(); state.course=null;
   document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
-  const b=$("submitBtn"); b.disabled=false; b.textContent="교육 신청 완료";
+  const b=$("submitBtn"); b.disabled=false; b.textContent=SUBMIT_LABEL; if(typeof BETA_MODE!=="undefined"&&BETA_MODE) state.course=findCourse("APP01"); else if(typeof PARC_MODE!=="undefined"&&PARC_MODE) state.course=findCourse("PARC");
   $("doneView").classList.add("hidden"); $("formView").classList.remove("hidden"); renderCourse();
 };
 
@@ -573,7 +587,19 @@ $("termsText").innerHTML = CONFIG.terms.join("<br>");
 chips($("roleChips"), CONFIG.roles, true);
 chips($("interestChips"), CONFIG.interests, false);
 const PARC_MODE = /^\/parc\/?$/.test(location.pathname) || new URLSearchParams(location.search).get("page")==="parc";
-if(PARC_MODE){
+const BETA_MODE = /^\/beta\/?$/.test(location.pathname) || new URLSearchParams(location.search).get("page")==="beta";
+if(BETA_MODE){
+  document.body.classList.add("mode-beta");
+  document.title = "에스테틱 운영 베타앱 사전예약 · BR Academy";
+  document.querySelector(".hero .eyebrow").textContent = "BETA APP";
+  document.querySelector(".hero h1").textContent = "에스테틱 운영 베타앱 사전예약";
+  document.querySelector(".hero p").textContent = "오픈 시 무료로 먼저 체험할 수 있어요. 30초면 끝나요.";
+  $("betaIntro").classList.remove("hidden");
+  SUBMIT_LABEL = "사전예약 완료";
+  $("submitBtn").textContent = SUBMIT_LABEL;
+  const on=document.querySelector(".optional-note"); if(on) on.innerHTML = "<b>필수 항목은 여기까지예요. 아래 내용은 선택사항입니다.</b><br>건너뛰고 맨 아래 '사전예약 완료'를 누르셔도 접수돼요.";
+  state.course = findCourse("APP01");
+} else if(PARC_MODE){
   document.body.classList.add("mode-parc");
   document.title = "산전산후 교육 신청 · BR Academy";
   document.querySelector(".hero h1").textContent = "산전산후 교육 신청";
