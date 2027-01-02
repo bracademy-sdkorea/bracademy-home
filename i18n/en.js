@@ -1251,6 +1251,23 @@ window.BR_I18N_EN = {
 "관리 기록·사진 남기기": "Treatment records & photos",
 "예약·고객 연락 관리": "Bookings & client messaging",
 "매장 운영 노하우": "Salon operations know-how",
-"사전예약 완료": "Complete pre-registration"
+"사전예약 완료": "Complete pre-registration",
+"차트비(Chart B) 비공개 베타 신청 · BR Academy": "Chart B Private Beta Application · BR Academy",
+"차트비(Chart B) 비공개 베타 신청": "Chart B Private Beta Application",
+"에스테틱 매장 운영 앱 차트비를 먼저 써 보세요. 신청은 30초면 끝나요.": "Be among the first to use Chart B, the esthetic salon operations app. Applying takes 30 seconds.",
+"CHART B · 에스테틱 매장 운영 앱": "CHART B · Esthetic salon operations app",
+"테라피스트 경력 20년+의 원장과 직원들이 직영 매장 3곳에서 직접 쓰며 만든 매장 운영 앱이에요. 예약부터 고객 차트, 계산, 이용권 차감까지 한 흐름으로 이어져요. 지금 비공개 베타를 운영 중이며, 신청하신 분께 순서대로 연락드려요. 베타 기간에는 무료로 쓰실 수 있어요.": "A salon operations app built and used daily by a director with 20+ years as a therapist and her team across three company-run salons. Bookings, client charts, checkout and package deductions flow as one. The private beta is running now — we'll contact applicants in order, and it's free during the beta.",
+"예약표와 고객 차트": "Booking calendar & client charts",
+"계산과 이용권 차감": "Checkout & package deductions",
+"설문·서명, 카톡 자동 안내": "Forms, e-signatures & automatic KakaoTalk notices",
+"직원별 매출 분석": "Sales analysis by staff",
+"차트비 자세히 보기 →": "Learn more about Chart B →",
+"베타 신청 완료": "Submit beta application",
+"차트비 베타 신청이 접수되었습니다": "Your Chart B beta application has been received",
+"확인 후 남겨 주신 번호로 연락드릴게요.": "We'll review it and contact you at the number you left.",
+"차트비 홈페이지 보기 →": "Visit the Chart B website →",
+"차트비(Chart B) 비공개 베타": "Chart B Private Beta",
+"베타 참여 매장 모집 중 · 베타 기간 무료": "Now recruiting beta salons · Free during the beta",
+"베타 신청 접수 중": "Beta applications open"
 };
 window.BR_I18N && window.BR_I18N.start && window.BR_I18N.start();

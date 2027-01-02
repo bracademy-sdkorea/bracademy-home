@@ -76,7 +76,7 @@ button,input{font:inherit;color:inherit}
 .parc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .parc-steps li{background:#fff;border:1px solid var(--line);padding:11px 13px;font-size:13px;display:flex;gap:10px;align-items:center;word-break:keep-all}
 .parc-steps b{font-size:11px;color:#fff;background:#825c49;padding:2px 7px;letter-spacing:.04em}
-.mode-parc #courseSection{display:none} .mode-beta #courseSection{display:none}
+.mode-parc #courseSection{display:none} .mode-beta #courseSection{display:none} .beta-more{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent);font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px} .done a.ghost{display:inline-block;text-decoration:none;box-sizing:border-box;color:var(--accent)}
 @media (max-width:620px){.parc-steps{grid-template-columns:1fr}}
 .feat-head{margin:0 0 4px}.feat-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
 .feat-grid{display:grid;grid-template-columns:1fr;gap:10px}
@@ -260,14 +260,15 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
 
     <div class="parc-intro hidden" id="betaIntro">
       <div class="parc-copy">
-        <div class="eyebrow">BETA APP · 에스테틱 운영 앱</div>
-        <p>스파비알의 에스테틱 운영 노하우를 담은 매장 운영 앱이에요. 관리사는 편하게, 고객관리는 꼼꼼하게. 베타 오픈 시 사전예약하신 분께 가장 먼저 무료 체험을 안내드려요.</p>
+        <div class="eyebrow">CHART B · 에스테틱 매장 운영 앱</div>
+        <p>테라피스트 경력 20년+의 원장과 직원들이 직영 매장 3곳에서 직접 쓰며 만든 매장 운영 앱이에요. 예약부터 고객 차트, 계산, 이용권 차감까지 한 흐름으로 이어져요. 지금 비공개 베타를 운영 중이며, 신청하신 분께 순서대로 연락드려요. 베타 기간에는 무료로 쓰실 수 있어요.</p>
         <ol class="parc-steps">
-          <li><b>01</b>고객 차트 데이터화</li>
-          <li><b>02</b>관리 기록·사진 남기기</li>
-          <li><b>03</b>예약·고객 연락 관리</li>
-          <li><b>04</b>매장 운영 노하우</li>
+          <li><b>01</b>예약표와 고객 차트</li>
+          <li><b>02</b>계산과 이용권 차감</li>
+          <li><b>03</b>설문·서명, 카톡 자동 안내</li>
+          <li><b>04</b>직원별 매출 분석</li>
         </ol>
+        <a class="beta-more" href="https://chartb.app" target="_blank" rel="noopener">차트비 자세히 보기 →</a>
       </div>
     </div>
 
@@ -279,7 +280,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
         <div class="feat-grid">
           <button type="button" class="feat feat-has-photo" id="exoBanner"><span class="feat-photo"><img src="images/exo-seminar-group.jpg" alt="엑소스킨아카데미 세미나 단체 사진 · 엑소코바이오 본사" loading="lazy"><span class="feat-photo-cap">지난 세미나 · 엑소코바이오 본사</span></span><span class="feat-tag">SEMINAR</span><span class="feat-title">✨엑소스킨아카데미 세미나</span><span class="feat-meta">1월 13일(수) · 엑소코바이오 본사(독산역)</span><span class="feat-cta">선택하기</span></button>
           <button type="button" class="feat" id="parcBanner"><span class="feat-tag">PARC BODY</span><span class="feat-title">🤍산전산후 교육 · 오픈 예정</span><span class="feat-meta">오픈 소식 받기 · 일정이 열리면 가장 먼저 알려드려요</span><span class="feat-cta">선택하기</span></button>
-          <button type="button" class="feat" id="betaBanner"><span class="feat-tag">BETA APP</span><span class="feat-title">🚩에스테틱 운영 베타앱 출시</span><span class="feat-meta">사전예약 중 · 오픈 시 무료 체험</span><span class="feat-cta">선택하기</span></button>
+          <button type="button" class="feat" id="betaBanner"><span class="feat-tag">CHART B · BETA</span><span class="feat-title">차트비(Chart B) 비공개 베타</span><span class="feat-meta">베타 참여 매장 모집 중 · 베타 기간 무료</span><span class="feat-cta">선택하기</span></button>
         </div>
         <div id="courseBox"></div>
         <div id="coursePicker" class="hidden">
@@ -375,6 +376,7 @@ details.terms .inner{font-size:11.5px;color:var(--muted);line-height:1.8;padding
     <p id="doneMsg"></p>
     <div class="summary" id="summary"></div>
     <button class="ghost" id="againBtn" type="button">다른 교육 신청하기</button>
+    <a class="ghost hidden" id="chartbBtn" href="https://chartb.app" target="_blank" rel="noopener">차트비 홈페이지 보기 →</a>
   </div>
 </main>
 
@@ -389,7 +391,7 @@ const CONFIG = {
   /* code = 홈페이지 과정 코드(SK01…). alias = 예전 신청 링크 코드(BR L1…)도 계속 통하도록.
      홈페이지 '신청하기'로 들어오면 날짜·시간·강사·장소는 홈페이지 일정에서 자동으로 넘어옵니다. */
   courses: [
-    { code:"APP01", alias:"BETA",   track:"🚩에스테틱 운영 베타앱 출시🚩", name:"에스테틱 운영 베타앱 사전예약",                     date:"사전예약 접수 중", open:true },
+    { code:"APP01", alias:"BETA",   track:"🚩에스테틱 운영 베타앱 출시🚩", name:"차트비(Chart B) 비공개 베타 신청",                     date:"베타 신청 접수 중", open:true },
     { code:"SK01", alias:"BR L1",   track:"BR SKIN",    name:"피부 기초 완성",               open:true },
     { code:"SK02", alias:"BR L2",   track:"BR SKIN",    name:"트러블 전문 과정",             open:true },
     { code:"SK03", alias:"BR L3",   track:"BR SKIN",    name:"BR 수기 윤곽",                 open:true },
@@ -590,14 +592,17 @@ const PARC_MODE = /^\/parc\/?$/.test(location.pathname) || new URLSearchParams(l
 const BETA_MODE = /^\/beta\/?$/.test(location.pathname) || new URLSearchParams(location.search).get("page")==="beta";
 if(BETA_MODE){
   document.body.classList.add("mode-beta");
-  document.title = "에스테틱 운영 베타앱 사전예약 · BR Academy";
-  document.querySelector(".hero .eyebrow").textContent = "BETA APP";
-  document.querySelector(".hero h1").textContent = "에스테틱 운영 베타앱 사전예약";
-  document.querySelector(".hero p").textContent = "오픈 시 무료로 먼저 체험할 수 있어요. 30초면 끝나요.";
+  document.title = "차트비(Chart B) 비공개 베타 신청 · BR Academy";
+  document.querySelector(".hero .eyebrow").textContent = "CHART B · BETA";
+  document.querySelector(".hero h1").textContent = "차트비(Chart B) 비공개 베타 신청";
+  document.querySelector(".hero p").textContent = "에스테틱 매장 운영 앱 차트비를 먼저 써 보세요. 신청은 30초면 끝나요.";
   $("betaIntro").classList.remove("hidden");
-  SUBMIT_LABEL = "사전예약 완료";
+  document.querySelector("#doneView h1").textContent = "차트비 베타 신청이 접수되었습니다";
+  CONFIG.doneMessage = "확인 후 남겨 주신 번호로 연락드릴게요.";
+  $("againBtn").classList.add("hidden"); $("chartbBtn").classList.remove("hidden");
+  SUBMIT_LABEL = "베타 신청 완료";
   $("submitBtn").textContent = SUBMIT_LABEL;
-  const on=document.querySelector(".optional-note"); if(on) on.innerHTML = "<b>필수 항목은 여기까지예요. 아래 내용은 선택사항입니다.</b><br>건너뛰고 맨 아래 '사전예약 완료'를 누르셔도 접수돼요.";
+  const on=document.querySelector(".optional-note"); if(on) on.innerHTML = "<b>필수 항목은 여기까지예요. 아래 내용은 선택사항입니다.</b><br>건너뛰고 맨 아래 '베타 신청 완료'를 누르셔도 접수돼요.";
   state.course = findCourse("APP01");
 } else if(PARC_MODE){
   document.body.classList.add("mode-parc");
